@@ -65,6 +65,7 @@ function TravelCheckout() {
   const { state } = location;
   const returnParams = new URLSearchParams(location.search);
   const cardReturnReference = returnParams.get("cardRef") || returnParams.get("bookingRef") || "";
+  const legacySecret = returnParams.get("payment_intent_client_secret") || undefined;
   const isCardReturn = Boolean(cardReturnReference);
   const isCardPaymentReturn = Boolean(returnParams.get("cardRef"));
 
@@ -81,18 +82,18 @@ function TravelCheckout() {
     async function check(initial = false) {
       try {
         const booking = initial && isCardPaymentReturn
-          ? await finalizeCardPayment(cardReturnReference)
+          ? await finalizeCardPayment(cardReturnReference, legacySecret)
           : await getTravelReservation(cardReturnReference);
         if (!active) return;
         setReturnBooking(booking);
         if (booking.status === 'confirmed') trackTravel('booking_confirmation_view');
         setReturnState(booking.status === "confirmed" ? "success" : "processing");
-        if (booking.status === "processing" && ++polls < 30) timer = setTimeout(() => check(), 6000);
+        if (["awaiting_payment", "processing"].includes(booking.status) && ++polls < 30) timer = setTimeout(() => check(), 6000);
       } catch (e) { if (active) { setReturnState("error"); setReturnError(e.message); } }
     }
     check(true);
     return () => { active = false; clearTimeout(timer); };
-  }, [cardReturnReference, isCardPaymentReturn, returnAttempt]);
+  }, [cardReturnReference, isCardPaymentReturn, legacySecret, returnAttempt]);
 
   const hotel = state?.hotel;
   const { t, language } = useLanguage();

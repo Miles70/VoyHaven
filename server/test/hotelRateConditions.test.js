@@ -1,3 +1,4 @@
+import { mockCardClaims, retryKey } from './cardCheckoutFixtures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -58,7 +59,10 @@ test('prebook identifies only actual material changes and exposes no commercial 
 test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes require current consent before payment record creation', async () => {
   const oldFetch = globalThis.fetch, oldKey = process.env.NUITEE_API_KEY, oldCreate = TravelBooking.create;
   process.env.NUITEE_API_KEY = 'production_fixture_only';
+  const restoreClaims = mockCardClaims();
   let total = 369, created = 0;
+  const oldFindOne = TravelBooking.findOne;
+  TravelBooking.findOne = async () => null;
   TravelBooking.create = async () => { created++; throw new Error('must not create payment before consent'); };
   globalThis.fetch = async (input, options) => {
     const url = new URL(input);
@@ -75,7 +79,7 @@ test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes req
     const initial = await (await request('/prebook', { offerId: 'offer', previousTerms: { total: 369, currency: 'USD', conditions: offer.conditions } })).json();
     assert.deepEqual(initial.data.changes, []); assert.ok(initial.data.revision);
     const holder = { firstName: 'Miles', lastName: 'Traveler', email: 'guest@example.com' };
-    const body = { offerId: 'offer', holder, guests: [{ ...holder, occupancyNumber: 1 }], acceptedRevision: initial.data.revision };
+    const body = { offerId: 'offer', retryKey, holder, guests: [{ ...holder, occupancyNumber: 1 }], acceptedRevision: initial.data.revision };
     total = 400;
     for (const path of ['/card/session', '/crypto-checkout', '/checkout']) {
       const changed = await request(path, body); assert.equal(changed.status, 409);
@@ -84,7 +88,7 @@ test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes req
     }
     assert.equal(created, 0);
   } finally {
-    await new Promise(resolve => server.close(resolve)); globalThis.fetch = oldFetch; TravelBooking.create = oldCreate;
+    await new Promise(resolve => server.close(resolve)); globalThis.fetch = oldFetch; TravelBooking.create = oldCreate; TravelBooking.findOne = oldFindOne; restoreClaims();
     if (oldKey === undefined) delete process.env.NUITEE_API_KEY; else process.env.NUITEE_API_KEY = oldKey;
   }
 });

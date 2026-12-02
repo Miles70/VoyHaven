@@ -1,6 +1,8 @@
+import { claimCardCheckout, cardSessionResponse, checkoutGuestName } from "../services/cardCheckout.js";
+import { stripeCredentials, sealCardCredentials, stripeMinorAmount } from "../services/cardPaymentStatus.js";
 import { requireAcceptedTerms } from "../services/hotelRateConditions.js";
-import { createBookingAccess, requireBookingAccess } from "../services/bookingAccess.js";
-import { finalizeBooking, bookingPayload } from "../services/finalizeBooking.js";
+import { requireBookingAccess } from "../services/bookingAccess.js";
+import { finalizeCardBooking, bookingPayload } from "../services/finalizeBooking.js";
 import { optionalCustomer } from "../middleware/customerAuth.js";
 import { bookingStay } from "../services/bookingStay.js";
 import { Router } from "express";
@@ -103,6 +105,8 @@ function travelReference() {
 const publicBooking = bookingPayload;
 
 cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async (request, response, next) => {
+  let claim;
+  let saving = false;
   try {
     const status = assertBookingReady();
     if (!status.configured || status.environment === "unconfigured") {
@@ -122,28 +126,48 @@ cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async 
 
     const bookingGuests = singleRoomGuests(guests);
     const offerId = requiredText(request.body?.offerId, "offerId", 5000);
+    const stay = bookingStay(request.body?.stay);
+    const stayIdentity = stay.hotelId && stay.checkin && stay.checkout
+      ? [stay.hotelId, stay.checkin, stay.checkout]
+      : offerId;
+    claim = await claimCardCheckout(request.body?.retryKey, ['hotel', stayIdentity, holder.email, checkoutGuestName(bookingGuests[0])], {
+      legacyFilter: { kind: { $ne: 'flight' }, 'holder.email': holder.email, $or: [
+        { offerId },
+        ...(Array.isArray(stayIdentity) ? [{ 'stay.hotelId': stay.hotelId, 'stay.checkin': stay.checkin, 'stay.checkout': stay.checkout }] : []),
+      ] },
+    });
+    response.set("Cache-Control", "no-store");
+    if (claim.booking) {
+      if (request.body?.acceptedRevision !== claim.booking.rateTerms.revision) {
+        return response.status(409).json({ code: 'HOTEL_TERMS_CHANGED', message: 'Rezervasyon koşullarını kontrol edip yeniden onayla.', prebook: claim.booking.rateTerms });
+      }
+      return response.status(200).json(cardSessionResponse(claim.booking, claim.credentials, claim.access, publicBooking));
+    }
     const prebook = await prebookNuiteeRate({ offerId, usePaymentSdk: true });
     const data = prebook?.data || {};
       const acceptedTerms = requireAcceptedTerms(request, response, data);
-      if (!acceptedTerms) return;
+      if (!acceptedTerms) { await claim.release(); return; }
 
     const prebookId = requiredText(data.prebookId || data.id, "prebookId", 500);
     const transactionId = requiredText(data.transactionId, "transactionId", 500);
-    const secretKey = requiredText(data.secretKey, "secretKey", 1000);
+    const credentials = stripeCredentials(data, status.environment);
     const total = Number(data.price);
-    const currency = String(data.currency || "USD").toUpperCase();
+    const currency = String(data.currency || "").toUpperCase();
 
-    if (!Number.isFinite(total) || total <= 0) {
+    if (!/^[A-Z]{3}$/.test(currency) || !stripeMinorAmount(total, currency)) {
       throw requestError("The card payment amount could not be confirmed.");
     }
 
     const clientReference = travelReference();
-    const access = createBookingAccess();
+    const sealed = sealCardCredentials(credentials, transactionId);
+    saving = true;
     const booking = await TravelBooking.create({
       rateTerms: acceptedTerms,
-      accessTokenHash: access.hash,
+      accessTokenHash: claim.access.hash,
+      cardCheckoutKey: claim.key,
+      cardCredentials: sealed,
       customerId: request.customer?._id || null,
-      stay: bookingStay(request.body?.stay),
+      stay,
       clientReference,
       offerId,
       prebookId,
@@ -157,23 +181,14 @@ cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async 
         method: "card",
         provider: "nuitee",
         transactionId,
+        stripeIntentId: credentials.intentId,
       },
       paymentExpiresAt: new Date(Date.now() + 55 * 60 * 1000),
     });
 
-    response.set("Cache-Control", "no-store");
-    return response.status(201).json({
-      accessToken: access.token,
-      booking: publicBooking(booking),
-      paymentSession: {
-        secretKey,
-        environment: status.environment === "sandbox" ? "sandbox" : "live",
-        clientReference,
-        amount: total,
-        currency,
-      },
-    });
+    return response.status(201).json(cardSessionResponse(booking, credentials, claim.access, publicBooking));
   } catch (error) {
+    if (claim?.release && !saving) await claim.release().catch(() => {});
     next(error);
   }
 });
@@ -197,7 +212,7 @@ cardPaymentsRouter.post(
 
       requireBookingAccess(request, booking);
       if (booking.payment?.method !== 'card' || booking.kind === 'flight') throw requestError('Bu oturum otel kart ödemesi değil.');
-      const current = await finalizeBooking(booking);
+      const current = await finalizeCardBooking(booking, { legacySecret: request.body?.legacySecret });
       response.set('Cache-Control', 'no-store');
       return response.json({ booking: publicBooking(current) });
     } catch (error) {

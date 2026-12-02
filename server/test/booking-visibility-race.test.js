@@ -30,7 +30,7 @@ test('provider confirmation clears a concurrent admin removal on an already-load
     assert.equal(booking.isModified('adminHiddenAt'), false);
     const result = await refreshBooking(booking);
     assert.equal(result.status, 'confirmed');
-    assert.equal(result.paymentStatus, 'paid');
+    assert.equal(result.paymentStatus, 'pending', 'provider reservation confirmation alone does not establish card capture');
     assert.ok(Object.hasOwn(write.$unset, 'adminHiddenAt'));
     assert.ok(Object.hasOwn(write.$unset, 'adminArchiveBatch'));
     assert.equal(persisted.adminHiddenAt, undefined);

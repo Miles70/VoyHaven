@@ -10,6 +10,6 @@ reservationsRouter.get('/:reference', optionalCustomer, async (req, res) => {
   if (!booking) return res.status(404).json({ message: 'Rezervasyon bulunamadı.' });
   requireBookingAccess(req, booking);
   let current = booking;
-  try { current = await refreshBooking(booking); } catch { /* Retain last known state when provider is temporarily unavailable. */ }
+  try { if (booking.kind === 'flight' || booking.payment?.method !== 'card' || booking.providerBooking?.bookingId) current = await refreshBooking(booking); } catch { /* Retain last known state when provider is temporarily unavailable. */ }
   res.json({ booking: bookingPayload(current) });
 });

@@ -27,7 +27,8 @@ function literal(value) { return text(value, 100).replace(/[.*+?^${}()|[\]\\]/g,
 function actor(request) { return request.customer.email || request.customer.providerId; }
 async function audit(request, action, target) { await TravelAdminAudit.create({ actor: actor(request), action, target }); }
 export function bookingFilters(query) {
-  const filter = { adminHiddenAt: { $exists: false } };
+  const filter = { $and: [{ $or: [{ adminHiddenAt: { $exists: false } }, { 'paymentReview.reason': { $exists: true } }] }] };
+  if (query.review === 'true') filter['paymentReview.reason'] = { $exists: true };
   if (query.status && statuses.includes(query.status)) filter.status = query.status;
   if (query.paymentStatus && ['unpaid', 'pending', 'paid', 'failed'].includes(query.paymentStatus)) filter.paymentStatus = query.paymentStatus;
   if (query.q) { const regex = new RegExp(literal(query.q), 'i'); filter.$or = [{ clientReference: regex }, { 'holder.email': regex }, { 'holder.firstName': regex }, { 'holder.lastName': regex }, { 'stay.hotelName': regex }]; }
@@ -36,6 +37,8 @@ export function bookingFilters(query) {
 export function adminBooking(booking) {
   const payment = booking.payment || {};
   return { kind: booking.kind || "hotel", flight: booking.flight || {}, reservation: reservationSummary(booking.providerBooking, booking.kind), clientReference: booking.clientReference, status: booking.status, paymentStatus: booking.paymentStatus, total: booking.total, currency: booking.currency, stay: booking.stay || {}, holder: booking.holder, guests: booking.guests, createdAt: booking.createdAt, updatedAt: booking.updatedAt, paymentExpiresAt: booking.paymentExpiresAt, failureReason: booking.failureReason,
+    confirmationEmail: booking.confirmationEmail?.state ? { state: booking.confirmationEmail.state, acceptedAt: booking.confirmationEmail.acceptedAt } : undefined,
+    paymentReview: booking.paymentReview?.reason ? { reason: booking.paymentReview.reason, funds: booking.paymentReview.funds, refund: booking.paymentReview.refund, checkedAt: booking.paymentReview.checkedAt } : undefined,
     payment: { method: payment.method, networkKey: payment.networkKey, chainId: payment.chainId, token: payment.token, transactionHash: payment.transactionHash, expectedAmount: payment.expectedAmount },
     providerReference: text(booking.providerBooking?.data?.bookingId || booking.providerBooking?.bookingId || '', 120) };
 }
@@ -55,7 +58,7 @@ adminRouter.get('/bookings', async (request, response) => {
 });
 adminRouter.get('/bookings/:reference', async (request, response) => {
   const reference = text(request.params.reference, 150);
-  const [booking, note] = await Promise.all([TravelBooking.findOne({ clientReference: reference, adminHiddenAt: { $exists: false } }).lean(), TravelBookingNote.findOne({ clientReference: reference }).lean()]);
+  const [booking, note] = await Promise.all([TravelBooking.findOne({ clientReference: reference, $or: [{ adminHiddenAt: { $exists: false } }, { 'paymentReview.reason': { $exists: true } }] }).lean(), TravelBookingNote.findOne({ clientReference: reference }).lean()]);
   if (!booking) return response.status(404).json({ message: 'Rezervasyon bulunamadı.' });
   response.json({ booking: adminBooking(booking), note: note?.note || '' });
 });

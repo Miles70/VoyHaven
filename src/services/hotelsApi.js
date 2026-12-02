@@ -1,3 +1,4 @@
+import { cardCheckoutRetryKey } from './cardCheckoutRetry.js';
 import { readBrandedStorage, writeBrandedStorage } from "./brandStorage.js";
 import { getCustomerAccessToken } from "./customerApi";
 const apiBaseUrl = String(import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
@@ -166,14 +167,15 @@ export function verifyTravelPayment(clientReference, { transactionHash, payerAdd
 export function createCardPaymentSession({ offerId, holder, guests, stay, acceptedRevision }) {
   return hotelRequest("/card/session", {
     method: "POST",
-    body: JSON.stringify({ offerId, holder, guests, stay, acceptedRevision }),
+    body: JSON.stringify({ offerId, holder, guests, stay, acceptedRevision, retryKey: cardCheckoutRetryKey("hotel", offerId) }),
   });
 }
 
-export function finalizeCardPayment(clientReference) {
+export function finalizeCardPayment(clientReference, legacySecret) {
   return hotelRequest(`/card/${encodeURIComponent(clientReference)}/finalize`, {
     headers: bookingHeaders(clientReference),
     method: "POST",
+    body: JSON.stringify({ legacySecret }),
   }).then((payload) => payload.booking);
 }
 

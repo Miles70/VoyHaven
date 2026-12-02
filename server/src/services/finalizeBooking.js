@@ -1,3 +1,4 @@
+import { readCardPaymentStatus } from './cardPaymentStatus.js';
 import { reservationSummary } from './bookingState.js';
 import { TravelBooking } from '../models/TravelBooking.js';
 import { bookNuiteeTransaction, bookNuiteeAccount, bookNuiteeFlight, findNuiteeBooking, getNuiteeFlightBooking } from './nuiteeApi.js';
@@ -12,7 +13,11 @@ async function applyResult(b, result) {
   b.providerBooking = publicReservation(result, kind);
   b.status = confirmedProviderBooking(result, kind) ? 'confirmed' : 'processing';
   if (b.status === 'confirmed' || ['completed', 'succeeded'].includes(data.paymentStatus)) b.paymentStatus = 'paid';
-  if (b.status === 'confirmed') { b.paymentExpiresAt = null; b.failureReason = ''; }
+  if (b.status === 'confirmed') {
+    b.paymentExpiresAt = null;
+    b.failureReason = '';
+    b.cardCredentials = undefined;
+  }
   if (b.status === 'confirmed' || b.paymentStatus === 'paid') {
     b.adminHiddenAt = undefined; b.adminArchiveBatch = undefined;
     // A concurrent admin removal may have set these paths after this document
@@ -37,10 +42,50 @@ export async function refreshBooking(b) {
   }
   return applyResult(b, result);
 }
-export async function finalizeBooking(b) {
+export async function finalizeCardBooking(booking, {
+  legacySecret,
+  readStatus = readCardPaymentStatus,
+  finalize = finalizeVerifiedBooking,
+  bookings = TravelBooking,
+} = {}) {
+  if (booking.payment?.method !== 'card') throw new Error('Card payment is required.');
+  if (booking.status === 'confirmed' || booking.bookingAttemptAt) {
+    return booking.status === 'processing' ? refreshBooking(booking) : booking;
+  }
+  if (booking.payment?.terminalStatus === 'canceled') return booking;
+  const status = await readStatus(booking, { legacySecret });
+  if (status === 'verified') return finalize(booking);
+
+  const set = { cardPaymentCheckedAt: new Date() };
+  if (status === 'canceled') {
+    set.status = 'expired';
+    set.paymentStatus = 'failed';
+    set['payment.terminalStatus'] = 'canceled';
+  } else if (booking.paymentExpiresAt && booking.paymentExpiresAt <= set.cardPaymentCheckedAt) {
+    // A local timeout does not prove there was no payment. Keep polling and
+    // keep the original checkout locked until Stripe reports cancellation.
+    set.status = 'expired';
+  }
+  const update = { $set: set };
+  if (status === 'canceled') update.$unset = { cardCredentials: '' };
+  return await bookings.findOneAndUpdate({
+    _id: booking._id,
+    status: { $in: ['awaiting_payment', 'expired'] },
+    bookingAttemptAt: null,
+    'payment.terminalStatus': { $ne: 'canceled' },
+  }, update, { new: true }) || await bookings.findById(booking._id);
+}
+
+export async function finalizeBooking(booking) {
+  if (booking.payment?.method === 'card') return finalizeCardBooking(booking);
+  return finalizeVerifiedBooking(booking);
+}
+
+async function finalizeVerifiedBooking(b) {
+  const cardVerified = b.payment?.method === 'card';
   if (b.status === 'confirmed') return b;
   if (b.bookingAttemptAt) return refreshBooking(b);
-  const claimed = await TravelBooking.findOneAndUpdate({ _id: b._id, bookingAttemptAt: null, status: { $in: ['awaiting_payment', 'processing'] } }, { $set: { bookingAttemptAt: new Date(), status: 'processing' }, $unset: { adminHiddenAt: '', adminArchiveBatch: '' } }, { new: true });
+  const claimed = await TravelBooking.findOneAndUpdate({ _id: b._id, bookingAttemptAt: null, status: { $in: cardVerified ? ['awaiting_payment', 'expired'] : ['awaiting_payment', 'processing'] }, 'payment.terminalStatus': { $ne: 'canceled' } }, { $set: { bookingAttemptAt: new Date(), status: 'processing', ...(cardVerified ? { cardPaymentCheckedAt: new Date() } : {}) }, $unset: { adminHiddenAt: '', adminArchiveBatch: '' } }, { new: true });
   if (!claimed) return TravelBooking.findById(b._id);
   try {
     const result = claimed.kind === 'flight' ? await bookNuiteeFlight(claimed.prebookId, claimed.payment.transactionId)

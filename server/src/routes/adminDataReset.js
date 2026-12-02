@@ -72,7 +72,7 @@ adminDataResetRouter.post('/', async (request, response) => {
     await session.withTransaction(async () => {
       const filter = { adminHiddenAt: { $exists: false }, clientReference: { $in: references }, createdAt: { $lte: cutoff }, updatedAt: { $lte: cutoff } };
       const bookings = await TravelBooking.find(filter).session(session).lean();
-      if (bookings.length !== references.length || bookings.some(b => b.status === 'processing' || b.cryptoVerification?.expiresAt > new Date())) throw fail('Rezervasyonlar değişti veya işlem sürüyor. Önizlemeyi yenile.');
+      if (bookings.length !== references.length || bookings.some(b => b.status === 'processing' || b.cryptoVerification?.expiresAt > new Date() || (b.cardCredentials && ['awaiting_payment', 'expired'].includes(b.status)))) throw fail('Rezervasyonlar değişti veya işlem sürüyor. Önizlemeyi yenile.');
       if (bookings.some(b => b.paymentStatus === 'paid') && request.body.includePaidTests !== true) throw fail('Ödendi görünen kayıtların da test olduğunu doğrula.');
       const archivedAt = new Date();
       const analyticsResult = await TravelAnalytics.updateMany({ createdAt: { $lte: cutoff } }, { $set: { archivedAt, archiveBatch: batchId } }, { session, timestamps: false });

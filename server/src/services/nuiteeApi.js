@@ -322,6 +322,9 @@ export function prebookNuiteeFlight(body) {
   assertBookingReady();
   return requestNuitee(getSettings().dataBaseUrl, '/flights/prebooks', { method: 'POST', body: { ...body, usePaymentSdk: true }, timeoutMs: 125000 });
 }
+export function getNuiteeFlightPrebook(prebookId) {
+  return requestNuitee(getSettings().dataBaseUrl, `/flights/prebooks/${encodeURIComponent(prebookId)}`, { timeoutMs: 10000 });
+}
 export function bookNuiteeFlight(prebookId, transactionId) {
   assertBookingReady();
   return requestNuitee(getSettings().dataBaseUrl, '/flights/bookings', { method: 'POST', body: { prebookId, payment: { method: 'TRANSACTION_ID', transactionId }, customTags: { CHANNEL: 'VOYHAVEN' } }, timeoutMs: 125000 });

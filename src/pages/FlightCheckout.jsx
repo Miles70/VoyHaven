@@ -1,3 +1,4 @@
+import { cardCheckoutRetryKey } from '../services/cardCheckoutRetry.js';
 import { useLanguage } from "../i18n/LanguageContext";
 import { trackTravel } from '../services/analytics';
 import { useFlowText } from '../i18n/flowTranslations';
@@ -14,7 +15,9 @@ export default function FlightCheckout() {
 
   const location = useLocation(), navigate = useNavigate();
   const result = location.state?.result;
-  const reference = new URLSearchParams(location.search).get('flightRef');
+  const returnParams = new URLSearchParams(location.search);
+  const reference = returnParams.get('flightRef');
+  const legacySecret = returnParams.get('payment_intent_client_secret') || undefined;
   const [session, setSession] = useState(null), [booking, setBooking] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false), [attempt, setAttempt] = useState(0);
   const [price, setPrice] = useState(() => ({ total: result?.total, currency: result?.currency }));
   const counts = location.state?.passengers || { adults: 1, children: 0, infants: 0 };
@@ -27,15 +30,15 @@ export default function FlightCheckout() {
       setError('');
       try {
         const current = initial
-          ? (await flightRequest(`/${encodeURIComponent(reference)}/finalize`, { body: {}, reference })).booking
+          ? (await flightRequest(`/${encodeURIComponent(reference)}/finalize`, { body: { legacySecret }, reference })).booking
           : await getTravelReservation(reference);
         if (!active) return;
         setBooking(current);
-        if (current.status === 'processing' && ++polls < 30) timer = setTimeout(() => check(), 6000);
+        if (['awaiting_payment', 'processing'].includes(current.status) && ++polls < 30) timer = setTimeout(() => check(), 6000);
       } catch (e) { if (active) setError(e.message); }
     }
     check(true); return () => { active = false; clearTimeout(timer); };
-  }, [reference, attempt]);
+  }, [reference, legacySecret, attempt]);
   async function submit(e) {
     e.preventDefault(); if (busy) return;
     setBusy(true); setError('');
@@ -43,7 +46,7 @@ export default function FlightCheckout() {
     const contact = Object.fromEntries(['firstName', 'lastName', 'email', 'phoneCountryCode', 'phoneNumber'].map(k => [k, values.get(`contact.${k}`)]));
     const passengers = types.map((type, i) => ({ passengerType: type, ...Object.fromEntries(['firstName', 'lastName', 'birthday', 'gender', 'nationality', 'documentType', 'documentNumber', 'documentIssueCountry', 'documentExpiry'].map(k => [k, ['nationality', 'documentIssueCountry'].includes(k) ? String(values.get(`${i}.${k}`)).toUpperCase() : values.get(`${i}.${k}`)])) }));
     try {
-      const payload = await flightRequest('/checkout', { body: { offerId: result.offer.offerId, contact, passengers, acceptedTotal: price.total, acceptedCurrency: price.currency } });
+      const payload = await flightRequest('/checkout', { body: { offerId: result.offer.offerId, contact, passengers, acceptedTotal: price.total, acceptedCurrency: price.currency, retryKey: cardCheckoutRetryKey("flight", result.offer.offerId) } });
       setSession(payload.paymentSession); setBooking(payload.booking);
       trackTravel('payment_ready', { paymentMethod: 'card' }, payload.booking?.clientReference);
     } catch (e) { if (e.code === 'PRICE_CHANGED') setPrice({ total: e.payload.total, currency: e.payload.currency }); setError(e.message); }

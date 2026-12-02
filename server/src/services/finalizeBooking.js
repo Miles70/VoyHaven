@@ -117,7 +117,7 @@ async function finalizeVerifiedBooking(b) {
 
 const recoveryDelayMs = 150000;
 
-async function dispatchCardBooking(booking, { replay = false, bookings = TravelBooking, submit = submitCardBooking } = {}) {
+async function dispatchCardBooking(booking, { replay = false, observation, bookings = TravelBooking, submit = submitCardBooking } = {}) {
   const now = new Date();
   const filter = { _id: booking._id, status: 'processing', bookingAttemptAt: booking.bookingAttemptAt };
   const update = { $set: { bookingDispatchAt: now, bookingAttemptAt: now } };
@@ -137,7 +137,12 @@ async function dispatchCardBooking(booking, { replay = false, bookings = TravelB
     const failed = error.upstreamStatus === 410;
     claimed.status = failed ? 'failed' : 'processing';
     claimed.failureReason = String(error.message).slice(0, 500);
-    claimed.paymentReview = { reason: failed ? 'booking_failed' : 'booking_unresolved', funds: 'unknown', refund: 'unknown', checkedAt: new Date() };
+    claimed.paymentReview = {
+      reason: failed ? 'booking_failed' : 'booking_unresolved',
+      funds: observation?.funds || claimed.paymentReview?.funds || 'unknown',
+      refund: observation?.refund || claimed.paymentReview?.refund || 'unknown',
+      checkedAt: observation?.checkedAt || claimed.paymentReview?.checkedAt || now,
+    };
     await claimed.save();
     return claimed;
   }
@@ -167,7 +172,7 @@ export async function recoverCardBooking(booking, {
 
   if (booking.status === 'processing') {
     if (booking.bookingDispatchAt === null && payment.status === 'verified' &&
-        (payment.funds === 'authorized' || (payment.funds === 'captured' && payment.refund === 'none'))) return dispatch(booking);
+        (payment.funds === 'authorized' || (payment.funds === 'captured' && payment.refund === 'none'))) return dispatch(booking, { observation: { ...payment, checkedAt: now } });
     if (booking.bookingDispatchAt !== null) {
       try {
         const result = await refresh(booking);
@@ -190,7 +195,7 @@ export async function recoverCardBooking(booking, {
               }, { new: true });
             }
             // Nuitée documents idempotent flight book calls for this same prebook.
-            return dispatch(booking, { replay: true });
+            return dispatch(booking, { replay: true, observation: { ...payment, checkedAt: now } });
           }
         }
       } catch {

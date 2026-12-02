@@ -1,3 +1,4 @@
+import { TravelBooking } from '../src/models/TravelBooking.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { adminBooking, bookingFilters } from '../src/routes/admin.js';
@@ -37,6 +38,8 @@ test('ambiguous flight attempt uses read-before-bounded-replay, with the same do
   const dispatch = async (record, options) => {
     assert.equal(record.prebookId, flight.prebookId);
     assert.equal(options.replay, true);
+    assert.equal(options.observation.funds, 'authorized');
+    assert.equal(options.observation.checkedAt, now);
     calls++;
   };
   const probe = async (record, data) => recoverCardBooking(record, {
@@ -133,4 +136,32 @@ test('booking confirmation retains payment tracking until capture is independent
   });
   assert.equal(paid.paymentStatus, 'paid');
   assert.equal(paid.paymentReview, undefined);
+});
+
+
+test('ambiguous sandbox flight retry retains the last verified authorization for admin review', async t => {
+  t.mock.method(TravelBooking, 'findOneAndUpdate', async (_filter, update) => ({
+    ...flight, ...update.$set, bookingReplayCount: 1, async save() {},
+  }));
+  const apiKey = process.env.NUITEE_API_KEY;
+  const nodeEnv = process.env.NODE_ENV;
+  process.env.NUITEE_API_KEY = 'sand_fixture';
+  process.env.NODE_ENV = 'test';
+  t.after(() => {
+    if (apiKey === undefined) delete process.env.NUITEE_API_KEY; else process.env.NUITEE_API_KEY = apiKey;
+    if (nodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = nodeEnv;
+  });
+  const providerFetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('provider response unavailable'); });
+  const flight = { ...booking, kind: 'flight', bookingDispatchAt: booking.bookingAttemptAt };
+  const result = await recoverCardBooking(flight, {
+    observe: authorized, refresh: async record => record, bookings, now,
+    getFlightPrebook: async () => ({ data: [{
+      prebookId: flight.prebookId, transactionId: flight.payment.transactionId, price: flight.total, currency: flight.currency,
+    }] }),
+  });
+  assert.equal(result.status, 'processing');
+  assert.equal(result.paymentReview.reason, 'booking_unresolved');
+  assert.equal(result.paymentReview.funds, 'authorized');
+  assert.equal(result.paymentReview.checkedAt, now);
+  assert.equal(providerFetch.mock.callCount(), 1);
 });

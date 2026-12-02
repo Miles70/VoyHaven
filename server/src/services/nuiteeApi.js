@@ -235,6 +235,10 @@ export function prebookNuiteeRate(body) {
   });
 }
 
+export function getNuiteeHotelPrebook(prebookId) {
+  return requestNuitee(getSettings().bookingBaseUrl, `/prebooks/${encodeURIComponent(prebookId)}`, { timeoutMs: 10000 });
+}
+
 export function bookNuiteeTransaction(body) {
   assertBookingReady();
   const transactionId = String(body?.transactionId || "").trim();

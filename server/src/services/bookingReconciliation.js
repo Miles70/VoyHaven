@@ -1,14 +1,30 @@
 import { TravelBooking } from '../models/TravelBooking.js';
-import { finalizeCardBooking, refreshBooking } from './finalizeBooking.js';
+import { finalizeCardBooking, recoverCardBooking, refreshBooking } from './finalizeBooking.js';
 
-export async function reconcileBookings({ bookings = TravelBooking, finalize = finalizeCardBooking, refresh = refreshBooking } = {}) {
+export async function reconcileBookings({ bookings = TravelBooking, finalize = finalizeCardBooking, refresh = refreshBooking, recover = recoverCardBooking } = {}) {
   const now = Date.now();
   const [attempted, cards] = await Promise.all([
-    bookings.find({ status: 'processing', bookingAttemptAt: { $lt: new Date(now - 130000) } })
-      .sort({ updatedAt: 1 }).limit(20),
+    bookings.find({
+      bookingAttemptAt: { $lt: new Date(now - 150000) },
+      $or: [
+        { status: 'processing' },
+        { status: 'confirmed', 'payment.method': 'card', $or: [
+          { paymentStatus: 'pending' },
+          { 'paymentReview.refund': { $in: ['pending', 'partial', 'failed'] } },
+        ] },
+        { status: 'failed', 'payment.method': 'card', 'paymentReview.refund': { $ne: 'refunded' }, 'paymentReview.funds': { $ne: 'canceled' } },
+      ],
+      $and: [{ $or: [
+        { bookingRecoveryCheckedAt: null },
+        { bookingRecoveryCheckedAt: { $lt: new Date(now - 60000) } },
+      ] }],
+    }).sort({ bookingRecoveryCheckedAt: 1, bookingAttemptAt: 1 }).limit(20),
     bookings.find({
       'payment.method': 'card',
-      cardCredentials: { $exists: true },
+      $and: [{ $or: [
+        { cardCredentials: { $exists: true } },
+        { cardCredentials: { $exists: false }, paymentExpiresAt: { $gte: new Date(now - 24 * 60 * 60000) } },
+      ] }],
       'payment.terminalStatus': { $ne: 'canceled' },
       status: { $in: ['awaiting_payment', 'expired'] },
       bookingAttemptAt: null,
@@ -27,7 +43,7 @@ export async function reconcileBookings({ bookings = TravelBooking, finalize = f
   // Keep verified cards moving even when an older supplier lookup is slow.
   await Promise.all([
     ...cards.map(booking => reconcile(booking, finalize)),
-    ...attempted.map(booking => reconcile(booking, refresh)),
+    ...attempted.map(booking => reconcile(booking, booking.payment?.method === 'card' ? recover : refresh)),
   ]);
 }
 

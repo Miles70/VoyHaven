@@ -61,6 +61,8 @@ test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes req
   process.env.NUITEE_API_KEY = 'production_fixture_only';
   const restoreClaims = mockCardClaims();
   let total = 369, created = 0;
+  const oldFindOne = TravelBooking.findOne;
+  TravelBooking.findOne = async () => null;
   TravelBooking.create = async () => { created++; throw new Error('must not create payment before consent'); };
   globalThis.fetch = async (input, options) => {
     const url = new URL(input);
@@ -86,7 +88,7 @@ test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes req
     }
     assert.equal(created, 0);
   } finally {
-    await new Promise(resolve => server.close(resolve)); globalThis.fetch = oldFetch; TravelBooking.create = oldCreate; restoreClaims();
+    await new Promise(resolve => server.close(resolve)); globalThis.fetch = oldFetch; TravelBooking.create = oldCreate; TravelBooking.findOne = oldFindOne; restoreClaims();
     if (oldKey === undefined) delete process.env.NUITEE_API_KEY; else process.env.NUITEE_API_KEY = oldKey;
   }
 });

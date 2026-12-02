@@ -130,7 +130,12 @@ cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async 
     const stayIdentity = stay.hotelId && stay.checkin && stay.checkout
       ? [stay.hotelId, stay.checkin, stay.checkout]
       : offerId;
-    claim = await claimCardCheckout(request.body?.retryKey, ['hotel', stayIdentity, holder.email, checkoutGuestName(bookingGuests[0])]);
+    claim = await claimCardCheckout(request.body?.retryKey, ['hotel', stayIdentity, holder.email, checkoutGuestName(bookingGuests[0])], {
+      legacyFilter: { kind: { $ne: 'flight' }, 'holder.email': holder.email, $or: [
+        { offerId },
+        ...(Array.isArray(stayIdentity) ? [{ 'stay.hotelId': stay.hotelId, 'stay.checkin': stay.checkin, 'stay.checkout': stay.checkout }] : []),
+      ] },
+    });
     response.set("Cache-Control", "no-store");
     if (claim.booking) {
       if (request.body?.acceptedRevision !== claim.booking.rateTerms.revision) {

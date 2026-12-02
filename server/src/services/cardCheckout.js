@@ -10,7 +10,9 @@ export function checkoutGuestName(person) {
   return [person.firstName, person.lastName].map(name => name.toLowerCase().replace(/\s+/g, ' '));
 }
 
-export async function claimCardCheckout(retryKey, identity, { claims = CardCheckout, bookings = TravelBooking } = {}) {
+export async function claimCardCheckout(retryKey, identity, { claims = CardCheckout, bookings = TravelBooking, legacyFilter } = {}) {
+  // Older clients may open one session. Without a retry capability they cannot retrieve its secret.
+  if (retryKey === undefined) retryKey = randomUUID();
   if (typeof retryKey !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(retryKey)) {
     throw Object.assign(new Error('A checkout retry key is required.'), { statusCode: 400 });
   }
@@ -24,7 +26,19 @@ export async function claimCardCheckout(retryKey, identity, { claims = CardCheck
     const lease = randomUUID();
     try {
       await claims.create({ _id: key, lease });
-      return { key, access, release: () => claims.deleteOne({ _id: key, lease }) };
+      const release = () => claims.deleteOne({ _id: key, lease });
+      if (legacyFilter) {
+        try {
+          const legacy = await bookings.findOne({ ...legacyFilter, cardCheckoutKey: { $exists: false },
+            'payment.method': 'card', 'payment.terminalStatus': { $ne: 'canceled' },
+            status: { $in: ['awaiting_payment', 'processing', 'expired', 'failed'] } });
+          if (legacy) throw conflict('An existing payment session must be resolved before trying again.');
+        } catch (error) {
+          await release();
+          throw error;
+        }
+      }
+      return { key, access, release };
     } catch (error) {
       if (error.code !== 11000) throw error;
     }

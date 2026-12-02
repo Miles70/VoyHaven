@@ -36,9 +36,9 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
   const flightPrice = 190, flightCurrency = 'EUR';
   const providerResult = () => ({ bookingId: 'provider-id', status: mode === 'confirmed' ? 'CONFIRMED' : 'PENDING_CONFIRMATION', clientReference: [...records.values()].at(-1)?.clientReference, hotelConfirmationCode: 'HTL-123', bookingRef: 'PNR-ABC' });
   TravelBooking.create = async value => { const b = { _id: String(records.size), kind: 'hotel', status: 'awaiting_payment', bookingAttemptAt: null, ...value, async save() { return this; } }; records.set(b.clientReference, b); return b; };
-  TravelBooking.findOne = async q => records.get(q.clientReference) || [...records.values()].find(b => q.cardCheckoutKey && b.cardCheckoutKey === q.cardCheckoutKey) || null;
+  TravelBooking.findOne = async q => records.get(q.clientReference) || [...records.values()].find(b => typeof q.cardCheckoutKey === 'string' && b.cardCheckoutKey === q.cardCheckoutKey) || null;
   TravelBooking.findById = async id => [...records.values()].find(b => b._id === id);
-  TravelBooking.findOneAndUpdate = async (q, update) => { const b = await TravelBooking.findById(q._id); if (b.bookingAttemptAt || !q.status.$in.includes(b.status)) return null; const { 'payment.terminalStatus': terminal, ...fields } = update.$set; Object.assign(b, fields); if (terminal) b.payment.terminalStatus = terminal; return b; };
+  TravelBooking.findOneAndUpdate = async (q, update) => { const b = await TravelBooking.findById(q._id); if (q.status.$in ? b.bookingAttemptAt || !q.status.$in.includes(b.status) : q.status !== b.status || q.bookingAttemptAt !== b.bookingAttemptAt || (q.bookingDispatchAt && b.bookingDispatchAt !== null)) return null; const { 'payment.terminalStatus': terminal, ...fields } = update.$set; Object.assign(b, fields); if (terminal) b.payment.terminalStatus = terminal; return b; };
   globalThis.fetch = async (input, options) => {
     const url = new URL(input);
     if (url.hostname === 'api.stripe.com') {
@@ -103,7 +103,7 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
     records.get(flight.booking.clientReference).adminHiddenAt = new Date(); records.get(flight.booking.clientReference).adminArchiveBatch = 'fixture-flight-archive';
     stripeStatus = 'processing';
     const flightBooking = records.get(flight.booking.clientReference);
-    const workerBookings = { find: filter => ({ sort: () => ({ limit: () => filter.cardCredentials ? [flightBooking] : [] }) }) };
+    const workerBookings = { find: filter => ({ sort: () => ({ limit: () => filter.status?.$in ? [flightBooking] : [] }) }) };
     flightBooking.paymentExpiresAt = new Date(Date.now() - 1000);
     await reconcileBookings({ bookings: workerBookings });
     assert.equal(flightBooking.status, 'expired');

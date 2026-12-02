@@ -33,7 +33,9 @@ flightBookingsRouter.post('/checkout', checkoutLimiter, optionalCustomer, async 
   const guestNames = passengers.map(person => [...checkoutGuestName(person), person.birthday].join('\u001f')).sort();
   const legs = journey.segments.map(({ originCode, destinationCode, departureTime, arrivalTime }) => [originCode, destinationCode, departureTime, arrivalTime]);
   const itinerary = legs.every(leg => leg.every(Boolean)) ? legs : offerId;
-  const claim = await claimCardCheckout(req.body.retryKey, ['flight', itinerary, contact.email.toLowerCase(), guestNames]);
+  const claim = await claimCardCheckout(req.body.retryKey, ['flight', itinerary, contact.email.toLowerCase(), guestNames], {
+    legacyFilter: { kind: 'flight', offerId, 'holder.email': contact.email.toLowerCase() },
+  });
   if (claim.booking) {
     const change = flightPriceChange(req.body, claim.booking.total, claim.booking.currency);
     if (change) return res.status(409).json(change);

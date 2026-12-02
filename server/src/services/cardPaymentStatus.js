@@ -1,4 +1,4 @@
-import { getNuiteeFlightPrebook, getNuiteeStatus } from './nuiteeApi.js';
+import { getNuiteeFlightPrebook, getNuiteeHotelPrebook, getNuiteeStatus } from './nuiteeApi.js';
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
 const zeroDecimal = new Set('BIF CLP DJF GNF JPY KMF KRW MGA PYG RWF VND VUV XAF XOF XPF'.split(' '));
@@ -50,7 +50,7 @@ export function stripeMinorAmount(total, currency) {
 export function classifyCardIntent(intent, booking, environment) {
   const amount = stripeMinorAmount(booking.total, booking.currency);
   if (!amount || intent?.id !== booking.payment.transactionId || intent.object !== 'payment_intent' ||
-      intent.livemode !== (environment === 'production') || intent.currency !== booking.currency.toLowerCase() ||
+      (intent.livemode !== undefined && intent.livemode !== (environment === 'production')) || intent.currency !== booking.currency.toLowerCase() ||
       intent.amount !== amount) return 'unverified';
   if (intent.status === 'canceled') return 'canceled';
   if (intent.status === 'succeeded' && (intent.amount_received === undefined || intent.amount_received === amount)) return 'verified';
@@ -62,37 +62,72 @@ export function classifyCardIntent(intent, booking, environment) {
 async function lookupCardCredentials(booking, environment, legacySecret) {
   const { transactionId } = booking.payment;
   if (booking.cardCredentials) return openCardCredentials(booking.cardCredentials, transactionId);
-  if (booking.kind === 'flight' && booking.prebookId) {
-    const { data } = await getNuiteeFlightPrebook(booking.prebookId);
-    const prebook = Array.isArray(data) ? data[0] : data;
-    if (prebook?.transactionId !== transactionId || Number(prebook.price) !== booking.total || prebook.currency !== booking.currency) return null;
-    return stripeCredentials(prebook, environment);
-  }
-  return legacySecret && stripeCredentials({ transactionId, secretKey: legacySecret }, environment);
+  if (legacySecret && booking.kind !== 'flight') return stripeCredentials({ transactionId, secretKey: legacySecret }, environment);
+  if (!booking.prebookId) return null;
+  const getPrebook = booking.kind === 'flight' ? getNuiteeFlightPrebook : getNuiteeHotelPrebook;
+  const { data } = await getPrebook(booking.prebookId);
+  const prebook = Array.isArray(data) ? data[0] : data;
+  if (prebook?.transactionId !== transactionId || Number(prebook.price) !== booking.total || prebook.currency !== booking.currency) return null;
+  return stripeCredentials(prebook, environment);
 }
 
-export async function readCardPaymentStatus(booking, { fetchIntent = fetch, legacySecret } = {}) {
+export async function observeCardPayment(booking, { fetchIntent = fetch, legacySecret, settlement = false } = {}) {
   const { transactionId } = booking.payment;
-  const currentEnvironment = getNuiteeStatus().environment;
-  if (currentEnvironment === 'unconfigured') return 'unverified';
-  let credentials;
+  const environment = getNuiteeStatus().environment;
+  const unknown = { status: 'unverified', funds: 'unknown' };
+  if (environment === 'unconfigured') return unknown;
+  const readKey = process.env.NUITEE_STRIPE_READ_KEY || '';
+  const mode = environment === 'production' ? 'live' : 'test';
+  const privileged = settlement && readKey.startsWith(`rk_${mode}_`);
   try {
-    credentials = await lookupCardCredentials(booking, currentEnvironment, legacySecret);
+    const credentials = privileged ? null : await lookupCardCredentials(booking, environment, legacySecret);
+    if (!privileged && credentials?.environment !== environment) return unknown;
+    const url = new URL('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(transactionId));
+    if (credentials) url.searchParams.set('client_secret', credentials.secretKey);
+    const headers = { Authorization: 'Bearer ' + (privileged ? readKey : credentials.publishableKey) };
+    const get = async url => {
+      const response = await fetchIntent(url, { headers, signal: AbortSignal.timeout(8000), redirect: 'error' });
+      if (!response.ok) throw new Error('Stripe lookup unavailable.');
+      return response.json();
+    };
+    const intent = await get(url);
+    const status = classifyCardIntent(intent, booking, environment);
+    if (status === 'unverified') return unknown;
+    if (status === 'canceled') return { status, funds: 'canceled' };
+    if (status !== 'verified') return { status, funds: 'pending' };
+    if (privileged && intent.status === 'succeeded' && intent.amount_received !== stripeMinorAmount(booking.total, booking.currency)) return unknown;
+    if (intent.status === 'requires_capture') return { status, funds: 'authorized' };
+    if (!settlement) return { status, funds: 'captured' };
+    if (!privileged) return { status, funds: 'captured', refund: 'unknown' };
+
+    const refundsURL = new URL('https://api.stripe.com/v1/refunds');
+    refundsURL.searchParams.set('payment_intent', transactionId);
+    refundsURL.searchParams.set('limit', '100');
+    try {
+      const list = await get(refundsURL);
+      return { status, funds: 'captured', refund: refundStatus(list, booking) };
+    } catch {
+      return { status, funds: 'captured', refund: 'unknown' };
+    }
   } catch {
-    return 'unverified';
+    return unknown;
   }
-  if (!credentials || credentials.environment !== currentEnvironment) return 'unverified';
-  const url = new URL('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(transactionId));
-  url.searchParams.set('client_secret', credentials.secretKey);
-  try {
-    const response = await fetchIntent(url, {
-      headers: { Authorization: 'Bearer ' + credentials.publishableKey },
-      signal: AbortSignal.timeout(8000),
-      redirect: 'error',
-    });
-    if (!response.ok) return 'unverified';
-    return classifyCardIntent(await response.json(), booking, credentials.environment);
-  } catch {
-    return 'unverified';
-  }
+}
+
+export function refundStatus(list, booking) {
+  const expected = stripeMinorAmount(booking.total, booking.currency);
+  if (!expected || list?.object !== 'list' || list.has_more !== false || !Array.isArray(list.data)) return 'unknown';
+  if (list.data.some(row => row?.payment_intent !== booking.payment.transactionId ||
+      row.currency !== booking.currency.toLowerCase() || !Number.isSafeInteger(row.amount) || row.amount <= 0 ||
+      !['succeeded', 'pending', 'requires_action', 'failed', 'canceled'].includes(row.status))) return 'unknown';
+  const total = list.data.reduce((sum, row) => sum + (row.status === 'succeeded' ? row.amount : 0), 0);
+  if (total > expected) return 'unknown';
+  if (total === expected) return 'refunded';
+  if (list.data.some(row => ['pending', 'requires_action'].includes(row.status))) return 'pending';
+  if (total) return 'partial';
+  return list.data.length ? 'failed' : 'none';
+}
+
+export async function readCardPaymentStatus(booking, options) {
+  return (await observeCardPayment(booking, options)).status;
 }

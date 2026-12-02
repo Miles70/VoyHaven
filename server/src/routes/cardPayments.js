@@ -181,6 +181,7 @@ cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async 
         method: "card",
         provider: "nuitee",
         transactionId,
+        stripeIntentId: credentials.intentId,
       },
       paymentExpiresAt: new Date(Date.now() + 55 * 60 * 1000),
     });

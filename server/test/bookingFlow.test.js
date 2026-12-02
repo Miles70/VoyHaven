@@ -49,8 +49,8 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
     if (!url.hostname.endsWith('liteapi.travel')) return originalFetch(input, options);
     if (url.pathname.endsWith('/verify')) return Response.json({ data: [{ journey }] });
     if (url.pathname.endsWith('/prebooks')) return Response.json({ data: [{ prebookId: 'prebook-flight', transactionId: 'pi_flightFixture', secretKey: 'pi_flightFixture_secret_fixture', publishableKey: 'pk_test_fixture', price: flightPrice, currency: flightCurrency, booking: { bookingId: 'provider-id' } }] });
-    if (url.pathname.endsWith('/prebook')) { prebooks++; assert.equal(JSON.parse(options.body).usePaymentSdk, true); return Response.json({ data: { prebookId: 'prebook-hotel', transactionId: 'pi_hotelFixture', secretKey: 'pi_hotelFixture_secret_fixture', publishableKey: 'pk_test_fixture', price: 175, currency: 'USD' } }); }
-    if (options?.method === 'POST') { providerPosts++; assert.equal(JSON.parse(options.body).payment.method, 'TRANSACTION_ID'); return Response.json({ data: url.hostname === 'book.liteapi.travel' ? providerResult() : [providerResult()] }); }
+    if (url.pathname.endsWith('/prebook')) { prebooks++; assert.equal(JSON.parse(options.body).usePaymentSdk, true); return Response.json({ data: { prebookId: 'prebook-hotel', transactionId: 'hotel-provider-reference', secretKey: 'pi_hotelFixture_secret_fixture', publishableKey: 'pk_test_fixture', price: 175, currency: 'USD' } }); }
+    if (options?.method === 'POST') { providerPosts++; const payment = JSON.parse(options.body).payment; assert.equal(payment.method, 'TRANSACTION_ID'); assert.equal(payment.transactionId, url.hostname === 'book.liteapi.travel' ? 'hotel-provider-reference' : 'pi_flightFixture'); return Response.json({ data: url.hostname === 'book.liteapi.travel' ? providerResult() : [providerResult()] }); }
     return Response.json({ data: [providerResult()] });
   };
   const server = createApp().listen(0); await once(server, 'listening'); const base = `http://localhost:${server.address().port}/api`;

@@ -75,7 +75,7 @@ flightBookingsRouter.post('/checkout', checkoutLimiter, optionalCustomer, async 
       currency,
       paymentStatus: 'pending',
       flight: { segments: journey.segments, baggage: journey.baggage, terms: journey.terms, providerBookingId: data.booking?.bookingId || '' },
-      payment: { method: 'card', provider: 'nuitee', transactionId: data.transactionId },
+      payment: { method: 'card', provider: 'nuitee', transactionId: data.transactionId, stripeIntentId: credentials.intentId },
       paymentExpiresAt: new Date(Date.now() + 15 * 60000),
     });
     return res.status(201).json(cardSessionResponse(booking, credentials, claim.access, bookingPayload));

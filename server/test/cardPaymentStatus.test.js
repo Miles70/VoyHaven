@@ -67,3 +67,26 @@ test('local expiry retains the payment lock; only Stripe cancellation makes it t
   assert.equal(canceled.paymentStatus, 'failed');
   assert.equal(canceled['payment.terminalStatus'], 'canceled');
 });
+
+test('Nuitée hotel transaction reference and Stripe intent ID remain separate', async () => {
+  const oldKey = process.env.NUITEE_API_KEY;
+  process.env.NUITEE_API_KEY = 'sand_isolated_fixture';
+  try {
+    const providerReference = 'nuitee-transaction-fixture';
+    const credentials = stripeCredentials({ transactionId: providerReference, secretKey: 'pi_fixture_secret_fixture', publishableKey: 'pk_test_fixture' }, 'sandbox');
+    assert.equal(credentials.intentId, 'pi_fixture');
+    const record = {
+      ...booking, payment: { method: 'card', transactionId: providerReference, stripeIntentId: credentials.intentId },
+      cardCredentials: sealCardCredentials(credentials, providerReference),
+    };
+    const status = await readCardPaymentStatus(record, { fetchIntent: async url => {
+      assert.equal(url.pathname, '/v1/payment_intents/pi_fixture');
+      return Response.json(intent);
+    } });
+    assert.equal(status, 'verified');
+    assert.equal(record.payment.transactionId, providerReference);
+    assert.throws(() => stripeCredentials({ transactionId: 'pi_other', secretKey: 'pi_fixture_secret_fixture', publishableKey: 'pk_test_fixture' }, 'sandbox'));
+  } finally {
+    if (oldKey === undefined) delete process.env.NUITEE_API_KEY; else process.env.NUITEE_API_KEY = oldKey;
+  }
+});

@@ -30,11 +30,13 @@ export function stripeCredentials(data, environment) {
   const { secretKey, transactionId } = data;
   const publishableKey = data.publishableKey || process.env.NUITEE_STRIPE_PUBLISHABLE_KEY || '';
   const prefix = environment === 'production' ? 'pk_live_' : 'pk_test_';
-  if (!/^pi_[a-zA-Z0-9]+$/.test(transactionId || '') || (typeof secretKey !== 'string' || !secretKey.startsWith(transactionId + '_secret_')) ||
+  const intentId = typeof secretKey === 'string' && secretKey.match(/^(pi_[a-zA-Z0-9]+)_secret_.+$/)?.[1];
+  if (typeof transactionId !== 'string' || !transactionId.trim() || !intentId ||
+      (transactionId.startsWith('pi_') && transactionId !== intentId) ||
       (typeof publishableKey !== 'string' || !publishableKey.startsWith(prefix))) {
     throw Object.assign(new Error('Payment verification credentials are unavailable.'), { statusCode: 503 });
   }
-  return { secretKey, publishableKey, environment };
+  return { secretKey, publishableKey, environment, intentId };
 }
 
 export function stripeMinorAmount(total, currency) {
@@ -49,7 +51,7 @@ export function stripeMinorAmount(total, currency) {
 
 export function classifyCardIntent(intent, booking, environment) {
   const amount = stripeMinorAmount(booking.total, booking.currency);
-  if (!amount || intent?.id !== booking.payment.transactionId || intent.object !== 'payment_intent' ||
+  if (!amount || intent?.id !== (booking.payment.stripeIntentId || booking.payment.transactionId) || intent.object !== 'payment_intent' ||
       (intent.livemode !== undefined && intent.livemode !== (environment === 'production')) || intent.currency !== booking.currency.toLowerCase() ||
       intent.amount !== amount) return 'unverified';
   if (intent.status === 'canceled') return 'canceled';
@@ -62,7 +64,7 @@ export function classifyCardIntent(intent, booking, environment) {
 async function lookupCardCredentials(booking, environment, legacySecret) {
   const { transactionId } = booking.payment;
   if (booking.cardCredentials) return openCardCredentials(booking.cardCredentials, transactionId);
-  if (legacySecret && booking.kind !== 'flight') return stripeCredentials({ transactionId, secretKey: legacySecret }, environment);
+  if (legacySecret && booking.kind !== 'flight' && /^pi_[a-zA-Z0-9]+$/.test(transactionId)) return stripeCredentials({ transactionId, secretKey: legacySecret }, environment);
   if (!booking.prebookId) return null;
   const getPrebook = booking.kind === 'flight' ? getNuiteeFlightPrebook : getNuiteeHotelPrebook;
   const { data } = await getPrebook(booking.prebookId);
@@ -82,7 +84,10 @@ export async function observeCardPayment(booking, { fetchIntent = fetch, legacyS
   try {
     const credentials = privileged ? null : await lookupCardCredentials(booking, environment, legacySecret);
     if (!privileged && credentials?.environment !== environment) return unknown;
-    const url = new URL('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(transactionId));
+    const intentId = booking.payment.stripeIntentId || credentials?.intentId || transactionId;
+    if (!/^pi_[a-zA-Z0-9]+$/.test(intentId) || (credentials?.intentId && credentials.intentId !== intentId)) return unknown;
+    const stripeBooking = { total: booking.total, currency: booking.currency, payment: { stripeIntentId: intentId } };
+    const url = new URL('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(intentId));
     if (credentials) url.searchParams.set('client_secret', credentials.secretKey);
     const headers = { Authorization: 'Bearer ' + (privileged ? readKey : credentials.publishableKey) };
     const get = async url => {
@@ -91,7 +96,7 @@ export async function observeCardPayment(booking, { fetchIntent = fetch, legacyS
       return response.json();
     };
     const intent = await get(url);
-    const status = classifyCardIntent(intent, booking, environment);
+    const status = classifyCardIntent(intent, stripeBooking, environment);
     if (status === 'unverified') return unknown;
     if (status === 'canceled') return { status, funds: 'canceled' };
     if (status !== 'verified') return { status, funds: 'pending' };
@@ -101,11 +106,11 @@ export async function observeCardPayment(booking, { fetchIntent = fetch, legacyS
     if (!privileged) return { status, funds: 'captured', refund: 'unknown' };
 
     const refundsURL = new URL('https://api.stripe.com/v1/refunds');
-    refundsURL.searchParams.set('payment_intent', transactionId);
+    refundsURL.searchParams.set('payment_intent', intentId);
     refundsURL.searchParams.set('limit', '100');
     try {
       const list = await get(refundsURL);
-      return { status, funds: 'captured', refund: refundStatus(list, booking) };
+      return { status, funds: 'captured', refund: refundStatus(list, stripeBooking) };
     } catch {
       return { status, funds: 'captured', refund: 'unknown' };
     }
@@ -117,7 +122,7 @@ export async function observeCardPayment(booking, { fetchIntent = fetch, legacyS
 export function refundStatus(list, booking) {
   const expected = stripeMinorAmount(booking.total, booking.currency);
   if (!expected || list?.object !== 'list' || list.has_more !== false || !Array.isArray(list.data)) return 'unknown';
-  if (list.data.some(row => row?.payment_intent !== booking.payment.transactionId ||
+  if (list.data.some(row => row?.payment_intent !== (booking.payment.stripeIntentId || booking.payment.transactionId) ||
       row.currency !== booking.currency.toLowerCase() || !Number.isSafeInteger(row.amount) || row.amount <= 0 ||
       !['succeeded', 'pending', 'requires_action', 'failed', 'canceled'].includes(row.status))) return 'unknown';
   const total = list.data.reduce((sum, row) => sum + (row.status === 'succeeded' ? row.amount : 0), 0);

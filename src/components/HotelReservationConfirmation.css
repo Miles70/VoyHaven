@@ -1,0 +1,83 @@
+.travelCheckoutState:has(> .hotelConfirmation) {
+  background: #fff;
+  min-height: min(100vh, 650px);
+  padding: 40px 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hotelConfirmation {
+  width: min(100%, 580px);
+  color: #132744;
+  overflow-wrap: anywhere;
+}
+
+.hotelConfirmationMark {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  aspect-ratio: 1;
+  margin: 0 auto 22px;
+  border: 1px solid #e2ddf6;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #edf8ff, #f4eefe);
+  box-shadow: 0 0 0 8px #f7f6fc;
+  color: #16794a;
+  animation: hotelConfirmationArrive .42s ease-out both;
+}
+
+@keyframes hotelConfirmationArrive {
+  from { transform: scale(.88); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.hotelConfirmation h1 {
+  font-size: clamp(1.55rem, 5vw, 2.05rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.travelCheckoutState .hotelConfirmationName {
+  margin-top: 8px;
+  font-weight: 650;
+}
+
+.hotelConfirmationDetails {
+  display: grid;
+  gap: 5px;
+  margin-top: 15px;
+  font-size: .9rem;
+}
+
+.hotelConfirmationActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.travelCheckoutState .hotelConfirmationActions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+
+.travelCheckoutState .hotelConfirmationActions a:last-child {
+  border-color: #dcd8ee;
+  background: #fff;
+  color: #403575;
+}
+
+.hotelConfirmationActions a:focus-visible {
+  outline: 3px solid #6552cb;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotelConfirmationMark { animation: none; }
+  .travelCheckoutState .hotelConfirmationActions a:hover { transform: none; }
+}

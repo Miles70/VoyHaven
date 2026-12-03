@@ -36,6 +36,8 @@ test('provider confirmation clears a concurrent admin removal on an already-load
     assert.equal(persisted.adminHiddenAt, undefined);
     assert.equal(persisted.adminArchiveBatch, undefined);
     assert.equal(persisted.status, 'confirmed');
+    assert.ok(write.$set.confirmationEmailQueuedAt instanceof Date);
+    assert.equal(Object.hasOwn(write.$set, 'confirmationEmail'), false);
   } finally {
     globalThis.fetch = originalFetch; TravelBooking.collection.updateOne = originalUpdate;
     if (oldKey === undefined) delete process.env.NUITEE_API_KEY; else process.env.NUITEE_API_KEY = oldKey;

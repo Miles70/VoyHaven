@@ -20,6 +20,11 @@ const travelBookingSchema = new mongoose.Schema(
     adminHiddenAt: { type: Date, index: true },
     adminArchiveBatch: { type: String, index: true },
     accessTokenHash: { type: String, default: "" },
+    confirmationEmailQueuedAt: Date,
+    confirmationEmail: { type: new mongoose.Schema({
+      state: String, firstAttemptAt: Date, lease: String, leaseUntil: Date,
+      payload: mongoose.Schema.Types.Mixed, messageId: String, acceptedAt: Date,
+    }, { _id: false }), default: undefined },
     bookingAttemptAt: { type: Date, default: null },
     cryptoVerification: { type: new mongoose.Schema({ token: String, expiresAt: Date }, { _id: false }), default: undefined },
     customerId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer", default: null, index: true },

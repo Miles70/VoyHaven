@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { baggageRows, baggageText } from './flightBaggage.js';
+import { reservationDocumentCopy } from '../i18n/reservationDocumentTranslations.js';
 import { flowText } from '../i18n/flowTranslations';
 
 const width = 595;
@@ -9,50 +10,36 @@ const usable = width - 2 * margin;
 const ink = '#142746';
 const muted = '#435773';
 
-const fields = {
-  hotel: ['Otel rezervasyon belgesi', 'Hotel reservation document'],
-  flight: ['Uçuş rezervasyon belgesi', 'Flight reservation document'],
-  provisional: ['Bu rezervasyon kesinleşmemiştir. Bilet veya voucher yerine geçmez.', 'This reservation is not confirmed. This document is not a ticket or voucher.'],
-  record: ['Rezervasyon bilgileri', 'Reservation details'],
-  stay: ['Konaklama', 'Stay'],
-  itinerary: ['Uçuş planı', 'Flight itinerary'],
-  outbound: ['Gidiş', 'Outbound'],
-  inbound: ['Dönüş', 'Return'],
-  airline: ['Havayolu', 'Airline'],
-  departure: ['Kalkış', 'Departure'],
-  arrival: ['Varış', 'Arrival'],
-  connection: ['Aktarma', 'Connection'],
-  stops: ['Ara durak', 'Intermediate stops'],
-  baggage: ['Dahil bagaj', 'Included baggage'],
-  unspecified: ['Bilgi belirtilmemiş', 'Not specified'],
-  notIncluded: ['Dahil değil', 'Not included'],
-  pieces: ['adet', 'pc'],
-  cabin: ['Kabin bagajı', 'Cabin baggage'],
-  checked: ['Kayıtlı bagaj', 'Checked baggage'],
-  personal: ['Kişisel eşya', 'Personal item'],
-  travelers: ['Yolcular / Misafirler', 'Passengers / Guests'],
-  holder: ['Rezervasyon sahibi', 'Booking holder'],
-  cancelled: ['İptal edildi', 'Cancelled'],
-};
-
 const name = person => [person?.firstName, person?.lastName].filter(Boolean).join(' ');
-const dateTime = value => typeof value === 'string' ? value.replace('T', ' ') : '';
-const status = (value, statuses, ui, t) => ['cancelled', 'canceled'].includes(value) ? t('cancelled') : ui(statuses[value]) || value;
+function formatTravelDate(value, language) {
+  if (typeof value !== 'string') return '';
+  const match = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.exec(value);
+  if (!match) return value;
+  const [, day, time, zone] = match;
+  // Keep the provider's clock time and any supplied offset.
+  const date = new Date(`${day}T${time || '00:00'}:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  const formatted = new Intl.DateTimeFormat(language, {
+    dateStyle: 'medium', ...(time ? { timeStyle: 'short' } : {}), timeZone: 'UTC',
+  }).format(date);
+  return zone ? `${formatted} UTC${zone === 'Z' ? '' : zone}` : formatted;
+}
+const status = (value, statuses, ui, t) => ['cancelled', 'canceled'].includes(value) ? t('cancelled') : ui(statuses[value]) || t('unspecified');
 
-function hotelDetails(layout, booking, ui, t) {
+function hotelDetails(layout, booking, ui, t, language) {
   const stay = booking.stay || {};
   layout.section(t('stay'));
   layout.row(ui('Otel rezervasyonu'), stay.hotelName);
-  layout.row(ui('Giriş'), stay.checkin);
-  layout.row(ui('Çıkış'), stay.checkout);
+  layout.row(ui('Giriş'), formatTravelDate(stay.checkin, language));
+  layout.row(ui('Çıkış'), formatTravelDate(stay.checkout, language));
   layout.row(ui('Otel onay kodu:'), booking.reservation?.hotelConfirmationCode);
 }
 
-function flightDetails(layout, booking, t, language) {
+function flightDetails(layout, booking, t, language, referenceLabel) {
   layout.section(t('itinerary'));
   const locators = booking.reservation?.airlineLocators || [];
   layout.row('PNR', locators.filter(a => a.airlinePnr || a.pnr).map(a => [a.airlineName || a.airlineCode, a.airlinePnr || a.pnr].filter(Boolean).join(' · ')).join('\n') || t('unspecified'));
-  layout.row('Ref.', booking.reservation?.bookingRef);
+  layout.row(referenceLabel, booking.reservation?.bookingRef);
   let previous;
   for (const segment of booking.flight?.segments || []) {
     if (!previous || segment.direction !== previous.direction) {
@@ -64,8 +51,8 @@ function flightDetails(layout, booking, t, language) {
     if (route) layout.heading(route);
     const carrier = segment.carrier || {};
     layout.row(t('airline'), [carrier.marketingName || carrier.operatingName || carrier.marketingCode || carrier.operatingCode, segment.flight?.marketingNumber].filter(Boolean).join(' · '));
-    layout.row(t('departure'), [segment.originName, dateTime(segment.departureTime)].filter(Boolean).join(' · '));
-    layout.row(t('arrival'), [segment.destinationName, dateTime(segment.arrivalTime)].filter(Boolean).join(' · '));
+    layout.row(t('departure'), [segment.originName, formatTravelDate(segment.departureTime, language)].filter(Boolean).join(' · '));
+    layout.row(t('arrival'), [segment.destinationName, formatTravelDate(segment.arrivalTime, language)].filter(Boolean).join(' · '));
     if (Number(segment.stopCount) > 0) layout.row(t('stops'), new Intl.NumberFormat(language).format(segment.stopCount));
     previous = segment;
   }
@@ -114,9 +101,15 @@ function createLayout(pdf, logo, title, language) {
   let page = 0;
   let linkY;
   const rtl = language === 'ar';
+  const fonts = {
+    zh: '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC"',
+    ja: '"Yu Gothic", "Hiragino Sans", "Noto Sans CJK JP"',
+    ko: '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR"',
+  };
+  const fontFamily = [fonts[language], 'Arial', 'sans-serif'].filter(Boolean).join(', ');
 
   function write(value, x, top, size, color, bold = false, direction = rtl ? 'rtl' : 'ltr') {
-    ctx.font = `${bold ? 700 : 400} ${size}px Arial, sans-serif`;
+    ctx.font = `${bold ? 700 : 400} ${size}px ${fontFamily}`;
     ctx.fillStyle = color;
     ctx.direction = direction;
     ctx.textAlign = direction === 'rtl' ? 'right' : 'left';
@@ -137,8 +130,10 @@ function createLayout(pdf, logo, title, language) {
     ctx.roundRect(margin, 23, 164, 42, 7);
     ctx.fill();
     ctx.drawImage(logo, margin + 9, 28, 146, 146 * logo.naturalHeight / logo.naturalWidth);
-    write(title, rtl ? width - margin : margin, 77, 24, ink, true);
-    y = 121;
+    ctx.font = `700 24px ${fontFamily}`;
+    const titleLines = wrap(ctx, title, usable, language);
+    titleLines.forEach((line, index) => write(line, rtl ? width - margin : margin, 77 + 29 * index, 24, ink, true));
+    y = 121 + 29 * (titleLines.length - 1);
     linkY = null;
   }
 
@@ -159,7 +154,7 @@ function createLayout(pdf, logo, title, language) {
   }
 
   function block(value, { size = 11, color = ink, bold = false, inset = 0, bottom = 3, min = 0 } = {}) {
-    ctx.font = `${bold ? 700 : 400} ${size}px Arial, sans-serif`;
+    ctx.font = `${bold ? 700 : 400} ${size}px ${fontFamily}`;
     const lines = wrap(ctx, value, usable - inset * 2, language);
     const lineHeight = size + 5;
     reserve(Math.max(min, lines.length * lineHeight + bottom));
@@ -201,13 +196,15 @@ function createLayout(pdf, logo, title, language) {
 }
 
 export async function downloadReservationDocument(booking, language, statuses) {
-  const t = key => fields[key][language === 'tr' ? 0 : 1];
+  const copy = reservationDocumentCopy(language);
+  const t = key => copy[key];
   const ui = value => flowText(value, language);
   const title = t(booking.kind === 'flight' ? 'flight' : 'hotel');
   const logo = new Image();
   logo.src = '/brand/voyhaven-horizontal-v3.png';
   await logo.decode();
   const pdf = new jsPDF({ unit: 'pt', format: [width, height], compress: true });
+  pdf.setLanguage(language);
   pdf.setProperties({ title, author: 'VoyHaven' });
   const layout = createLayout(pdf, logo, title, language);
 
@@ -220,8 +217,8 @@ export async function downloadReservationDocument(booking, language, statuses) {
   if (booking.total != null && Number.isFinite(Number(booking.total)) && /^[A-Z]{3}$/i.test(booking.currency)) {
     layout.row(ui('Tutar:'), new Intl.NumberFormat(language, { style: 'currency', currency: booking.currency }).format(booking.total));
   }
-  if (booking.kind === 'flight') flightDetails(layout, booking, t, language);
-  else hotelDetails(layout, booking, ui, t);
+  if (booking.kind === 'flight') flightDetails(layout, booking, t, language, ui('Uçuş referansı:'));
+  else hotelDetails(layout, booking, ui, t, language);
 
   layout.section(t('travelers'));
   layout.row(t('holder'), name(booking.holder));

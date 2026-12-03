@@ -3,6 +3,7 @@ import { useFlowText, flowText } from '../i18n/flowTranslations';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BedDouble, Heart, UsersRound, MessageCircle, ArrowRight, Plus, Trash2, Download, LogIn, Compass } from 'lucide-react';
+import { reservationDocumentCopy } from '../i18n/reservationDocumentTranslations.js';
 import { useCustomerAuth } from '../context/CustomerAuthContext';
 import { accountRequest } from '../services/customerApi';
 import './TravelAccount.css';
@@ -38,7 +39,7 @@ function AccountPage({ auth }) {
       const { downloadReservationDocument } = await import('../services/reservationDocument');
       await downloadReservationDocument(booking, language, statuses);
     } catch {
-      setDownloadError(language === 'tr' ? 'PDF indirilemedi. Tekrar dene.' : 'Could not download the PDF. Please try again.');
+      setDownloadError(reservationDocumentCopy(language).downloadError);
     } finally {
       setDownloading(false);
     }

@@ -29,18 +29,30 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
   const originalFetch = globalThis.fetch, oldEnv = { ...process.env };
   const originals = Object.fromEntries(['create', 'findOne', 'findOneAndUpdate', 'findById'].map(k => [k, TravelBooking[k]]));
   process.env.NUITEE_API_KEY = 'production_fixture_only'; process.env.NUITEE_ENABLE_LIVE_BOOKING = 'true';
-  const records = new Map(); let providerPosts = 0, mode = 'confirmed', flightPublicKey = 'pk_live_fixture';
+  const records = new Map(); let providerPosts = 0, verifySoldOut = false, prebookTotal = 175, flightStatus = 'CONFIRMED', flightResultId = 'provider-id', mode = 'confirmed', flightPublicKey = 'pk_live_fixture';
   const providerResult = () => ({ bookingId: 'provider-id', status: mode === 'confirmed' ? 'CONFIRMED' : 'PENDING_CONFIRMATION', clientReference: [...records.values()].at(-1)?.clientReference, hotelConfirmationCode: 'HTL-123', bookingRef: 'PNR-ABC' });
   TravelBooking.create = async value => { const b = { _id: String(records.size), kind: 'hotel', status: 'awaiting_payment', bookingAttemptAt: null, ...value, async save() { return this; } }; records.set(b.clientReference, b); return b; };
   TravelBooking.findOne = async q => records.get(q.clientReference) || null;
   TravelBooking.findById = async id => [...records.values()].find(b => b._id === id);
-  TravelBooking.findOneAndUpdate = async (q, update) => { const b = await TravelBooking.findById(q._id); if (b.bookingAttemptAt || !q.status.$in.includes(b.status)) return null; Object.assign(b, update.$set); return b; };
+  TravelBooking.findOneAndUpdate = async (q, update) => { const b = await TravelBooking.findById(q._id); if (typeof q.status === 'string' ? b.status !== q.status : b.bookingAttemptAt || !q.status.$in.includes(b.status)) return null; Object.assign(b, update.$set); for (const key of Object.keys(update.$unset || {})) delete b[key]; return b; };
   globalThis.fetch = async (input, options) => {
     const url = new URL(input);
     if (!url.hostname.endsWith('liteapi.travel')) return originalFetch(input, options);
+    if (url.pathname.endsWith('/verify') && verifySoldOut) return Response.json({ error: { code: 52010, message: 'provider error: offer sold out' } }, { status: 502 });
     if (url.pathname.endsWith('/verify')) return Response.json({ data: [{ journey }] });
-    if (url.pathname.endsWith('/prebooks')) return Response.json({ data: [{ prebookId: 'prebook-flight', transactionId: 'tx-flight', secretKey: 'pi_fixture_secret_fixture', publishableKey: flightPublicKey, price: 175, currency: 'USD', booking: { bookingId: 'provider-id' } }] });
+    if (url.pathname.endsWith('/prebooks')) return Response.json({ data: [{ prebookId: 'prebook-flight', transactionId: 'tx-flight', secretKey: 'pi_fixture_secret_fixture', publishableKey: flightPublicKey, price: prebookTotal, currency: 'USD', booking: { bookingId: 'provider-id' } }] });
     if (url.pathname.endsWith('/prebook')) { assert.equal(JSON.parse(options.body).usePaymentSdk, true); return Response.json({ data: { prebookId: 'prebook-hotel', transactionId: 'tx-hotel', secretKey: 'secret', price: 175, currency: 'USD' } }); }
+    if (url.pathname.includes('/flights/bookings')) {
+      if (options?.method === 'POST') {
+        providerPosts++;
+        assert.equal(JSON.parse(options.body).payment.method, 'TRANSACTION_ID');
+      }
+      return Response.json({ data: [{ booking: {
+        bookingId: flightResultId, status: flightStatus,
+        ...(options?.method === 'POST' ? { bookingRef: 'FLIGHT-REF', airlineLocators: [{ airlineCode: 'XX', airlinePnr: 'PNR-TEST' }] } : {}),
+        ...(flightStatus === 'CONFIRMED' ? { ticketData: { ticketedAt: '2026-12-03T08:00:00Z' } } : {}),
+      }, paymentStatus: options?.method === 'POST' ? 'SUCCEEDED' : undefined }] });
+    }
     if (options?.method === 'POST') { providerPosts++; assert.equal(JSON.parse(options.body).payment.method, 'TRANSACTION_ID'); return Response.json({ data: url.hostname === 'book.liteapi.travel' ? providerResult() : [providerResult()] }); }
     return Response.json({ data: [providerResult()] });
   };
@@ -62,17 +74,49 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
     mode = 'confirmed'; const status = await request(`/reservations/${ref}`, null, hotel.accessToken);
     assert.equal((await status.json()).booking.reservation.hotelConfirmationCode, 'HTL-123'); assert.equal(providerPosts, 1);
     assert.equal(records.get(ref).adminHiddenAt, undefined); assert.equal(records.get(ref).adminArchiveBatch, undefined);
+    verifySoldOut = true;
+    const soldOut = await request('/flights/verify', { offerId: 'flight' });
+    assert.equal(soldOut.status, 410);
+    assert.equal((await soldOut.json()).code, 'OFFER_EXPIRED');
+    verifySoldOut = false;
     const priceChange = await request('/flights/checkout', { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 100, acceptedCurrency: 'USD' });
     assert.equal(priceChange.status, 409); assert.equal((await priceChange.json()).code, 'PRICE_CHANGED');
-    const flightResponse = await request('/flights/checkout', { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 175, acceptedCurrency: 'USD' });
+    prebookTotal = 180;
+    const repriced = await request('/flights/checkout', { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 175, acceptedCurrency: 'USD' });
+    assert.equal(repriced.status, 409);
+    assert.equal(records.size, 1);
+    const quote = await repriced.json();
+    assert.equal(quote.total, 180);
+    assert.equal(Object.hasOwn(quote, 'paymentSession'), false);
+    const flightResponse = await request('/flights/checkout', { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: quote.total, acceptedCurrency: quote.currency, verifiedPrice: quote.verifiedPrice });
+    prebookTotal = 175;
     assert.equal(flightResponse.status, 201); const flight = await flightResponse.json();
     assert.equal(flight.booking.kind, 'flight'); assert.equal(flight.paymentSession.publishableKey, 'pk_live_fixture');
     assert.equal((await request(`/flights/${flight.booking.clientReference}/finalize`, {})).status, 403);
     records.get(flight.booking.clientReference).adminHiddenAt = new Date(); records.get(flight.booking.clientReference).adminArchiveBatch = 'fixture-flight-archive';
-    const confirmed = await request(`/flights/${flight.booking.clientReference}/finalize`, {}, flight.accessToken);
-    assert.equal((await confirmed.json()).booking.status, 'confirmed'); assert.equal(providerPosts, 2);
-    assert.equal(records.get(flight.booking.clientReference).adminHiddenAt, undefined);
-    await request(`/flights/${flight.booking.clientReference}/finalize`, {}, flight.accessToken); assert.equal(providerPosts, 2);
+    const flightRef = flight.booking.clientReference;
+    flightStatus = 'PENDING_CONFIRMATION';
+    const pending = await request(`/flights/${flightRef}/finalize`, {}, flight.accessToken);
+    const processing = (await pending.json()).booking;
+    assert.equal(processing.status, 'processing');
+    assert.equal(processing.paymentStatus, 'paid');
+    assert.equal(processing.reservation.airlineLocators[0].airlinePnr, 'PNR-TEST');
+    assert.equal(processing.reservation.ticketData, null);
+    assert.equal(providerPosts, 2);
+    assert.equal(records.get(flightRef).adminHiddenAt, undefined);
+    flightResultId = 'unrelated-booking';
+    flightStatus = 'CONFIRMED';
+    const wrongBooking = await request(`/reservations/${flightRef}`, null, flight.accessToken);
+    assert.equal((await wrongBooking.json()).booking.status, 'processing');
+    flightResultId = 'provider-id';
+    const confirmed = await request(`/reservations/${flightRef}`, null, flight.accessToken);
+    const completed = (await confirmed.json()).booking;
+    assert.equal(completed.status, 'confirmed');
+    assert.equal(completed.paymentStatus, 'paid');
+    assert.equal(completed.reservation.airlineLocators[0].airlinePnr, 'PNR-TEST');
+    assert.equal(completed.reservation.ticketData.ticketedAt, '2026-12-03T08:00:00Z');
+    await request(`/flights/${flightRef}/finalize`, {}, flight.accessToken);
+    assert.equal(providerPosts, 2);
     const flightCheckout = { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 175, acceptedCurrency: 'USD' };
     process.env.NUITEE_STRIPE_PUBLISHABLE_KEY = 'pk_live_configured';
     flightPublicKey = undefined;

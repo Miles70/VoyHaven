@@ -28,7 +28,6 @@ flightsRouter.post('/verify', async (req, res, next) => {
     if (payload?.error || !payload?.data?.[0]?.journey) return res.status(502).json({ code: 'FLIGHT_UNAVAILABLE' });
     res.json(payload);
   } catch (error) {
-    if (error.upstreamStatus === 404) return res.status(410).json({ code: 'OFFER_EXPIRED' });
     next(error);
   }
 });

@@ -7,7 +7,42 @@ export function bookingPayload(b) {
     payment: b.payment?.method === 'card' ? { method: 'card', provider: 'nuitee' } : b.payment || {},
     customer: { fullName: `${b.holder?.firstName || ''} ${b.holder?.lastName || ''}`.trim(), email: b.holder?.email || '' }, reservation: reservationSummary(b.providerBooking, b.kind) };
 }
+async function applyFlightResult(b, result) {
+  const data = providerBookingData(result, 'flight');
+  const current = reservationSummary(b.providerBooking, 'flight');
+  const next = publicReservation(result, 'flight');
+  const providerStatus = String(data.status || '').trim().toUpperCase();
+  const status = providerStatus === 'CONFIRMED' ? 'confirmed'
+    : ['FAILED', 'CANCELLED', 'CANCELED'].includes(providerStatus) ? 'failed' : 'processing';
+  const paid = ['completed', 'succeeded', 'paid'].includes(String(data.paymentStatus || '').trim().toLowerCase());
+  const paidStatus = b.paymentStatus === 'paid' || paid;
+  const update = {
+    $set: {
+      status,
+      providerBooking: {
+        ...next,
+        status: next.status || current.status,
+        bookingRef: next.bookingRef || current.bookingRef,
+        airlineLocators: next.airlineLocators.length ? next.airlineLocators : current.airlineLocators || [],
+        ticketData: next.ticketData || current.ticketData || null,
+      },
+      ...(paidStatus ? { paymentStatus: 'paid' } : {}),
+      ...(status !== 'processing' || paidStatus ? { paymentExpiresAt: null } : {}),
+      ...(status === 'confirmed' ? { failureReason: '' } : {}),
+      ...(status === 'failed' ? { failureReason: `Nuitée flight status: ${providerStatus}` } : {}),
+    },
+    ...(status === 'confirmed' || paidStatus ? { $unset: { adminHiddenAt: '', adminArchiveBatch: '' } } : {}),
+  };
+  // Compare the observed row version so a delayed GET cannot overwrite newer booking evidence.
+  const saved = await TravelBooking.findOneAndUpdate(
+    { _id: b._id, status: 'processing', ...(b.updatedAt ? { updatedAt: b.updatedAt } : {}) },
+    update, { new: true },
+  );
+  return saved || TravelBooking.findById(b._id);
+}
+
 async function applyResult(b, result) {
+  if (b.kind === 'flight') return applyFlightResult(b, result);
   const kind = b.kind || 'hotel'; const data = providerBookingData(result, kind);
   b.providerBooking = publicReservation(result, kind);
   b.status = confirmedProviderBooking(result, kind) ? 'confirmed' : 'processing';
@@ -32,9 +67,15 @@ export async function refreshBooking(b) {
   const kind = b.kind || 'hotel';
   let result;
   if (kind === 'flight') {
-    const id = b.providerBooking?.bookingId || b.flight?.providerBookingId;
+    const savedId = reservationSummary(b.providerBooking, 'flight').bookingId;
+    // Let the initial POST finish before looking up a prebook-only ID.
+    if (!savedId && b.bookingAttemptAt && Date.now() - b.bookingAttemptAt < 130000) return b;
+    const id = savedId || b.flight?.providerBookingId;
     if (!id) return b;
     result = await getNuiteeFlightBooking(id);
+    if (providerBookingData(result, kind).bookingId !== id) {
+      throw Object.assign(new Error('Flight booking ID mismatch during reconciliation.'), { statusCode: 502 });
+    }
   } else {
     const payload = await findNuiteeBooking(b.clientReference);
     const found = payload?.data?.find?.(item => item.clientReference === b.clientReference);
@@ -44,7 +85,7 @@ export async function refreshBooking(b) {
   return applyResult(b, result);
 }
 export async function finalizeBooking(b) {
-  if (b.status === 'confirmed') return b;
+  if (b.status === 'confirmed' || (b.kind === 'flight' && ['failed', 'expired'].includes(b.status))) return b;
   if (b.bookingAttemptAt) return refreshBooking(b);
   const claimed = await TravelBooking.findOneAndUpdate({ _id: b._id, bookingAttemptAt: null, status: { $in: ['awaiting_payment', 'processing'] } }, { $set: { bookingAttemptAt: new Date(), status: 'processing' }, $unset: { adminHiddenAt: '', adminArchiveBatch: '' } }, { new: true });
   if (!claimed) return TravelBooking.findById(b._id);
@@ -60,7 +101,14 @@ export async function finalizeBooking(b) {
     if (error.upstreamStatus === 400 && /payment.*not completed|payment.*not successful/i.test(error.message)) {
       claimed.status = 'awaiting_payment'; claimed.bookingAttemptAt = null;
     } else if (error.upstreamStatus === 410) { claimed.status = 'failed'; }
-    await claimed.save();
+    if (claimed.kind === 'flight') {
+      const current = await TravelBooking.findOneAndUpdate(
+        { _id: claimed._id, status: 'processing', ...(claimed.updatedAt ? { updatedAt: claimed.updatedAt } : {}) },
+        { $set: { status: claimed.status, bookingAttemptAt: claimed.bookingAttemptAt, failureReason: claimed.failureReason } },
+        { new: true },
+      );
+      if (!current) return TravelBooking.findById(claimed._id);
+    } else await claimed.save();
     if (claimed.status === 'processing') return claimed;
     throw error;
   }

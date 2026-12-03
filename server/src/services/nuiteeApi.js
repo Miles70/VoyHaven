@@ -114,6 +114,7 @@ async function requestNuitee(
         mapStatus(response.status),
       );
       error.upstreamStatus = response.status;
+      error.upstreamCode = payload?.error?.code;
       throw error;
     }
 
@@ -296,10 +297,18 @@ export function searchNuiteeFlights(body) {
   });
 }
 
-export function verifyNuiteeFlight(offerId) {
-  return requestNuitee(getSettings().dataBaseUrl, '/flights/verify', {
-    method: 'POST', body: { offerId }, timeoutMs: 60000,
-  });
+export async function verifyNuiteeFlight(offerId) {
+  try {
+    return await requestNuitee(getSettings().dataBaseUrl, '/flights/verify', {
+      method: 'POST', body: { offerId }, timeoutMs: 60000,
+    });
+  } catch (error) {
+    if (error.upstreamStatus === 404 || String(error.upstreamCode) === '52010') {
+      error.code = 'OFFER_EXPIRED';
+      error.statusCode = 410;
+    }
+    throw error;
+  }
 }
 
 export function assertBookingReady(method = 'card') {

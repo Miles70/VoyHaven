@@ -1,6 +1,12 @@
 export function providerBookingData(payload, kind = 'hotel') {
   const data = Array.isArray(payload?.data) ? payload.data[0] : payload?.data;
-  const booking = kind === 'flight' ? data?.booking || data : data;
+  const booking = kind === 'flight' && data?.booking
+    ? {
+      ...data.booking,
+      paymentStatus: data.booking.paymentStatus ?? data.paymentStatus,
+      ticketData: data.booking.ticketData ?? data.ticketData,
+    }
+    : data;
   if (payload?.error || !booking?.bookingId) throw Object.assign(new Error('Sağlayıcı rezervasyon sonucunu doğrulayamadı. Durum kontrolü gerekiyor.'), { statusCode: 502, bookingUnknown: true });
   return booking;
 }

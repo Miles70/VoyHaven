@@ -29,7 +29,7 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
   const originalFetch = globalThis.fetch, oldEnv = { ...process.env };
   const originals = Object.fromEntries(['create', 'findOne', 'findOneAndUpdate', 'findById'].map(k => [k, TravelBooking[k]]));
   process.env.NUITEE_API_KEY = 'production_fixture_only'; process.env.NUITEE_ENABLE_LIVE_BOOKING = 'true';
-  const records = new Map(); let providerPosts = 0, mode = 'confirmed';
+  const records = new Map(); let providerPosts = 0, mode = 'confirmed', flightPublicKey = 'pk_live_fixture';
   const providerResult = () => ({ bookingId: 'provider-id', status: mode === 'confirmed' ? 'CONFIRMED' : 'PENDING_CONFIRMATION', clientReference: [...records.values()].at(-1)?.clientReference, hotelConfirmationCode: 'HTL-123', bookingRef: 'PNR-ABC' });
   TravelBooking.create = async value => { const b = { _id: String(records.size), kind: 'hotel', status: 'awaiting_payment', bookingAttemptAt: null, ...value, async save() { return this; } }; records.set(b.clientReference, b); return b; };
   TravelBooking.findOne = async q => records.get(q.clientReference) || null;
@@ -39,7 +39,7 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
     const url = new URL(input);
     if (!url.hostname.endsWith('liteapi.travel')) return originalFetch(input, options);
     if (url.pathname.endsWith('/verify')) return Response.json({ data: [{ journey }] });
-    if (url.pathname.endsWith('/prebooks')) return Response.json({ data: [{ prebookId: 'prebook-flight', transactionId: 'tx-flight', secretKey: 'pi_fixture_secret_fixture', publishableKey: 'pk_live_fixture', price: 175, currency: 'USD', booking: { bookingId: 'provider-id' } }] });
+    if (url.pathname.endsWith('/prebooks')) return Response.json({ data: [{ prebookId: 'prebook-flight', transactionId: 'tx-flight', secretKey: 'pi_fixture_secret_fixture', publishableKey: flightPublicKey, price: 175, currency: 'USD', booking: { bookingId: 'provider-id' } }] });
     if (url.pathname.endsWith('/prebook')) { assert.equal(JSON.parse(options.body).usePaymentSdk, true); return Response.json({ data: { prebookId: 'prebook-hotel', transactionId: 'tx-hotel', secretKey: 'secret', price: 175, currency: 'USD' } }); }
     if (options?.method === 'POST') { providerPosts++; assert.equal(JSON.parse(options.body).payment.method, 'TRANSACTION_ID'); return Response.json({ data: url.hostname === 'book.liteapi.travel' ? providerResult() : [providerResult()] }); }
     return Response.json({ data: [providerResult()] });
@@ -73,7 +73,30 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
     assert.equal((await confirmed.json()).booking.status, 'confirmed'); assert.equal(providerPosts, 2);
     assert.equal(records.get(flight.booking.clientReference).adminHiddenAt, undefined);
     await request(`/flights/${flight.booking.clientReference}/finalize`, {}, flight.accessToken); assert.equal(providerPosts, 2);
-    process.env.NUITEE_API_KEY = 'sand_fixture'; assert.throws(() => assertBookingReady('account'), { statusCode: 503 });
+    const flightCheckout = { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 175, acceptedCurrency: 'USD' };
+    process.env.NUITEE_STRIPE_PUBLISHABLE_KEY = 'pk_live_configured';
+    flightPublicKey = undefined;
+    const withConfiguredKey = await request('/flights/checkout', flightCheckout);
+    assert.equal(withConfiguredKey.status, 201);
+    assert.equal((await withConfiguredKey.json()).paymentSession.publishableKey, 'pk_live_configured');
+    delete process.env.NUITEE_STRIPE_PUBLISHABLE_KEY;
+    assert.equal((await request('/flights/checkout', flightCheckout)).status, 502);
+
+    process.env.NUITEE_API_KEY = 'sand_fixture';
+    process.env.NUITEE_ENABLE_SANDBOX_BOOKING = 'true';
+    process.env.NODE_ENV = 'development';
+    process.env.NUITEE_STRIPE_PUBLISHABLE_KEY = 'pk_test_configured';
+    const sandbox = await request('/flights/checkout', flightCheckout);
+    assert.equal(sandbox.status, 201);
+    assert.equal((await sandbox.json()).paymentSession.publishableKey, 'pk_test_configured');
+    const saved = records.size;
+    process.env.NUITEE_STRIPE_PUBLISHABLE_KEY = 'pk_live_wrong_environment';
+    assert.equal((await request('/flights/checkout', flightCheckout)).status, 502);
+    process.env.NUITEE_STRIPE_PUBLISHABLE_KEY = 'pk_test_configured';
+    flightPublicKey = 'pk_live_from_provider';
+    assert.equal((await request('/flights/checkout', flightCheckout)).status, 502);
+    assert.equal(records.size, saved);
+    assert.throws(() => assertBookingReady('account'), { statusCode: 503 });
     process.env.NODE_ENV = 'production'; assert.throws(() => assertBookingReady(), { statusCode: 503 });
   } finally { await new Promise(r => server.close(r)); globalThis.fetch = originalFetch; Object.assign(TravelBooking, originals); for (const k of Object.keys(process.env)) if (!(k in oldEnv)) delete process.env[k]; Object.assign(process.env, oldEnv); }
 });

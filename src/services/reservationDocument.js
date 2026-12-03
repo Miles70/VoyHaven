@@ -24,14 +24,18 @@ function formatTravelDate(value, language) {
   }).format(date);
   return zone ? `${formatted} UTC${zone === 'Z' ? '' : zone}` : formatted;
 }
-const status = (value, statuses, ui, t) => ['cancelled', 'canceled'].includes(value) ? t('cancelled') : ui(statuses[value]) || t('unspecified');
+function status(value, statuses, ui, t) {
+  if (['cancelled', 'canceled'].includes(value)) return t('cancelled');
+  if (value === 'pending') return t('pending');
+  return ui(statuses[value]) || t('unspecified');
+}
 
 function hotelDetails(layout, booking, ui, t, language) {
   const stay = booking.stay || {};
   layout.section(t('stay'));
   layout.row(ui('Otel rezervasyonu'), stay.hotelName);
-  layout.row(ui('Giriş'), formatTravelDate(stay.checkin, language));
-  layout.row(ui('Çıkış'), formatTravelDate(stay.checkout, language));
+  layout.row(t('checkin'), formatTravelDate(stay.checkin, language));
+  layout.row(t('checkout'), formatTravelDate(stay.checkout, language));
   layout.row(ui('Otel onay kodu:'), booking.reservation?.hotelConfirmationCode);
 }
 
@@ -212,12 +216,12 @@ export async function downloadReservationDocument(booking, language, statuses) {
   layout.section(t('record'));
   layout.row(ui('Referans:'), booking.clientReference);
   layout.row(ui('Rezervasyon numarası:'), booking.reservation?.bookingId);
-  layout.row(ui('Durum:'), status(booking.status, statuses, ui, t) || t('unspecified'));
+  layout.row(t('status'), status(booking.status, statuses, ui, t) || t('unspecified'));
   layout.row(ui('Ödeme:'), status(booking.paymentStatus, statuses, ui, t));
   if (booking.total != null && Number.isFinite(Number(booking.total)) && /^[A-Z]{3}$/i.test(booking.currency)) {
-    layout.row(ui('Tutar:'), new Intl.NumberFormat(language, { style: 'currency', currency: booking.currency }).format(booking.total));
+    layout.row(t('amount'), new Intl.NumberFormat(language, { style: 'currency', currency: booking.currency }).format(booking.total));
   }
-  if (booking.kind === 'flight') flightDetails(layout, booking, t, language, ui('Uçuş referansı:'));
+  if (booking.kind === 'flight') flightDetails(layout, booking, t, language, t('flightReference'));
   else hotelDetails(layout, booking, ui, t, language);
 
   layout.section(t('travelers'));
@@ -225,7 +229,7 @@ export async function downloadReservationDocument(booking, language, statuses) {
   const guests = (booking.guests || []).map(name).filter(Boolean);
   if (guests.length) layout.row(t('travelers'), guests.join('\n'));
   if (!guests.length && !name(booking.holder)) layout.row(t('travelers'), t('unspecified'));
-  layout.support(ui('Destek'));
+  layout.support(t('support'));
   layout.finish();
   pdf.save(`VoyHaven-${String(booking.clientReference || 'reservation').replace(/[^\w-]/g, '') || 'reservation'}.pdf`);
 }

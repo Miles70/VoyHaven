@@ -27,11 +27,34 @@ const rows = {
   pl: 'Dokument rezerwacji hotelu|Dokument rezerwacji lotu|Rezerwacja nie jest potwierdzona. Ten dokument nie jest biletem ani voucherem.|Szczegóły rezerwacji|Pobyt|Plan lotu|Wylot|Powrót|Linia lotnicza|Odlot|Przylot|Przesiadka|Przystanki pośrednie|Bagaż w cenie|Pasażerowie / Goście|Posiadacz rezerwacji|Anulowano|Nie udało się pobrać PDF. Spróbuj ponownie.',
 };
 
+const fieldKeys = ['checkin', 'checkout', 'amount', 'status', 'support', 'flightReference', 'pending'];
+const fieldRows = {
+  en: 'Check-in|Check-out|Amount|Status|Support|Flight reference|Pending',
+  tr: 'Giriş tarihi|Çıkış tarihi|Tutar|Durum|Destek|Uçuş referansı|Bekliyor',
+  de: 'Check-in|Check-out|Betrag|Status|Kundenservice|Flugreferenz|Ausstehend',
+  fr: 'Arrivée|Départ|Montant|Statut|Assistance|Référence du vol|En attente',
+  ru: 'Заезд|Выезд|Сумма|Статус|Поддержка|Номер бронирования рейса|В ожидании',
+  es: 'Entrada|Salida|Importe|Estado|Asistencia|Referencia del vuelo|Pendiente',
+  ar: 'تسجيل الوصول|تسجيل المغادرة|المبلغ|الحالة|الدعم|مرجع الرحلة|قيد الانتظار',
+  pt: 'Check-in|Check-out|Valor|Status|Suporte|Referência do voo|Pendente',
+  it: 'Check-in|Check-out|Importo|Stato|Assistenza|Riferimento del volo|In attesa',
+  zh: '入住日期|退房日期|金额|状态|客户支持|航班预订编号|待处理',
+  nl: 'Inchecken|Uitchecken|Bedrag|Status|Klantenservice|Vluchtreferentie|In afwachting',
+  nb: 'Innsjekking|Utsjekking|Beløp|Status|Kundeservice|Flyreferanse|Avventer',
+  sv: 'Incheckning|Utcheckning|Belopp|Status|Kundservice|Flygreferens|Väntar',
+  da: 'Indtjekning|Udtjekning|Beløb|Status|Kundeservice|Flyreference|Afventer',
+  fi: 'Sisäänkirjautuminen|Uloskirjautuminen|Summa|Tila|Asiakastuki|Lennon varausviite|Odottaa',
+  ja: 'チェックイン|チェックアウト|金額|ステータス|サポート|フライト予約番号|処理待ち',
+  ko: '체크인|체크아웃|금액|상태|고객 지원|항공편 예약 번호|대기 중',
+  pl: 'Zameldowanie|Wymeldowanie|Kwota|Status|Pomoc|Numer referencyjny lotu|Oczekuje',
+};
+
 export const reservationDocumentTranslations = Object.fromEntries(
   Object.entries(rows).map(([language, row]) => [
     language,
     {
       ...flightDetailLabels[language],
+      ...Object.fromEntries(fieldRows[language].split('|').map((value, index) => [fieldKeys[index], value])),
       ...Object.fromEntries(row.split('|').map((value, index) => [keys[index], value])),
     },
   ]),

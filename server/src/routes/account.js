@@ -17,10 +17,19 @@ export function publicBooking(b) {
 accountRouter.get('/', async (req, res) => {
   const [account, bookings, tickets] = await Promise.all([
     TravelAccount.findOne(owner(req)).lean(),
-    TravelBooking.find(owner(req)).sort({ createdAt: -1 }).limit(100).lean(),
+    TravelBooking.find({ ...owner(req), hiddenFromCustomerList: { $ne: true } }).sort({ createdAt: -1 }).limit(100).lean(),
     TravelSupportTicket.find(owner(req)).select('subject message reply type status clientReference createdAt updatedAt').sort({ createdAt: -1 }).limit(100).lean(),
   ]);
   res.json({ favorites: account?.favorites || [], travelers: account?.travelers || [], bookings: bookings.map(publicBooking), tickets });
+});
+accountRouter.put('/bookings/:clientReference/hidden', async (req, res) => {
+  const result = await TravelBooking.updateOne(
+    { ...owner(req), clientReference: req.params.clientReference },
+    { $set: { hiddenFromCustomerList: true } },
+    { timestamps: false },
+  );
+  if (!result.matchedCount) return res.sendStatus(404);
+  res.status(204).end();
 });
 accountRouter.get('/preferences', async (req, res) => {
   const account = await TravelAccount.findOne(owner(req)).lean();

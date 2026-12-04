@@ -1003,6 +1003,8 @@ export default {
       "kişi": "osób",
       "Detayları": "Szczegóły",
       "gör": "pokaż",
+      "Listemden kaldır": "Usuń z mojej listy",
+      "Bu rezervasyonu listenden kaldırmak istiyor musun? Rezervasyon ve ödeme durumu aynı kalır.": "Usunąć tę rezerwację z listy? Status rezerwacji i płatności pozostanie bez zmian.",
       "Özeti indir": "Pobierz podsumowanie",
       "Ödeme:": "Płatność:",
       "· Oluşturulma:": "· Data utworzenia:",

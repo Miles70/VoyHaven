@@ -1939,6 +1939,8 @@ export default {
     "kişi": "kişi",
     "Detayları": "Detayları",
     "gör": "gör",
+    "Listemden kaldır": "Listemden kaldır",
+    "Bu rezervasyonu listenden kaldırmak istiyor musun? Rezervasyon ve ödeme durumu aynı kalır.": "Bu rezervasyonu listenden kaldırmak istiyor musun? Rezervasyon ve ödeme durumu aynı kalır.",
     "Özeti indir": "Özeti indir",
     "Ödeme:": "Ödeme:",
     "· Oluşturulma:": "· Oluşturulma:",

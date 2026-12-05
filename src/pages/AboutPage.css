@@ -1,3 +1,6 @@
+/* Reserve the sticky header space while the server-rendered About page is visible. */
+#root > .aboutPage{margin-block-start:73px}
+@media(max-width:860px){#root > .aboutPage{margin-block-start:69px}}
 .aboutPage{--about-heading-blue:#1253a0;background:#fff;color:var(--color-navy);padding-bottom:72px;overflow:hidden}
 .aboutPage .container{max-width:1180px}
 .aboutHero{padding:76px 0 66px;background:radial-gradient(ellipse at 92% 8%,#ddf3f3 0,transparent 46%),linear-gradient(180deg,#f6f8ff,#fff)}

@@ -1,5 +1,6 @@
 import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import AboutPage from "./pages/AboutPage";
 import MainLayout from "./layouts/MainLayout";
 import AuthModal from "./components/AuthModal/AuthModal";
 
@@ -40,7 +41,7 @@ function App() {
             <Route path="/travel/hotels/:hotelId" element={<HotelDetails />} />
             <Route path="/travel/checkout" element={<TravelCheckout />} />
             <Route path="/account" element={<TravelAccount />} />
-            <Route path="/about" element={<InformationPage page="about" />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<InformationPage page="contact" />} />
             <Route path="/support" element={<InformationPage page="support" />} />
             <Route path="/privacy" element={<InformationPage page="privacy" />} />

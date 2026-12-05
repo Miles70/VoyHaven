@@ -3,8 +3,11 @@
 .aboutHero{padding:76px 0 66px;background:radial-gradient(ellipse at 92% 8%,#ddf3f3 0,transparent 46%),linear-gradient(180deg,#f6f8ff,#fff)}
 .aboutHeroGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);align-items:center;gap:62px}
 .aboutEyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:var(--about-heading-blue);font-size:.875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.aboutHeroLabel{color:#071b3a;font-size:1rem}
-.aboutHeroLabel svg,.aboutHeroLabel bdi{color:var(--about-heading-blue)}
+.aboutHeroLabel{color:#071b3a;font-size:1.15rem;font-weight:800;letter-spacing:-.035em;text-transform:none}
+.aboutHeroLabel svg{color:var(--about-heading-blue)}
+/* Use the same 752px wordmark region of the 1032px header artwork. */
+.aboutHeroLabel bdi{display:inline-block;width:4.85em;aspect-ratio:752/222;vertical-align:-.32em;color:transparent;background:var(--about-heading-blue);mask:url('/brand/voyhaven-horizontal-v3.png') right center / auto 100% no-repeat}
+@media(forced-colors:active){.aboutHeroLabel bdi{width:auto;aspect-ratio:auto;vertical-align:baseline;color:CanvasText;background:none;mask:none}}
 .aboutHero h1{margin:0;font-size:clamp(2.5rem,4.6vw,4.15rem);line-height:1.09;letter-spacing:-.052em;font-weight:800;text-wrap:balance}
 .aboutHero h1>span{display:block;margin-top:9px;color:var(--about-heading-blue)}
 .aboutIntro{max-width:550px;margin:26px 0 30px;color:#465b75;font-size:1.07rem;line-height:1.8}

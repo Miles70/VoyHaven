@@ -5,7 +5,7 @@ export default {
       "eyebrow": "Over VoyHaven",
       "title": "De wereld wacht op je.",
       "accent": "Maak er jouw reis van.",
-      "intro": "VoyHaven brengt hotels en vluchten samen. Ontdek nieuwe bestemmingen, vergelijk accommodaties en zet de eerste stap naar een reis die bij je past.",
+      "intro": "Bij VoyHaven vind je accommodaties en vluchten op één plek. Vergelijk hotels, zoek vluchten en betaal met kaart of cryptovaluta als je boeking dat toelaat.",
       "hotelCta": "Ontdek hotels",
       "flightCta": "Zoek vluchten",
       "imageLabel": "Op naar nieuwe bestemmingen",
@@ -15,9 +15,9 @@ export default {
         "Betalen met kaart of crypto",
         "Ondersteuning via je account"
       ],
-      "storyLabel": "Onze aanpak",
-      "storyTitle": "Een mooie reis begint met de juiste keuze.",
-      "storyBody": "Een reis plannen begint bij wat bij jou past. VoyHaven brengt hotelinformatie, kameropties en boekingsvoorwaarden overzichtelijk samen. Jij kiest waar je naartoe gaat; wij helpen je de mogelijkheden te bekijken.",
+      "storyLabel": "Ons accommodatienetwerk",
+      "storyTitle": "Meer dan 2.000.000 hotels en accommodaties wereldwijd",
+      "storyBody": "Is het ontbijt inbegrepen? Tot wanneer kun je gratis annuleren? Vergelijk beschikbare kamers voor je reisdata op maaltijden, annuleringsvoorwaarden en de totaalprijs van je verblijf.",
       "valuesTitle": "Duidelijkheid bij elke stap.",
       "values": [
         [
@@ -34,7 +34,7 @@ export default {
         ]
       ],
       "processLabel": "Met VoyHaven",
-      "processTitle": "Je volgende reis in drie stappen.",
+      "processTitle": "Zo boek je een verblijf",
       "steps": [
         [
           "Ontdek je bestemming",
@@ -49,7 +49,7 @@ export default {
           "Vul de gastgegevens in, bekijk de actuele voorwaarden en ga verder met boeken."
         ]
       ],
-      "ctaTitle": "Waar gaat je volgende reis naartoe?",
+      "ctaTitle": "Reizen met VoyHaven",
       "ctaBody": "Nieuwe plekken, nieuwe ervaringen en een verblijf dat bij je past. Begin met het ontdekken van je volgende reis.",
       "supportCta": "Neem contact op",
       "seoTitle": "Over ons · Hotels en vluchten ontdekken",

@@ -5,7 +5,7 @@ export default {
       "eyebrow": "Om VoyHaven",
       "title": "Verden venter.",
       "accent": "Gør rejsen til din egen.",
-      "intro": "VoyHaven samler hoteller og flysøgning ét sted. Udforsk nye rejsemål, sammenlign overnatningssteder, og tag det første skridt mod en rejse, der passer til dig.",
+      "intro": "VoyHaven samler overnatning og fly ét sted. Sammenlign hoteller, søg efter fly, og betal med kort eller kryptovaluta, når din booking giver mulighed for det.",
       "hotelCta": "Udforsk hoteller",
       "flightCta": "Find fly",
       "imageLabel": "Mod nye horisonter",
@@ -15,9 +15,9 @@ export default {
         "Betal med kort eller krypto",
         "Support via din konto"
       ],
-      "storyLabel": "Vores tilgang",
-      "storyTitle": "En god rejse begynder med det rigtige valg.",
-      "storyBody": "Rejseplanlægning handler om at finde det, der passer til dig. VoyHaven samler hoteloplysninger, værelsesmuligheder og bookingbetingelser i en overskuelig oplevelse. Du vælger, hvor du vil hen; vi gør det lettere at udforske mulighederne.",
+      "storyLabel": "Vores netværk af overnatningssteder",
+      "storyTitle": "Over 2.000.000 hoteller og overnatningssteder på verdensplan",
+      "storyBody": "Er morgenmaden inkluderet? Hvor længe kan du afbestille gratis? Sammenlign ledige værelser på dine rejsedatoer, måltider, afbestillingsvilkår og opholdets samlede pris.",
       "valuesTitle": "Klarhed i hvert trin.",
       "values": [
         [
@@ -34,7 +34,7 @@ export default {
         ]
       ],
       "processLabel": "Med VoyHaven",
-      "processTitle": "Din næste rejse i tre trin.",
+      "processTitle": "Sådan booker du et ophold",
       "steps": [
         [
           "Udforsk dit rejsemål",
@@ -49,7 +49,7 @@ export default {
           "Indtast gæsteoplysninger, gennemgå de gældende vilkår, og fortsæt til booking."
         ]
       ],
-      "ctaTitle": "Hvor går din næste rejse hen?",
+      "ctaTitle": "Rejs med VoyHaven",
       "ctaBody": "Nye steder, nye oplevelser og et ophold, der passer til dig. Begynd at udforske din næste rejse.",
       "supportCta": "Kontakt os",
       "seoTitle": "Om os · Find hoteller og fly",

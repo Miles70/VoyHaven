@@ -5,7 +5,7 @@ export default {
       "eyebrow": "Tietoa VoyHavenista",
       "title": "Maailma odottaa.",
       "accent": "Tee matkasta omannäköisesi.",
-      "intro": "VoyHaven tuo hotellit ja lentohaun yhteen. Tutustu uusiin kohteisiin, vertaile majoituspaikkoja ja ota ensimmäinen askel kohti sinulle sopivaa matkaa.",
+      "intro": "VoyHaven kokoaa majoitukset ja lennot samaan palveluun. Vertaile hotelleja, etsi lentoja ja maksa kortilla tai kryptovaluutalla, kun maksutapa on saatavilla varauksellesi.",
       "hotelCta": "Tutustu hotelleihin",
       "flightCta": "Etsi lentoja",
       "imageLabel": "Kohti uusia maisemia",
@@ -15,9 +15,9 @@ export default {
         "Kortti- ja kryptomaksut",
         "Tuki oman tilin kautta"
       ],
-      "storyLabel": "Toimintatapamme",
-      "storyTitle": "Hyvä matka alkaa oikeasta valinnasta.",
-      "storyBody": "Matkan suunnittelussa tärkeintä on löytää itselle sopivat vaihtoehdot. VoyHaven kokoaa hotellitiedot, huonevaihtoehdot ja varausehdot selkeäksi kokonaisuudeksi. Sinä päätät, minne matkustat; me helpotamme vaihtoehtoihin tutustumista.",
+      "storyLabel": "Majoitusverkostomme",
+      "storyTitle": "Yli 2 000 000 hotellia ja muuta majoituspaikkaa ympäri maailmaa",
+      "storyBody": "Sisältyykö aamiainen hintaan? Mihin asti varauksen voi perua maksutta? Vertaa matkapäivinäsi vapaita huoneita, aterioita, peruutusehtoja ja majoituksen kokonaishintaa.",
       "valuesTitle": "Selkeyttä joka vaiheessa.",
       "values": [
         [
@@ -34,7 +34,7 @@ export default {
         ]
       ],
       "processLabel": "VoyHavenin kanssa",
-      "processTitle": "Seuraava matkasi kolmessa vaiheessa.",
+      "processTitle": "Näin varaat majoituksen",
       "steps": [
         [
           "Tutustu kohteeseen",
@@ -49,7 +49,7 @@ export default {
           "Anna vieraiden tiedot, tarkista voimassa olevat ehdot ja jatka varaukseen."
         ]
       ],
-      "ctaTitle": "Minne matkustat seuraavaksi?",
+      "ctaTitle": "Matkalla VoyHavenin kanssa",
       "ctaBody": "Uusia paikkoja, uusia kokemuksia ja sinulle sopiva majoitus. Aloita seuraavan matkasi suunnittelu.",
       "supportCta": "Ota yhteyttä",
       "seoTitle": "Tietoa meistä · Hotellit ja lennot",

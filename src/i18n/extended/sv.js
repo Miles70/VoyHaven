@@ -5,7 +5,7 @@ export default {
       "eyebrow": "Om VoyHaven",
       "title": "Världen väntar.",
       "accent": "Gör resan till din egen.",
-      "intro": "VoyHaven samlar hotell och flygsökning på ett ställe. Upptäck nya resmål, jämför boenden och ta det första steget mot en resa som passar dig.",
+      "intro": "VoyHaven samlar boenden och flyg på ett ställe. Jämför hotell, sök efter flyg och betala med kort eller kryptovaluta när bokningen tillåter det.",
       "hotelCta": "Upptäck hotell",
       "flightCta": "Sök flyg",
       "imageLabel": "Mot nya horisonter",
@@ -15,9 +15,9 @@ export default {
         "Betala med kort eller krypto",
         "Support via ditt konto"
       ],
-      "storyLabel": "Vårt arbetssätt",
-      "storyTitle": "En bra resa börjar med rätt val.",
-      "storyBody": "Att planera en resa handlar om att hitta det som passar dig. VoyHaven samlar hotellinformation, rumsalternativ och bokningsvillkor på ett tydligt sätt. Du väljer vart du vill åka; vi gör det lättare att utforska alternativen.",
+      "storyLabel": "Vårt nätverk av boenden",
+      "storyTitle": "Över 2 000 000 hotell och boenden världen över",
+      "storyBody": "Ingår frukost? När är sista dagen för kostnadsfri avbokning? Jämför lediga rum för dina datum, måltider, avbokningsvillkor och totalpriset för vistelsen.",
       "valuesTitle": "Tydlighet i varje steg.",
       "values": [
         [
@@ -34,7 +34,7 @@ export default {
         ]
       ],
       "processLabel": "Med VoyHaven",
-      "processTitle": "Din nästa resa i tre steg.",
+      "processTitle": "Så bokar du boende",
       "steps": [
         [
           "Upptäck ditt resmål",
@@ -49,7 +49,7 @@ export default {
           "Fyll i gästuppgifter, granska de aktuella villkoren och gå vidare till bokningen."
         ]
       ],
-      "ctaTitle": "Vart går din nästa resa?",
+      "ctaTitle": "Res med VoyHaven",
       "ctaBody": "Nya platser, nya upplevelser och ett boende som passar dig. Börja upptäcka din nästa resa.",
       "supportCta": "Kontakta oss",
       "seoTitle": "Om oss · Upptäck hotell och flyg",

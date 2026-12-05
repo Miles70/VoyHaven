@@ -5,7 +5,7 @@ export default {
       "eyebrow": "O VoyHaven",
       "title": "Świat czeka.",
       "accent": "Podróżuj po swojemu.",
-      "intro": "VoyHaven łączy wyszukiwanie hoteli i lotów. Odkrywaj nowe kierunki, porównuj miejsca noclegowe i zrób pierwszy krok do podróży dopasowanej do Ciebie.",
+      "intro": "VoyHaven łączy wyszukiwanie noclegów i lotów. Porównuj hotele, szukaj połączeń i płać kartą lub kryptowalutą, jeśli dana rezerwacja oferuje taką możliwość.",
       "hotelCta": "Odkryj hotele",
       "flightCta": "Znajdź loty",
       "imageLabel": "W stronę nowych horyzontów",
@@ -15,9 +15,9 @@ export default {
         "Płatności kartą i kryptowalutami",
         "Pomoc na Twoim koncie"
       ],
-      "storyLabel": "Nasze podejście",
-      "storyTitle": "Udana podróż zaczyna się od dobrego wyboru.",
-      "storyBody": "Planowanie podróży to szukanie tego, co najbardziej Ci odpowiada. VoyHaven zbiera informacje o hotelach, opcjach pokoi i warunkach rezerwacji w jednym przejrzystym miejscu. Ty wybierasz kierunek; my ułatwiamy poznanie dostępnych możliwości.",
+      "storyLabel": "Nasza sieć noclegowa",
+      "storyTitle": "Ponad 2 000 000 hoteli i obiektów noclegowych na świecie",
+      "storyBody": "Czy śniadanie jest w cenie? Do kiedy można bezpłatnie odwołać pobyt? Porównaj dostępne pokoje, wyżywienie, warunki anulowania i łączną cenę pobytu w wybranym terminie.",
       "valuesTitle": "Jasne informacje na każdym kroku.",
       "values": [
         [
@@ -34,7 +34,7 @@ export default {
         ]
       ],
       "processLabel": "Z VoyHaven",
-      "processTitle": "Twoja kolejna podróż w trzech krokach.",
+      "processTitle": "Jak zarezerwować nocleg",
       "steps": [
         [
           "Odkryj kierunek",
@@ -49,7 +49,7 @@ export default {
           "Wprowadź dane gości, sprawdź aktualne warunki i przejdź do rezerwacji."
         ]
       ],
-      "ctaTitle": "Dokąd wybierzesz się następnym razem?",
+      "ctaTitle": "Podróżuj z VoyHaven",
       "ctaBody": "Nowe miejsca, nowe doświadczenia i nocleg dopasowany do Ciebie. Zacznij odkrywać swoją kolejną podróż.",
       "supportCta": "Skontaktuj się z nami",
       "seoTitle": "O nas · Wyszukiwanie hoteli i lotów",

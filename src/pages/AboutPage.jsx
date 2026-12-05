@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BedDouble, Check, Compass, Globe2, Headphones, Plane, ShieldCheck, WalletCards } from 'lucide-react';
+import { ArrowUpRight, BedDouble, Check, Globe2, Headphones, Plane, ShieldCheck, WalletCards } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import aboutTranslations from '../i18n/aboutTranslations';
+import VoyHavenLogo from '../components/Brand/VoyHavenLogo';
 import './AboutPage.css';
 
 const valueIcons = [BedDouble, ShieldCheck, Headphones];
@@ -29,7 +30,7 @@ export default function AboutPage() {
         </div>
         <figure className="aboutHeroVisual">
           <img src="/images/voyhaven-about-lobby.webp" alt="" width="960" height="1200" fetchPriority="high" />
-          <div className="aboutVisualBrand" aria-hidden="true"><Compass size={19} />VoyHaven</div>
+          <div className="aboutVisualBrand" aria-hidden="true"><VoyHavenLogo className="aboutCardLogo" /></div>
           <figcaption><span>{copy.imageLabel}</span><strong>{copy.imageText}</strong></figcaption>
           <div className="aboutVisualLine" aria-hidden="true" />
         </figure>

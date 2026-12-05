@@ -21,7 +21,8 @@
 .aboutHeroVisual{position:relative;isolation:isolate;margin:0;min-height:480px;align-self:stretch;border-radius:28px;overflow:hidden;background:#10314d;box-shadow:0 24px 60px #071b3a17}
 .aboutHeroVisual>img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:47% center}
 .aboutHeroVisual:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#071b3a08 20%,#071b3acc 100%)}
-.aboutVisualBrand{position:absolute;inset-inline-start:26px;top:26px;display:flex;align-items:center;gap:8px;z-index:1;color:#fff;background:#0c294966;backdrop-filter:blur(10px);border:1px solid #ffffff4a;padding:9px 12px;border-radius:24px;font-size:.8rem;font-weight:700}
+.aboutVisualBrand{position:absolute;inset-inline-start:clamp(16px,3vw,26px);top:clamp(16px,3vw,26px);z-index:1;background:rgb(255 255 255 / 95%);padding:8px 13px;border-radius:12px;box-shadow:0 2px 12px #10283d26}
+.aboutVisualBrand .aboutCardLogo{width:clamp(106px,12vw,128px);--voyhaven-wordmark:#163e58}
 .aboutHeroVisual figcaption{position:absolute;inset-inline:30px;bottom:43px;z-index:1;color:#fff}
 .aboutHeroVisual figcaption>span{display:block;margin-bottom:10px;font-size:.77rem;letter-spacing:.05em;color:#e7edf5}
 .aboutHeroVisual figcaption strong{display:block;font-size:clamp(1.45rem,2vw,2rem);line-height:1.25;letter-spacing:-.03em;font-weight:650}

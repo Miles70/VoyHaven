@@ -2,8 +2,9 @@
 .aboutPage .container{max-width:1180px}
 .aboutHero{padding:76px 0 66px;background:radial-gradient(ellipse at 92% 8%,#ddf3f3 0,transparent 46%),linear-gradient(180deg,#f6f8ff,#fff)}
 .aboutHeroGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);align-items:center;gap:62px}
-.aboutEyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:#ac215d;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.aboutEyebrow>span{height:7px;width:7px;border-radius:50%;background:#c92a6d}
+.aboutEyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:#19c6d8;font-size:.875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.aboutHeroLabel{color:#071b3a;font-size:1rem}
+.aboutHeroLabel svg,.aboutHeroLabel bdi{color:#19c6d8}
 .aboutHero h1{margin:0;font-size:clamp(2.5rem,4.6vw,4.15rem);line-height:1.09;letter-spacing:-.052em;font-weight:800;text-wrap:balance}
 .aboutHero h1>span{display:block;margin-top:9px;color:#1253a0}
 .aboutIntro{max-width:550px;margin:26px 0 30px;color:#465b75;font-size:1.07rem;line-height:1.8}

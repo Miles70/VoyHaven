@@ -11,12 +11,16 @@ const factIcons = [Globe2, WalletCards, Headphones];
 export default function AboutPage() {
   const { language } = useLanguage();
   const copy = aboutTranslations[language] || aboutTranslations.en;
+  const [beforeBrand, afterBrand] = copy.eyebrow.split('VoyHaven');
   const hotelsUrl = `/hotels?lang=${language}`;
   return <main className="aboutPage" dir={language === 'ar' ? 'rtl' : 'ltr'}>
     <section className="aboutHero" aria-labelledby="about-title">
       <div className="container aboutHeroGrid">
         <div className="aboutHeroCopy">
-          <p className="aboutEyebrow"><span aria-hidden="true" />{copy.eyebrow}</p>
+          <p className="aboutEyebrow aboutHeroLabel">
+            <Globe2 size={18} aria-hidden="true" />
+            <span>{beforeBrand}<bdi>VoyHaven</bdi>{afterBrand}</span>
+          </p>
           <h1 id="about-title">{copy.title}{' '}<span>{copy.accent}</span></h1>
           <p className="aboutIntro">{copy.intro}</p>
           <div className="aboutActions">

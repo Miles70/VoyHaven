@@ -28,7 +28,7 @@ export default function AboutPage() {
           })}</ul>
         </div>
         <figure className="aboutHeroVisual">
-          <img src="/images/voyhaven-travel-beach-poster.webp" alt="" width="1600" height="900" fetchPriority="high" />
+          <img src="/images/voyhaven-about-lobby.webp" alt="" width="960" height="1200" fetchPriority="high" />
           <div className="aboutVisualBrand" aria-hidden="true"><Compass size={19} />VoyHaven</div>
           <figcaption><span>{copy.imageLabel}</span><strong>{copy.imageText}</strong></figcaption>
           <div className="aboutVisualLine" aria-hidden="true" />

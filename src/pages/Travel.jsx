@@ -248,7 +248,7 @@ function diversifyShowcaseHotels(hotels, limit) {
   const seen = new Set();
 
   for (const hotel of hotels) {
-    if (!hotel?.hotelId || !hotel?.offer?.offerId || seen.has(hotel.hotelId)) continue;
+    if (!hotel?.hotelId || seen.has(hotel.hotelId)) continue;
     seen.add(hotel.hotelId);
     unique.push(hotel);
   }
@@ -339,7 +339,7 @@ function ShowcaseHotelMedia({ hotel, to, ariaLabel, starLabel, language }) {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             aria-hidden="true"
           />
         </>
@@ -373,7 +373,8 @@ function Travel({ hotelsOnly = false }) {
   const autoSearchStarted = useRef(false);
   const searchRequestId = useRef(0);
   const travelVideoRef = useRef(null);
-  const showcaseRefreshingRef = useRef(false);
+  const showcaseRefreshingRef = useRef(null);
+  const lastShowcaseRequest = useRef(0);
   const [activeService, setActiveService] = useState("hotels");
   const [cityName, setCityName] = useState(
     () => homeSearchParams.get("cityName") || "",
@@ -392,6 +393,7 @@ function Travel({ hotelsOnly = false }) {
   const [resultSelection, setResultSelection] = useState(null);
   const [searchSort, setSearchSort] = useState(() => hotelSorts.includes(homeSearchParams.get("sort")) ? homeSearchParams.get("sort") : "recommended");
   const [resultFilters, setResultFilters] = useState({ ...defaultHotelFilters, sort: searchSort });
+  const [indexedShowcase, setIndexedShowcase] = useState([]);
   const [showcaseHotels, setShowcaseHotels] = useState([]);
   const [showcaseState, setShowcaseState] = useState("idle");
   const [showcaseError, setShowcaseError] = useState("");
@@ -494,6 +496,7 @@ function Travel({ hotelsOnly = false }) {
     document.addEventListener("visibilitychange", refreshShowcase);
 
     return () => {
+      showcaseRefreshingRef.current = null;
       window.clearInterval(refreshTimer);
       document.removeEventListener("visibilitychange", refreshShowcase);
     };
@@ -502,17 +505,19 @@ function Travel({ hotelsOnly = false }) {
   async function loadFiveStarShowcase({ silent = false } = {}) {
     if (showcaseRefreshingRef.current) return;
 
-    showcaseRefreshingRef.current = true;
+    if (silent && Date.now() - lastShowcaseRequest.current < SHOWCASE_REFRESH_MS) return;
+    lastShowcaseRequest.current = Date.now();
+    const request = {};
+    showcaseRefreshingRef.current = request;
+    const active = () => showcaseRefreshingRef.current === request;
     const requestedCity = DEFAULT_SHOWCASE_CITY;
     const showcaseCities = [
       DEFAULT_SHOWCASE_CITY,
       ...DEFAULT_SHOWCASE_FALLBACK_CITIES,
     ];
 
-    if (!silent) {
-      setShowcaseState("loading");
-      setShowcaseHotels([]);
-    }
+    setShowcaseState("loading");
+    setShowcaseHotels([]);
 
     setShowcaseError("");
 
@@ -520,8 +525,8 @@ function Travel({ hotelsOnly = false }) {
       const collected = [];
       const knownIds = new Set([SHOWCASE_REPLACED_HOTEL_ID]);
 
-      const publishCollectedHotels = ({ final = false } = {}) => {
-        if (silent && !final) return;
+      const publishCollectedHotels = () => {
+        if (!active()) return;
 
         setShowcaseHotels(
           diversifyShowcaseHotels(
@@ -531,12 +536,20 @@ function Travel({ hotelsOnly = false }) {
         );
       };
 
+      let indexError;
       try {
         const indexedResponse = await listIndexedShowcaseHotels(60);
         for (const hotelId of indexedResponse?.excludedHotelIds || []) knownIds.add(hotelId);
         const indexedHotels = Array.isArray(indexedResponse?.hotels)
           ? indexedResponse.hotels
           : [];
+        if (!active()) return;
+        setIndexedShowcase(diversifyShowcaseHotels(indexedHotels.filter(hotel => hotel?.hotelId && !knownIds.has(hotel.hotelId) && isFiveStarHotel(hotel)).map(hotel => ({
+          hotelId: hotel.hotelId, name: hotel.name, videoUrl: hotel.videoUrl,
+          showcaseCity: hotel.cityName,
+          showcaseCountryCode: hotel.countryCode,
+          main_photo: hotelDisplayPhoto(hotel.hotelId, hotel.mainPhoto),
+        })), SHOWCASE_LIMIT));
         const indexedById = new Map(
           indexedHotels
             .filter((hotel) => hotel?.hotelId && hotel.hotelId !== SHOWCASE_REPLACED_HOTEL_ID)
@@ -600,11 +613,13 @@ function Travel({ hotelsOnly = false }) {
 
           publishCollectedHotels();
         }
-      } catch {
+      } catch (error) {
+        indexError = error;
         // The global index is optional. The fallback below keeps the page usable.
       }
 
       for (const showcaseCity of showcaseCities) {
+        if (!active()) return;
         if (collected.length >= SHOWCASE_LIMIT) break;
 
         let offset = 0;
@@ -662,17 +677,18 @@ function Travel({ hotelsOnly = false }) {
         }
       }
 
-      publishCollectedHotels({ final: true });
-      setShowcaseState("success");
+      if (!collected.length && indexError) throw indexError;
+      publishCollectedHotels();
+      if (active()) setShowcaseState("success");
     } catch (error) {
-      if (!silent) {
+      if (active()) {
         setShowcaseState("error");
         setShowcaseError(
           customerHotelError(error, "travelPage.runtime.serviceUnavailable"),
         );
       }
     } finally {
-      showcaseRefreshingRef.current = false;
+      if (active()) showcaseRefreshingRef.current = null;
     }
   }
 
@@ -860,6 +876,11 @@ function Travel({ hotelsOnly = false }) {
         : t("travelPage.runtime.offerUnavailable"),
     );
   }
+
+  const currentShowcase = showcaseHotels.filter(hotel => hotel.showcaseCheckin === checkin && hotel.showcaseCheckout === checkout && hotel.showcaseAdults === adults);
+  const showcaseCards = currentShowcase.length ? currentShowcase : indexedShowcase.map(hotel => ({
+    ...hotel, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
+  }));
 
   return (
     <main className="travelPage">
@@ -1333,7 +1354,7 @@ function Travel({ hotelsOnly = false }) {
         </section>
       )}
 
-      {!hotelsOnly && <DestinationDiscovery hotels={showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
+      {!hotelsOnly && <DestinationDiscovery hotels={indexedShowcase.length ? indexedShowcase : showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
 
       <section className="travelRoutesSection" aria-live="polite">
         <div className="travelContainer">
@@ -1342,7 +1363,7 @@ function Travel({ hotelsOnly = false }) {
             <p>{t("brand.journeyDescription")}</p>
           </div>
 
-          {showcaseState === "loading" && (
+          {showcaseState === "loading" && !showcaseCards.length && (
             <div className="travelShowcaseStatus">
               <LoaderCircle className="travelSpin" size={24} />
               <span>{t("travelPage.runtime.searching")}</span>
@@ -1356,16 +1377,16 @@ function Travel({ hotelsOnly = false }) {
             </p>
           )}
 
-          {showcaseState === "success" && showcaseHotels.length === 0 && (
+          {showcaseState === "success" && showcaseCards.length === 0 && (
             <div className="travelShowcaseStatus">
               <Hotel size={28} />
               <span>{t("travelPage.runtime.noAvailability")}</span>
             </div>
           )}
 
-          {showcaseHotels.length > 0 && (
+          {showcaseCards.length > 0 && (
             <div className="travelHotelGrid travelShowcaseGrid">
-              {showcaseHotels.map((hotel) => (
+              {showcaseCards.map((hotel) => (
                 <article className="travelHotelCard" key={hotel.hotelId}>
                   <ShowcaseHotelMedia
                     hotel={hotel}
@@ -1376,13 +1397,13 @@ function Travel({ hotelsOnly = false }) {
                   />
 
                   <div className="travelHotelBody">
-                    <div className="travelHotelRating">
+                    {Number(hotel.rating) > 0 && <div className="travelHotelRating">
                       <Star size={15} fill="currentColor" />
-                      <strong>{hotel.rating || "5.0"}</strong>
+                      <strong>{hotel.rating}</strong>
                       {hotel.review_count ? (
                         <span>{hotel.review_count} {t("travelPage.runtime.reviews")}</span>
                       ) : null}
-                    </div>
+                    </div>}
 
                     <h3>
                       <Link to={hotelDetailsUrl(hotel)} state={{ hotel }}>
@@ -1395,6 +1416,7 @@ function Travel({ hotelsOnly = false }) {
                       {hotel.address || hotel.city_name || hotel.showcaseCity}
                     </p>
 
+                    {hotel.offer ? <>
                     <div className="travelRoomLine">
                       <BedDouble size={17} />
                       <span>
@@ -1438,6 +1460,10 @@ function Travel({ hotelsOnly = false }) {
                         )}
                       </strong>
                     </div>
+
+                    </> : showcaseState === "loading" && <div className="travelQuotePending" role="status">
+                      <LoaderCircle className="travelSpin" size={16} /> {t("travelPage.runtime.checking")}
+                    </div>}
 
                     <Link
                       className="travelHotelDetailsLink"

@@ -9,12 +9,12 @@ import { normalizeOfferConditions, publicPrebook } from '../server/src/services/
 // identities and dates. No provider booking or financial transaction is made.
 const cancellationPolicies = { refundableTag: 'RFN', cancelPolicyInfos: [{ cancelTime: '2099-11-04 18:00:00', amount: 150, currency: 'USD', type: 'amount', timezone: 'GMT' }] };
 const rate = { name: `Superior Room, 1 King Bed · ${'LongRoomName'.repeat(12)}`, boardType: 'BI', boardName: 'Breakfast Included', adultCount: 2, childCount: 0, cancellationPolicies, retailRate: { taxesAndFees: [{ included: false, description: 'Property service charge', amount: 34.4, currency: 'USD' }] } };
-const offer = { offerId: 'browser-fixture', suggestedSellingPrice: { amount: 300, currency: 'USD' }, rates: [{ name: rate.name }], conditions: normalizeOfferConditions({ rates: [rate] }) };
+const offer = { offerId: 'browser-fixture', suggestedSellingPrice: { amount: 300, currency: 'USD' }, rates: [{ name: rate.name, mappedRoomId: '42' }], conditions: normalizeOfferConditions({ rates: [rate] }) };
 const raw = { price: 300, currency: 'USD', hotelId: 'fixture-hotel', roomTypes: [{ rates: [rate] }], checkin: '2099-11-06', checkout: '2099-11-08' };
 const initial = publicPrebook(raw), updated = publicPrebook({ ...raw, price: 320, roomTypes: [{ rates: [{ ...rate, boardType: 'AI' }] }] });
 const image = 'https://fixture.test/room1.jpg';
 const imageSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#19c6d8"/></svg>';
-const hotel = { id: 'fixture-hotel', name: 'Browser validation hotel', main_photo: image, hotelImages: [{ url: image }, { url: "https://fixture.test/room2.jpg" }], address: 'Test address', city: 'Phuket', country: 'TH', stars: 5 };
+const hotel = { id: 'fixture-hotel', name: 'Browser validation hotel', main_photo: image, hotelImages: [{ url: image }, { url: "https://fixture.test/room2.jpg" }], rooms: [{ id: 42, roomSizeSquare: 40, roomSizeUnit: 'sqm' }], address: 'Test address', city: 'Phuket', country: 'TH', stars: 5 };
 const server = await createServer({ server: { host: '127.0.0.1', port: 5174, strictPort: true }, define: { 'import.meta.env.VITE_REOWN_PROJECT_ID': JSON.stringify('00000000000000000000000000000000'), 'import.meta.env.VITE_API_BASE_URL': JSON.stringify('') } });
 let browser;
 try {
@@ -30,9 +30,12 @@ try {
     await context.route('**/api/**', async route => {
       const pathname = new URL(route.request().url()).pathname;
       let payload = { data: [], hotels: [] }, status = 200;
-      if (pathname === '/api/hotels/rates') payload = { data: [{ hotelId: 'fixture-hotel', roomTypes: [offer] }], hotels: [hotel] };
+      if (pathname === '/api/hotels/rates') payload = { data: [{ hotelId: 'fixture-hotel', roomTypes: [{ ...offer, offerId: 'room-only', conditions: normalizeOfferConditions({ rates: [{ ...rate, boardType: 'RO' }] }) }, offer] }], hotels: [hotel] };
       else if (pathname === '/api/hotels/fixture-hotel') payload = { data: hotel };
-      else if (pathname === '/api/hotels/prebook') payload = { data: initial };
+      else if (pathname === '/api/hotels/prebook') {
+        assert.equal(route.request().postDataJSON().offerId, offer.offerId);
+        payload = { data: initial };
+      }
       else if (pathname.endsWith('/card/session') || pathname.endsWith('/crypto-checkout')) {
         paymentAttempts++;
         assert.equal(JSON.parse(route.request().postData()).acceptedRevision, initial.revision);
@@ -43,7 +46,7 @@ try {
     const page = await context.newPage();
     const pageErrors = []; page.on('pageerror', error => pageErrors.push(error.message));
     await page.goto('http://127.0.0.1:5174/travel/hotels/fixture-hotel?checkin=2099-11-06&checkout=2099-11-08&adults=2');
-    await page.getByRole('button', { name: 'Bu odayı seç', exact: true }).waitFor();
+    await page.locator('.hotelOffers select').selectOption('breakfast');
     assert.equal(await page.title(), 'Browser validation hotel | VoyHaven');
     assert.equal(await page.locator('link[rel=canonical]').count(), 1);
     assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, follow');
@@ -53,7 +56,7 @@ try {
     assert.ok((await card.innerText()).includes('Kahvaltı Dahil'));
     assert.ok((await card.innerText()).includes('Ücretsiz iptal'));
     assert.ok((await card.innerText()).includes('34,40'));
-    await card.locator('summary').click();
+    await card.locator('.rateConditionsDetails summary').click();
     assert.ok((await card.innerText()).includes('150'));
     const overflow = await page.evaluate(() => globalThis.document.documentElement.scrollWidth > globalThis.innerWidth);
     assert.equal(overflow, false, `hotel details overflow at ${width}px`);

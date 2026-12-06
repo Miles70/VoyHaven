@@ -28,7 +28,7 @@ import { TravelBooking } from "../models/TravelBooking.js";
 import { getPublicCryptoPaymentConfig } from "../config/cryptoPayment.js";
 import { verifyTravelCryptoPayment } from "../services/travelPaymentVerification.js";
 import crypto from "node:crypto";
-import { normalizeHotelReviews } from "../../../shared/hotelContent.js";
+import { hotelReviewRows, normalizeHotelReviews } from "../../../shared/hotelContent.js";
 
 const reviewCache = new Map();
 
@@ -387,13 +387,21 @@ hotelsRouter.get("/:hotelId/reviews", searchLimiter, async (request, response, n
     const language = optionalText(request.query.language || "en", 5).toLowerCase();
     if (!/^[A-Za-z0-9_-]+$/.test(hotelId) || !supportedLanguages.includes(language)) throw requestError("Invalid hotel or language.");
     const offset = boundedInteger(request.query.offset, 0, 0, 4990);
-    const key = `${hotelId}:${language}:${offset}`;
+    const defaultLanguage = request.query.mode === "default";
+    const key = JSON.stringify([hotelId, language, offset, defaultLanguage]);
     let cached = reviewCache.get(key);
     if (!cached || cached.expires < Date.now()) {
       if (reviewCache.size >= 200) reviewCache.delete(reviewCache.keys().next().value);
-      const pending = getNuiteeReviews(hotelId, language, offset).then((payload) => {
-        const rows = normalizeHotelReviews(payload);
-        return { reviews: rows.slice(0, 6), nextOffset: rows.length > 6 ? offset + 6 : null, language };
+      const pending = getNuiteeReviews(hotelId, defaultLanguage ? undefined : language, offset).then(async (payload) => {
+        let raw = hotelReviewRows(payload);
+        let rows = normalizeHotelReviews({ data: raw.slice(0, 6) });
+        let usedDefault = defaultLanguage;
+        if (!rows.length && raw.length <= 6 && offset === 0 && !defaultLanguage) {
+          raw = hotelReviewRows(await getNuiteeReviews(hotelId, undefined, 0));
+          rows = normalizeHotelReviews({ data: raw.slice(0, 6) });
+          usedDefault = true;
+        }
+        return { reviews: rows, nextOffset: raw.length > 6 && offset + 6 <= 4990 ? offset + 6 : null, language, mode: usedDefault ? "default" : "translated" };
       }).catch((error) => { reviewCache.delete(key); throw error; });
       cached = { pending, expires: Date.now() + 3600000 };
       reviewCache.set(key, cached);

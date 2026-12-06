@@ -18,7 +18,7 @@ export function hotelFacts(hotel = {}) {
   const validCoordinate = (value, limit) => value !== null && value !== undefined && String(value).trim() !== "" && Number.isFinite(Number(value)) && Math.abs(Number(value)) <= limit;
   const map = validCoordinate(location.latitude, 90) && validCoordinate(location.longitude, 180)
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${Number(location.latitude)},${Number(location.longitude)}`)}` : null;
-  return { checkin: clock(times.checkinStart || times.checkin), checkout: clock(times.checkout), map };
+  return { checkin: clock(times.checkinStart || times.checkin_start || times.checkin || hotel.policyAttributes?.checkIn?.from), checkout: clock(times.checkout || hotel.policyAttributes?.checkOut?.until), map };
 }
 
 export default function HotelFacts({ hotel }) {

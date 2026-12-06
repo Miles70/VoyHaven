@@ -16,3 +16,29 @@ const localizedTranslations = Object.fromEntries(Object.entries(copy).map(([lang
 export default localizedTranslations;
 
 Object.assign(localizedTranslations, additionalTranslations("hotelContentTranslations.js", "default"));
+
+const translationLabels = {
+  en: "AI translation", tr: "Yapay zekâ çevirisi", de: "KI-Übersetzung", fr: "Traduction par IA",
+  es: "Traducción por IA", it: "Traduzione IA", pt: "Tradução por IA", ru: "Перевод ИИ",
+  ar: "ترجمة بالذكاء الاصطناعي", zh: "AI 翻译", ja: "AI 翻訳", ko: "AI 번역",
+  da: "AI-oversættelse", sv: "AI-översättning", nb: "KI-oversettelse", fi: "Tekoälykäännös",
+  nl: "AI-vertaling", pl: "Tłumaczenie AI",
+};
+for (const [language, translation] of Object.entries(translationLabels)) {
+  localizedTranslations[language].translation = translation;
+}
+
+const policyLabels = {
+  en: ["Minimum check-in age", "Required deposit"], tr: ["Giriş için asgari yaş", "Zorunlu depozito"],
+  de: ["Mindestalter beim Check-in", "Erforderliche Kaution"], fr: ["Âge minimum à l’arrivée", "Dépôt de garantie requis"],
+  es: ["Edad mínima para registrarse", "Depósito obligatorio"], it: ["Età minima al check-in", "Deposito richiesto"],
+  pt: ["Idade mínima para check-in", "Depósito obrigatório"], ru: ["Минимальный возраст для регистрации", "Обязательный залог"],
+  ar: ["الحد الأدنى للعمر لتسجيل الوصول", "مبلغ التأمين المطلوب"], zh: ["最低入住年龄", "需付押金"],
+  ja: ["チェックイン可能な最低年齢", "必要なデポジット"], ko: ["최소 체크인 연령", "필수 보증금"],
+  da: ["Minimumsalder ved indtjekning", "Obligatorisk depositum"], sv: ["Lägsta ålder för incheckning", "Obligatorisk deposition"],
+  nb: ["Minstealder for innsjekking", "Obligatorisk depositum"], fi: ["Sisäänkirjautumisen alaikäraja", "Pakollinen vakuusmaksu"],
+  nl: ["Minimumleeftijd bij inchecken", "Verplichte borg"], pl: ["Minimalny wiek przy zameldowaniu", "Wymagana kaucja"],
+};
+for (const [language, [minimumAge, deposit]] of Object.entries(policyLabels)) {
+  Object.assign(localizedTranslations[language], { minimumAge, deposit });
+}

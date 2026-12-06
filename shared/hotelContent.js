@@ -1,7 +1,12 @@
 export const cleanHotelText = (value, limit = 5000) => typeof value === "string" ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, limit) : "";
 
+export function hotelReviewRows(payload) {
+  const rows = Array.isArray(payload?.data) ? payload.data : payload?.data?.reviews || payload?.reviews;
+  return Array.isArray(rows) ? rows : [];
+}
+
 export function normalizeHotelReviews(payload) {
-  const rows = Array.isArray(payload?.data) ? payload.data : payload?.data?.reviews || payload?.reviews || [];
+  const rows = hotelReviewRows(payload);
   return rows.filter((row) => typeof row?.source === "string" && /^nuit[eé]e$/i.test(row.source.trim())).map((row) => {
     const score = row.averageScore == null ? null : Number(row.averageScore);
     const rawDate = /^\d{4}-\d{2}-\d{2}/.test(String(row.date || "")) ? String(row.date).slice(0, 10) : "";

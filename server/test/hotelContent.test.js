@@ -33,6 +33,9 @@ test('review API bounds results, separates language caches and validates IDs; im
     const url = new URL(input);
     if (url.hostname !== 'api.liteapi.travel') return realFetch(input, options);
     calls.push(url);
+    if (url.searchParams.get('hotelId') === 'mixed-sources') {
+      return Response.json({ data: Array.from({ length: 7 }, (_, index) => ({ source: index === 0 ? 'Tripadvisor' : 'Nuitee', pros: 'Review' })) });
+    }
     if (url.searchParams.get('hotelId') === 'empty-translated') {
       return Response.json({ data: url.searchParams.has('language') ? [] : [{ source: 'Nuitee', language: 'en', pros: 'Provider review' }] });
     }
@@ -59,6 +62,9 @@ test('review API bounds results, separates language caches and validates IDs; im
       await realFetch(`${base}/reviews?language=${language}`);
       assert.equal(calls.length, before + 1, `${language} reuses its cache`);
     }
+    const mixed = await (await realFetch(base.replace('lp-content-test', 'mixed-sources') + '/reviews?language=tr')).json();
+    assert.equal(mixed.reviews.length, 5);
+    assert.equal(mixed.nextOffset, 6);
     const fallback = await (await realFetch(base.replace('lp-content-test', 'empty-translated') + '/reviews?language=tr')).json();
     assert.equal(fallback.mode, 'default');
     assert.equal(fallback.reviews[0].pros, 'Provider review');

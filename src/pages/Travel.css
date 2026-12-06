@@ -1592,3 +1592,5 @@
 .travelResultDestination label:first-child { flex:2 1 220px; }
 .travelResultDestination label:not(:first-child) { flex:1 1 150px; }
 @media(max-width:440px) { .travelResultDestination label:first-child,.travelResultDestination label:not(:first-child) { flex:auto; } }
+
+.travelQuotePending { display: flex; align-items: center; gap: 8px; min-height: 72px; color: var(--color-text-secondary); }

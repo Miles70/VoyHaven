@@ -28,7 +28,7 @@ import { TravelBooking } from "../models/TravelBooking.js";
 import { getPublicCryptoPaymentConfig } from "../config/cryptoPayment.js";
 import { verifyTravelCryptoPayment } from "../services/travelPaymentVerification.js";
 import crypto from "node:crypto";
-import { normalizeHotelReviews } from "../../../shared/hotelContent.js";
+import { hotelReviewRows, normalizeHotelReviews } from "../../../shared/hotelContent.js";
 
 const reviewCache = new Map();
 
@@ -393,13 +393,15 @@ hotelsRouter.get("/:hotelId/reviews", searchLimiter, async (request, response, n
     if (!cached || cached.expires < Date.now()) {
       if (reviewCache.size >= 200) reviewCache.delete(reviewCache.keys().next().value);
       const pending = getNuiteeReviews(hotelId, defaultLanguage ? undefined : language, offset).then(async (payload) => {
-        let rows = normalizeHotelReviews(payload);
+        let raw = hotelReviewRows(payload);
+        let rows = normalizeHotelReviews({ data: raw.slice(0, 6) });
         let usedDefault = defaultLanguage;
-        if (!rows.length && offset === 0 && !defaultLanguage) {
-          rows = normalizeHotelReviews(await getNuiteeReviews(hotelId, undefined, 0));
+        if (!rows.length && raw.length <= 6 && offset === 0 && !defaultLanguage) {
+          raw = hotelReviewRows(await getNuiteeReviews(hotelId, undefined, 0));
+          rows = normalizeHotelReviews({ data: raw.slice(0, 6) });
           usedDefault = true;
         }
-        return { reviews: rows.slice(0, 6), nextOffset: rows.length > 6 ? offset + 6 : null, language, mode: usedDefault ? "default" : "translated" };
+        return { reviews: rows, nextOffset: raw.length > 6 && offset + 6 <= 4990 ? offset + 6 : null, language, mode: usedDefault ? "default" : "translated" };
       }).catch((error) => { reviewCache.delete(key); throw error; });
       cached = { pending, expires: Date.now() + 3600000 };
       reviewCache.set(key, cached);

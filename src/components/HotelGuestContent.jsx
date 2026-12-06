@@ -34,10 +34,18 @@ export default function HotelGuestContent({ hotel, hotelId }) {
   const policies = (Array.isArray(hotel.policies) ? hotel.policies : [])
     .map(policy => ({ name: cleanHotelText(policy?.name), description: cleanHotelText(policy?.description) }))
     .filter(policy => policy.description);
+  const minimumAge = hotel.policyAttributes?.minimumCheckInAge;
+  const deposit = hotel.policyAttributes?.deposit;
+  const showAge = Number.isInteger(minimumAge) && minimumAge > 0 && !policies.some(policy => /^minimum (check.in )?age$/i.test(policy.name));
+  const showDeposit = deposit?.required === true && !policies.some(policy => /deposit/i.test(policy.name));
+  const depositAmount = Number.isFinite(deposit?.amount) && deposit.amount >= 0 && /^[A-Z]{3}$/.test(deposit.currency)
+    ? new Intl.NumberFormat(language, { style: "currency", currency: deposit.currency }).format(deposit.amount) : "";
   const hasInformation = Boolean(cleanHotelText(hotel.hotelImportantInformation));
   return <>
-    {(hasInformation || policies.length > 0) && <section className="hotelDetailCard hotelGuestContent">
+    {(hasInformation || policies.length > 0 || showAge || showDeposit) && <section className="hotelDetailCard hotelGuestContent">
       <h2>{t("hotelContent.information")}</h2>
+      {showAge && <p><strong>{t("hotelContent.minimumAge")}</strong> · {minimumAge}</p>}
+      {showDeposit && <p><strong>{t("hotelContent.deposit")}</strong>{depositAmount && ` · ${depositAmount}`}{depositAmount && deposit.basis && ` · ${cleanHotelText(deposit.basis, 80).replaceAll("_", " ")}`}</p>}
       {policies.length > 0 && <dl>{policies.map((policy, index) =>
         <div key={index}><dt><strong>{policy.name}</strong></dt><dd>{policy.description}</dd></div>
       )}</dl>}
@@ -56,7 +64,7 @@ export default function HotelGuestContent({ hotel, hotelId }) {
         {review.pros && <p><strong>{t("hotelContent.pros")}: </strong>{review.pros}</p>}
         {review.cons && <p><strong>{t("hotelContent.cons")}: </strong>{review.cons}</p>}
       </article>)}
-      {reviewStatus === "success" && !reviews.length && <p>{t("hotelContent.noReviews")}</p>}
+      {reviewStatus === "success" && nextOffset === null && !reviews.length && <p>{t("hotelContent.noReviews")}</p>}
       {reviewStatus === "error" && <p role="status">{t("hotelContent.error")}</p>}
       {(reviewStatus !== "success" || nextOffset !== null) && <button type="button" disabled={reviewStatus === "loading"} onClick={loadReviews}>{t(reviewStatus === "loading" ? "hotelContent.loading" : reviews.length ? "hotelContent.moreReviews" : "hotelContent.loadReviews")}</button>}
     </section>

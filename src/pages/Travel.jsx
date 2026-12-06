@@ -373,7 +373,8 @@ function Travel({ hotelsOnly = false }) {
   const autoSearchStarted = useRef(false);
   const searchRequestId = useRef(0);
   const travelVideoRef = useRef(null);
-  const showcaseRefreshingRef = useRef(false);
+  const showcaseRefreshingRef = useRef(null);
+  const lastShowcaseRequest = useRef(0);
   const [activeService, setActiveService] = useState("hotels");
   const [cityName, setCityName] = useState(
     () => homeSearchParams.get("cityName") || "",
@@ -392,6 +393,7 @@ function Travel({ hotelsOnly = false }) {
   const [resultSelection, setResultSelection] = useState(null);
   const [searchSort, setSearchSort] = useState(() => hotelSorts.includes(homeSearchParams.get("sort")) ? homeSearchParams.get("sort") : "recommended");
   const [resultFilters, setResultFilters] = useState({ ...defaultHotelFilters, sort: searchSort });
+  const [indexedDestinations, setIndexedDestinations] = useState([]);
   const [showcaseHotels, setShowcaseHotels] = useState([]);
   const [showcaseState, setShowcaseState] = useState("idle");
   const [showcaseError, setShowcaseError] = useState("");
@@ -494,6 +496,7 @@ function Travel({ hotelsOnly = false }) {
     document.addEventListener("visibilitychange", refreshShowcase);
 
     return () => {
+      showcaseRefreshingRef.current = null;
       window.clearInterval(refreshTimer);
       document.removeEventListener("visibilitychange", refreshShowcase);
     };
@@ -502,17 +505,19 @@ function Travel({ hotelsOnly = false }) {
   async function loadFiveStarShowcase({ silent = false } = {}) {
     if (showcaseRefreshingRef.current) return;
 
-    showcaseRefreshingRef.current = true;
+    if (silent && Date.now() - lastShowcaseRequest.current < SHOWCASE_REFRESH_MS) return;
+    lastShowcaseRequest.current = Date.now();
+    const request = {};
+    showcaseRefreshingRef.current = request;
+    const active = () => showcaseRefreshingRef.current === request;
     const requestedCity = DEFAULT_SHOWCASE_CITY;
     const showcaseCities = [
       DEFAULT_SHOWCASE_CITY,
       ...DEFAULT_SHOWCASE_FALLBACK_CITIES,
     ];
 
-    if (!silent) {
-      setShowcaseState("loading");
-      setShowcaseHotels([]);
-    }
+    setShowcaseState("loading");
+    setShowcaseHotels([]);
 
     setShowcaseError("");
 
@@ -520,8 +525,8 @@ function Travel({ hotelsOnly = false }) {
       const collected = [];
       const knownIds = new Set([SHOWCASE_REPLACED_HOTEL_ID]);
 
-      const publishCollectedHotels = ({ final = false } = {}) => {
-        if (silent && !final) return;
+      const publishCollectedHotels = () => {
+        if (!active()) return;
 
         setShowcaseHotels(
           diversifyShowcaseHotels(
@@ -531,12 +536,19 @@ function Travel({ hotelsOnly = false }) {
         );
       };
 
+      let indexError;
       try {
         const indexedResponse = await listIndexedShowcaseHotels(60);
         for (const hotelId of indexedResponse?.excludedHotelIds || []) knownIds.add(hotelId);
         const indexedHotels = Array.isArray(indexedResponse?.hotels)
           ? indexedResponse.hotels
           : [];
+        if (!active()) return;
+        setIndexedDestinations(indexedHotels.filter(hotel => !knownIds.has(hotel.hotelId)).map(hotel => ({
+          showcaseCity: hotel.cityName,
+          showcaseCountryCode: hotel.countryCode,
+          main_photo: hotelDisplayPhoto(hotel.hotelId, hotel.mainPhoto),
+        })));
         const indexedById = new Map(
           indexedHotels
             .filter((hotel) => hotel?.hotelId && hotel.hotelId !== SHOWCASE_REPLACED_HOTEL_ID)
@@ -600,11 +612,13 @@ function Travel({ hotelsOnly = false }) {
 
           publishCollectedHotels();
         }
-      } catch {
+      } catch (error) {
+        indexError = error;
         // The global index is optional. The fallback below keeps the page usable.
       }
 
       for (const showcaseCity of showcaseCities) {
+        if (!active()) return;
         if (collected.length >= SHOWCASE_LIMIT) break;
 
         let offset = 0;
@@ -662,17 +676,18 @@ function Travel({ hotelsOnly = false }) {
         }
       }
 
-      publishCollectedHotels({ final: true });
-      setShowcaseState("success");
+      if (!collected.length && indexError) throw indexError;
+      publishCollectedHotels();
+      if (active()) setShowcaseState("success");
     } catch (error) {
-      if (!silent) {
+      if (active()) {
         setShowcaseState("error");
         setShowcaseError(
           customerHotelError(error, "travelPage.runtime.serviceUnavailable"),
         );
       }
     } finally {
-      showcaseRefreshingRef.current = false;
+      if (active()) showcaseRefreshingRef.current = null;
     }
   }
 
@@ -1333,7 +1348,7 @@ function Travel({ hotelsOnly = false }) {
         </section>
       )}
 
-      {!hotelsOnly && <DestinationDiscovery hotels={showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
+      {!hotelsOnly && <DestinationDiscovery hotels={indexedDestinations.length ? indexedDestinations : showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
 
       <section className="travelRoutesSection" aria-live="polite">
         <div className="travelContainer">
@@ -1342,7 +1357,7 @@ function Travel({ hotelsOnly = false }) {
             <p>{t("brand.journeyDescription")}</p>
           </div>
 
-          {showcaseState === "loading" && (
+          {showcaseState === "loading" && !showcaseHotels.length && (
             <div className="travelShowcaseStatus">
               <LoaderCircle className="travelSpin" size={24} />
               <span>{t("travelPage.runtime.searching")}</span>

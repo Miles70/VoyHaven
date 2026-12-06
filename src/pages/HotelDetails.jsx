@@ -1,3 +1,4 @@
+import { groupHotelOffers } from "../../shared/hotelContent.js";
 import Seo from "../components/Seo/Seo";
 import { appPolicy } from "../../seo/app-policy.js";
 import HotelFacts from "../components/HotelFacts";
@@ -306,6 +307,13 @@ function HotelDetails() {
   const [ratesResult, setRatesResult] = useState(null);
   const ratesLoading = Boolean(checkin && checkout && ratesResult?.key !== ratesKey);
   const offers = ratesResult?.key === ratesKey ? ratesResult.offers : [];
+  const [conditionFilter, setConditionFilter] = useState("");
+  const options = ["mealPlan", "refundability"].flatMap(field => {
+    const values = new Set(offers.map(offer => offer.conditions?.rooms?.length === 1 && offer.conditions.rooms[0][field]).filter(value => value && value !== "unknown"));
+    return values.size > 1 ? [...values].map(value => ({ field, value })) : [];
+  });
+  const activeFilter = options.find(option => option.value === conditionFilter);
+  const visibleOffers = activeFilter ? offers.filter(offer => offer.conditions?.rooms?.length === 1 && offer.conditions.rooms[0][activeFilter.field] === activeFilter.value) : offers;
   const ratesError = ratesResult?.key === ratesKey ? ratesResult.error : "";
   const [activeImage, setActiveImage] = useState(0);
   const [state, setState] = useState(fallbackHotel ? "success" : "loading");
@@ -323,6 +331,7 @@ function HotelDetails() {
     async function load() {
       if (!fallbackHotel) setState("loading");
       setError("");
+      setConditionFilter("");
       setSelectedOffer(null);
       setPrebook(null);
       setBookingError("");
@@ -727,21 +736,29 @@ function HotelDetails() {
                 </p>
               ) : offers.length ? (
                 <div className="hotelOffers">
-                  {offers.map((offer) => {
-                    return (
+                  {options.length > 0 && <select aria-label={t("hotelDetail.availableRooms")} value={activeFilter?.value || ""} onChange={event => { setConditionFilter(event.target.value); setSelectedOffer(null); }}>
+                    <option value="">{t("hotelDetail.availableRooms")}</option>
+                    {options.map(({ value }) => <option key={value} value={value}>{t(`rateConditions.${value}`)}</option>)}
+                  </select>}
+                  {groupHotelOffers(visibleOffers, hotel.rooms).map(group => <section className="hotelOffers" key={group[0].offerId}>
+                    {group.length > 1 && <>
+                      <h3>{group[0].rates[0].name}</h3>
+                      <RoomExtras rate={group[0].rates[0]} rooms={hotel.rooms} translateFacilities={values => textList(values, t)} />
+                    </>}
+                    {group.map(offer => (
                     <article
                       key={offer.offerId}
                       className={`hotelOffer ${selectedOffer?.offerId === offer.offerId ? "hotelOffer--selected" : ""}`}
                     >
-                      <div>
+                      {group.length === 1 && <div>
                         <BedDouble size={19} />
                         <strong>
                           {offer?.rates?.[0]?.name || t("hotelDetail.roomFallback")}
                         </strong>
-                      </div>
+                      </div>}
                       <span>{totalStayLabel}</span>
                       <RateConditions conditions={offer.conditions} />
-                      {(offer.rates || []).map((rate, index) => <RoomExtras key={`${rate.mappedRoomId}:${index}`} rate={rate} rooms={hotel.rooms} translateFacilities={(values) => textList(values.filter((value) => facilityKeys.has(String(typeof value === "string" ? value : value?.name || "").trim().toLowerCase())), t)} />)}
+                      {group.length === 1 && (offer.rates || []).map((rate, index) => <RoomExtras key={`${rate.mappedRoomId}:${index}`} rate={rate} rooms={hotel.rooms} translateFacilities={(values) => textList(values, t)} />)}
                       <b>
                         {money(
                           offer.suggestedSellingPrice.amount,
@@ -757,8 +774,8 @@ function HotelDetails() {
                         {selectedOffer?.offerId === offer.offerId ? t("rateConditions.selected") : t("rateConditions.select")}
                       </button>
                     </article>
-                    );
-                  })}
+                    ))}
+                  </section>)}
                   <button
                     type="button"
                     className="hotelBookSelected"

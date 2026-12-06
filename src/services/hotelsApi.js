@@ -63,8 +63,8 @@ export function getHotelDetails(hotelId) {
   });
 }
 
-export function getHotelReviews(hotelId, language, offset = 0) {
-  return hotelRequest(`/${encodeURIComponent(hotelId)}/reviews?${new URLSearchParams({ language, offset: String(offset) })}`);
+export function getHotelReviews(hotelId, language, offset = 0, mode = "translated") {
+  return hotelRequest(`/${encodeURIComponent(hotelId)}/reviews?${new URLSearchParams({ language, mode, offset: String(offset) })}`);
 }
 
 export function getHotelInformation(hotelId, language) {

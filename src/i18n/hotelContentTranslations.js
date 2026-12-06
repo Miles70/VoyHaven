@@ -16,3 +16,14 @@ const localizedTranslations = Object.fromEntries(Object.entries(copy).map(([lang
 export default localizedTranslations;
 
 Object.assign(localizedTranslations, additionalTranslations("hotelContentTranslations.js", "default"));
+
+const translationLabels = {
+  en: "AI translation", tr: "Yapay zekâ çevirisi", de: "KI-Übersetzung", fr: "Traduction par IA",
+  es: "Traducción por IA", it: "Traduzione IA", pt: "Tradução por IA", ru: "Перевод ИИ",
+  ar: "ترجمة بالذكاء الاصطناعي", zh: "AI 翻译", ja: "AI 翻訳", ko: "AI 번역",
+  da: "AI-oversættelse", sv: "AI-översättning", nb: "KI-oversettelse", fi: "Tekoälykäännös",
+  nl: "AI-vertaling", pl: "Tłumaczenie AI",
+};
+for (const [language, translation] of Object.entries(translationLabels)) {
+  localizedTranslations[language].translation = translation;
+}

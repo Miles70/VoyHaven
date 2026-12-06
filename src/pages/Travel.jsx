@@ -878,7 +878,7 @@ function Travel({ hotelsOnly = false }) {
   }
 
   const currentShowcase = showcaseHotels.filter(hotel => hotel.showcaseCheckin === checkin && hotel.showcaseCheckout === checkout && hotel.showcaseAdults === adults);
-  const showcaseCards = currentShowcase.length || showcaseState === "success" ? currentShowcase : indexedShowcase.map(hotel => ({
+  const showcaseCards = currentShowcase.length ? currentShowcase : indexedShowcase.map(hotel => ({
     ...hotel, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
   }));
 
@@ -1377,7 +1377,7 @@ function Travel({ hotelsOnly = false }) {
             </p>
           )}
 
-          {showcaseState === "success" && showcaseHotels.length === 0 && (
+          {showcaseState === "success" && showcaseCards.length === 0 && (
             <div className="travelShowcaseStatus">
               <Hotel size={28} />
               <span>{t("travelPage.runtime.noAvailability")}</span>

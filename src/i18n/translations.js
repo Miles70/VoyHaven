@@ -1,3 +1,4 @@
+import { homeBookingCopy } from "../../shared/home-booking-copy.js";
 import stayDiscoveryTranslations from "./stayDiscoveryTranslations.js";
 import networkTranslations from "./networkTranslations.js";
 import accountTranslations from "./accountTranslations.js";
@@ -42,6 +43,7 @@ function withTravelTranslations(baseTranslations, language) {
     hotelDetail: hotelDetailTranslations[language] || hotelDetailTranslations.en,
     travelPage: {
       ...baseTranslations.travelPage,
+      heroText: homeBookingCopy[language],
       runtime: travelRuntimeTranslations[language] || travelRuntimeTranslations.en,
     },
     travelPayment: payment,

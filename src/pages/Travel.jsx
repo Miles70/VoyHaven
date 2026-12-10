@@ -34,7 +34,6 @@ import {
   Sparkles,
   Star,
   UsersRound,
-  WalletCards,
 } from "lucide-react";
 
 import { useLanguage } from "../i18n/LanguageContext";
@@ -905,7 +904,10 @@ function Travel({ hotelsOnly = false }) {
         <div className="travelHeroGlow travelHeroGlow--two" />
 
         <div className="travelContainer travelHeroContent">
-          <h1 className="travelMobileSlogan">{t("brand.mobileSlogan")}</h1>
+          <div className="travelMobileIntro">
+            <h1 className="travelMobileSlogan">{t("brand.mobileSlogan")}</h1>
+            <p>{t("travelPage.heroText")}</p>
+          </div>
           <div className="travelIntro">
             <div className="travelBrandBlock">
               <div>
@@ -928,9 +930,6 @@ function Travel({ hotelsOnly = false }) {
             <div className="travelTrustRow">
               <span>
                 <ShieldCheck size={17} /> {t("travelPage.trustSecure")}
-              </span>
-              <span>
-                <WalletCards size={17} /> {t("travelPage.trustPayment")}
               </span>
             </div>
             <HotelCatalogSearch />

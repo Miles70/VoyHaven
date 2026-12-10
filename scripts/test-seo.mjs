@@ -9,7 +9,8 @@ import { languages, copy } from '../seo/copy.js';
 import { hotelFactsChanged } from '../seo/hotel-refresh.js';
 import { appPolicy, searchKeys } from '../seo/app-policy.js';
 import handler from '../api/page.js';
-import { safeJson } from '../seo/html.js';
+import { escapeHtml, safeJson } from '../seo/html.js';
+import { homeBookingCopy } from '../shared/home-booking-copy.js';
 const hotels = await Promise.all((await readdir('seo/hotels')).filter(f => f.endsWith('.json')).map(async f => JSON.parse(await readFile(`seo/hotels/${f}`, 'utf8'))));
 const pages = buildPages(hotels);
 assert.ok(pages.length > 0 && pages.length % languages.length === 0);
@@ -153,6 +154,14 @@ for (const lang of languages) {
  assert.equal(root.status, 200);
  assert.ok(root.body.includes('<div id="root" translate="no" class="notranslate"><noscript><main>'), "Initial home fallback must stay hidden when JavaScript is enabled");
  assert.ok(root.body.includes(`<h1>${copy[lang].homeTitle.replaceAll('&', '&amp;').replaceAll("'", '&#39;')}</h1>`));
+ assert.ok(root.body.includes(`<p>${escapeHtml(homeBookingCopy[lang])}</p>`));
+ const canonicalHome = await readFile(`dist/${lang}.html`, 'utf8');
+ assert.ok(canonicalHome.includes(`<p>${escapeHtml(homeBookingCopy[lang])}</p>`));
+ const home = pages.find(page => page.kind === 'home' && page.lang === lang);
+ for (const link of [...home.destinationLinks, ...home.cards.slice(0, 3)]) {
+  assert.ok(root.body.includes(`href="${link.href}"`));
+  assert.ok(canonicalHome.includes(`href="${link.href}"`));
+ }
  assert.ok(root.body.includes(`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`));
  assert.ok(root.body.includes(`rel="canonical" href="${SITE_URL}/${lang}"`));
  assert.equal(root.headers['Cache-Control'], 'private, no-store');
@@ -184,6 +193,9 @@ const publicEntry = await readFile('dist/index.html', 'utf8');
 assert.ok(publicEntry.includes('id="root"'));
 assert.ok(/<script[^>]+src="\/assets\//.test(publicEntry));
 assert.ok(publicEntry.includes('<noscript>'));
+assert.ok(publicEntry.includes(`<p>${escapeHtml(homeBookingCopy.en)}</p>`));
+assert.ok(publicEntry.includes('href="/en/hotels/antalya"'));
+assert.ok(publicEntry.includes('href="/en/travel/hotels/lp55de7"'));
 const hosting = await startSeoTestServer();
 try {
  for (const path of ['/', '/?lang=pl', '/?cityName=Antalya&lang=pl']) {

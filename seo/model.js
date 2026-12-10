@@ -1,3 +1,4 @@
+import { homeBookingCopy } from '../shared/home-booking-copy.js';
 import flightInfoTranslations from '../src/i18n/flightInfoTranslations.js';
 import { copy, languages, interpolate } from './copy.js';
 import { destinations, airports, routes } from './destinations.js';
@@ -19,7 +20,7 @@ export function buildPages(hotels) {
    const alternates = [...languages.map(language => ({ language, path: languagePath(language, suffix) })), { language: 'x-default', path: languagePath('en', suffix) }];
    pages.push({ lang, path, suffix, alternates, destinationLinks, routeLinks, ...data });
   };
-  add('', { kind: 'home', title: c.homeTitle, description: `${c.destinationIntro.replace('{city}', activeDestinations.map(d => d.names[lang]).join(', '))} ${c.flightHelp}`, cards: hotelCards.slice(0, 12), intro: c.hotelHelp });
+  add('', { kind: 'home', title: c.homeTitle, description: homeBookingCopy[lang], cards: hotelCards.slice(0, 12), intro: homeBookingCopy[lang], cta: { href: `/hotels?lang=${lang}`, title: c.hotelCta } });
   add('hotels', { kind: 'hotels', title: c.hotels, description: c.hotelHelp, intro: c.hotelHelp, cards: hotelCards.slice(0, 12), cta: { href: `/hotels?lang=${lang}`, title: c.hotelCta } });
   const flightInfo = flightInfoTranslations[lang];
   const flightTopics = flightInfo.slice(3).map((text, index) => {

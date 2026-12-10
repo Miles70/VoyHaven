@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import { startSeoTestServer } from './seo-test-server.mjs';
 import { markAnalyticsTest } from './analytics-test-context.mjs';
 import { languages, copy } from '../seo/copy.js';
+import { homeBookingCopy } from '../shared/home-booking-copy.js';
 const server = await startSeoTestServer();
 let browser;
 try {
@@ -15,6 +16,10 @@ try {
   await context.route('**/*', route => new URL(route.request().url()).origin === server.base ? route.continue() : route.abort());
   await context.route('**/api/**', route => route.abort());
   const page = await context.newPage();
+  const homeResponse = await page.goto(`${server.base}/`);
+  assert.equal(homeResponse.status(), 200);
+  assert.ok(await page.getByText(homeBookingCopy.en, { exact: true }).isVisible());
+  assert.ok(await page.locator('a[href="/en/hotels/antalya"]').isVisible());
   for (const suffix of ['', '/hotels', '/flights', '/hotels/antalya', '/travel/hotels/lp55de7', '/flights/ayt-fra']) {
    const response = await page.goto(`${server.base}/${lang}${suffix}`);
    assert.equal(response.status(), 200);
@@ -33,6 +38,11 @@ try {
   await context.route('https://static.cupid.travel/**', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#19c6d8"/></svg>' }));
   const page = await context.newPage(), errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  for (const lang of ['en', 'tr', 'ar']) {
+   await page.goto(`${server.base}/?lang=${lang}`);
+   await page.getByText(homeBookingCopy[lang], { exact: true }).filter({ visible: true }).waitFor();
+   assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth > globalThis.innerWidth), false, `Homepage overflow at ${width}px in ${lang}`);
+  }
   await page.goto(`${server.base}/tr/travel/hotels/lp55de7`);
   await page.getByRole('button', { name: copy.tr.theme }).click();
   await page.locator('.seoDark').waitFor();

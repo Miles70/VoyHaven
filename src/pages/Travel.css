@@ -1378,22 +1378,32 @@
   .travelHeroContent { width: calc(100% - 24px); gap: 24px; }
 }
 
-/* Keep a short brand greeting above the mobile booking search. */
-.travelMobileSlogan { display: none; }
+/* Keep the opening copy above the mobile booking search. */
+.travelMobileIntro { display: none; }
 @media (max-width: 640px) {
   .travelHeroContent { row-gap: 20px; }
-  .travelMobileSlogan {
+  .travelMobileIntro {
     display: block;
     order: -2;
-    margin: 0;
     padding-inline: 8px;
+    text-align: center;
+  }
+  .travelMobileSlogan {
+    margin: 0;
     color: #fff;
     font-size: clamp(1.25rem, 5.2vw, 1.65rem);
     font-weight: 750;
     line-height: 1.3;
     letter-spacing: -0.025em;
-    text-align: center;
     text-wrap: balance;
+    text-shadow: 0 2px 12px rgba(7, 27, 58, .8);
+  }
+  .travelMobileIntro p {
+    margin: 8px auto 0;
+    max-width: 42ch;
+    color: #f0f6ff;
+    font-size: 0.875rem;
+    line-height: 1.5;
     text-shadow: 0 2px 12px rgba(7, 27, 58, .8);
   }
   .travelHeroContent > .travelSearchShell { order: -1; }

@@ -58,7 +58,7 @@ export async function syncDueHotelCodes({
     const code = typeof data?.hotelConfirmationCode === 'string' ? data.hotelConfirmationCode.trim() : '';
     if (data?.bookingId !== providerId || (data.clientReference && data.clientReference !== booking.clientReference)
       || String(data.status).toUpperCase() !== 'CONFIRMED' || !code || code.length > 200
-      || /[\u0000-\u001f\u007f]/.test(code)) continue;
+      || [...code].some(character => { const point = character.charCodeAt(0); return point < 32 || point === 127; })) continue;
 
     // Save one field only, and only while the same reservation is still confirmed and missing its code.
     await bookings.updateOne({

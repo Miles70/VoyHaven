@@ -7,3 +7,16 @@ export function bookingStay(value) {
   const adults = Number(source.adults);
   return { hotelId: text('hotelId', 120), hotelName: text('hotelName', 200), checkin: day('checkin'), checkout: day('checkout'), adults: Number.isInteger(adults) && adults >= 1 && adults <= 8 ? adults : null };
 }
+
+// Only new payment/checkout entry points require canonical dates. Legacy
+// records and already-started payments must retain their existing recovery path.
+export function requireHotelBookingStay(value) {
+  const stay = bookingStay(value);
+  if (!stay.checkin || !stay.checkout || value?.checkin !== stay.checkin
+      || value?.checkout !== stay.checkout || stay.checkout <= stay.checkin) {
+    throw Object.assign(new Error('Select valid hotel check-in and check-out dates before starting payment.'), {
+      statusCode: 400,
+    });
+  }
+  return stay;
+}

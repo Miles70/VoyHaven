@@ -1,7 +1,7 @@
 import { requireAcceptedTerms } from "../services/hotelRateConditions.js";
 import { createBookingAccess } from "../services/bookingAccess.js";
 import { optionalCustomer } from "../middleware/customerAuth.js";
-import { bookingStay } from "../services/bookingStay.js";
+import { requireHotelBookingStay } from "../services/bookingStay.js";
 import crypto from "node:crypto";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
@@ -123,6 +123,7 @@ cryptoCheckoutRouter.post(
   optionalCustomer,
   async (request, response, next) => {
     try {
+      const stay = requireHotelBookingStay(request.body?.stay);
       assertBookingReady('account');
       const guests = Array.isArray(request.body?.guests)
         ? request.body.guests.map((guest, index) =>
@@ -212,7 +213,7 @@ cryptoCheckoutRouter.post(
         rateTerms: acceptedTerms,
       accessTokenHash: access.hash,
       customerId: request.customer?._id || null,
-      stay: bookingStay(request.body?.stay),
+      stay,
         clientReference: travelReference(),
         offerId,
         prebookId,

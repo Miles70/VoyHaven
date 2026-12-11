@@ -4,7 +4,7 @@ import { normalizeOfferConditions, publicPrebook, requireAcceptedTerms } from ".
 import { createBookingAccess, requireBookingAccess } from "../services/bookingAccess.js";
 import { finalizeBooking, bookingPayload } from "../services/finalizeBooking.js";
 import { optionalCustomer } from "../middleware/customerAuth.js";
-import { bookingStay } from "../services/bookingStay.js";
+import { requireHotelBookingStay } from "../services/bookingStay.js";
 import { readTravelMargin } from "../services/travelAdminSettings.js";
 import { HotelVideoIndex } from "../models/HotelVideoIndex.js";
 import { Router } from "express";
@@ -506,6 +506,7 @@ hotelsRouter.post("/prebook", bookingLimiter, async (request, response, next) =>
 
 hotelsRouter.post("/checkout", bookingLimiter, optionalCustomer, async (request, response, next) => {
   try {
+    const stay = requireHotelBookingStay(request.body?.stay);
     assertBookingReady("account");
     const guests = Array.isArray(request.body?.guests)
       ? request.body.guests.map((guest, index) =>
@@ -542,7 +543,7 @@ hotelsRouter.post("/checkout", bookingLimiter, optionalCustomer, async (request,
     const booking = await TravelBooking.create({
       accessTokenHash: access.hash,
       customerId: request.customer?._id || null,
-      stay: bookingStay(request.body?.stay),
+      stay,
       clientReference: travelReference(), offerId, prebookId, holder, guests,
       total: customerTotal,
       currency,

@@ -11,6 +11,7 @@ import { validateFlightPassengers } from '../src/services/flightPassengers.js';
 import { publicReservation } from '../src/services/bookingState.js';
 const contact = { firstName: 'Selim', lastName: 'Yalcin', email: 'customer@example.com', phoneCountryCode: '90', phoneNumber: '5551234567' };
 const passenger = { firstName: 'Selim', lastName: 'Yalcin', birthday: '1990-01-01', gender: 'M', nationality: 'TR', documentType: 'passport', documentNumber: 'U123456', documentIssueCountry: 'TR', documentExpiry: '2099-01-01', passengerType: 0 };
+const hotelStay = { checkin: '2027-01-01', checkout: '2027-01-02' };
 const journey = { passengers: { adults: 1, children: 0, infants: 0 }, segments: [{ direction: 'OUTBOUND', originCode: 'AYT', destinationCode: 'FRA', departureTime: '2027-01-01T08:00:00', arrivalTime: '2027-01-01T11:00:00' }], pricing: { display: { total: 175, currency: 'USD' } } };
 test('passengers match verified counts, age categories and document validity', () => {
   assert.equal(validateFlightPassengers({ contact, passengers: [passenger] }, journey).passengers[0].passengerType, 0);
@@ -59,11 +60,11 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
   const server = createApp().listen(0); await once(server, 'listening'); const base = `http://localhost:${server.address().port}/api`;
   const request = (path, body, token) => originalFetch(`${base}${path}`, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { 'X-Booking-Token': token } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
   try {
-    const staleSession = await request('/hotels/card/session', { offerId: 'offer', acceptedRevision: publicPrebook({ price: 100, currency: 'USD' }).revision, holder: contact, guests: [{ ...contact, occupancyNumber: 1 }] });
+    const staleSession = await request('/hotels/card/session', { stay: hotelStay, offerId: 'offer', acceptedRevision: publicPrebook({ price: 100, currency: 'USD' }).revision, holder: contact, guests: [{ ...contact, occupancyNumber: 1 }] });
     assert.equal(staleSession.status, 409);
     assert.equal((await staleSession.json()).code, 'HOTEL_TERMS_CHANGED');
     assert.equal(records.size, 0, 'stale terms must not create a payable booking');
-    const session = await request('/hotels/card/session', { offerId: 'offer', acceptedRevision: publicPrebook({ price: 175, currency: 'USD' }).revision, holder: contact, guests: [{ ...contact, occupancyNumber: 1 }] });
+    const session = await request('/hotels/card/session', { stay: hotelStay, offerId: 'offer', acceptedRevision: publicPrebook({ price: 175, currency: 'USD' }).revision, holder: contact, guests: [{ ...contact, occupancyNumber: 1 }] });
     assert.equal(session.status, 201); const hotel = await session.json(); const ref = hotel.booking.clientReference;
     assert.equal((await request(`/hotels/card/${ref}/finalize`, {})).status, 403);
     records.get(ref).adminHiddenAt = new Date(); records.get(ref).adminArchiveBatch = 'fixture-archive';

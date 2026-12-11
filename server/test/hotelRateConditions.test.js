@@ -56,18 +56,26 @@ test('prebook identifies only actual material changes and exposes no commercial 
   assert.deepEqual(normalizeOfferConditions({}).rooms, []);
 });
 test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes require current consent before payment record creation', async () => {
-  const oldFetch = globalThis.fetch, oldKey = process.env.NUITEE_API_KEY, oldCreate = TravelBooking.create;
-  process.env.NUITEE_API_KEY = 'production_fixture_only';
-  let total = 369, created = 0;
-  TravelBooking.create = async () => { created++; throw new Error('must not create payment before consent'); };
+  const oldFetch = globalThis.fetch, oldCreate = TravelBooking.create;
+  const env = { NUITEE_API_KEY: 'production_fixture_only', NUITEE_ENABLE_LIVE_BOOKING: 'true',
+    VOYHAVEN_PAYMENT_WALLET: '0x1111111111111111111111111111111111111111' };
+  const oldEnv = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  let total = 369;
+  const created = [], providerRequests = [];
+  TravelBooking.create = async booking => {
+    created.push(booking);
+    return { ...booking, kind: 'hotel', status: 'awaiting_payment', paymentStatus: 'unpaid' };
+  };
   globalThis.fetch = async (input, options) => {
     const url = new URL(input);
-    if (!url.hostname.endsWith('liteapi.travel')) return oldFetch(input, options);
+    if (!url.hostname.endsWith('liteapi.travel')) throw new Error(`Unexpected network call: ${url.hostname}`);
+    providerRequests.push({ path: url.pathname, ...JSON.parse(options.body) });
     if (url.pathname.endsWith('/rates')) return Response.json({ data: [{ hotelId: 'hotel', roomTypes: [{ offerId: 'offer', offerRetailRate: { amount: total, currency: 'USD' }, rates: [rate()], supplierId: 'private', commission: 99 }] }], hotels: [] });
     return Response.json({ data: { ...prebook(), price: total, prebookId: 'prebook', secretKey: 'secret', transactionId: 'tx' } });
   };
   const server = createApp().listen(0); await once(server, 'listening');
-  const request = (path, body) => oldFetch(`http://localhost:${server.address().port}/api/hotels${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const request = (path, body, testIp) => oldFetch(`http://localhost:${server.address().port}/api/hotels${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(testIp ? { 'X-Forwarded-For': testIp } : {}) }, body: JSON.stringify(body) });
   try {
     const response = await request('/rates', { hotelIds: ['hotel'], checkin: '2027-11-06', checkout: '2027-11-08', occupancies: [{ adults: 2 }] });
     assert.equal(response.status, 200); const offer = (await response.json()).data[0].roomTypes[0];
@@ -75,17 +83,45 @@ test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes req
     const initial = await (await request('/prebook', { offerId: 'offer', previousTerms: { total: 369, currency: 'USD', conditions: offer.conditions } })).json();
     assert.deepEqual(initial.data.changes, []); assert.ok(initial.data.revision);
     const holder = { firstName: 'Miles', lastName: 'Traveler', email: 'guest@example.com' };
-    const body = { offerId: 'offer', holder, guests: [{ ...holder, occupancyNumber: 1 }], acceptedRevision: initial.data.revision };
+    const stay = { hotelId: 'hotel', hotelName: 'Fixture', checkin: '2027-11-06', checkout: '2027-11-08', adults: 2 };
+    const body = { offerId: 'offer', holder, guests: [{ ...holder, occupancyNumber: 1 }], acceptedRevision: initial.data.revision, stay };
+    const paths = ['/card/session', '/crypto-checkout', '/checkout'];
+    const invalidStays = [undefined, { checkin: stay.checkin }, { checkout: stay.checkout },
+      { ...stay, checkout: '2027-02-30' }, { ...stay, checkout: '2027-11-08garbage' },
+      { ...stay, checkout: ' 2027-11-08' }, { ...stay, checkout: '2027-11-05' }, { ...stay, checkout: stay.checkin }];
+    const beforeInvalid = providerRequests.length;
+    for (const path of paths) {
+      for (const invalidStay of invalidStays) {
+        const invalid = await request(path, { ...body, stay: invalidStay }, '192.0.2.10');
+        assert.equal(invalid.status, 400, path);
+        assert.match((await invalid.json()).message, /check-in and check-out/);
+      }
+    }
+    assert.equal(providerRequests.length, beforeInvalid, 'invalid dates never call the provider or initialize payment');
+    assert.equal(created.length, 0, 'invalid dates never create payment records');
+
     total = 400;
-    for (const path of ['/card/session', '/crypto-checkout', '/checkout']) {
+    for (const path of paths) {
       const changed = await request(path, body); assert.equal(changed.status, 409);
       const payload = await changed.json(); assert.equal(payload.code, 'HOTEL_TERMS_CHANGED'); assert.equal(payload.prebook.total, 400);
       assert.equal(payload.prebook.secretKey, undefined); assert.notEqual(payload.prebook.revision, initial.data.revision);
     }
-    assert.equal(created, 0);
+    assert.equal(created.length, 0, 'valid dates do not bypass stale terms');
+    for (const path of paths) {
+      const expectedProviderCalls = providerRequests.length + 1;
+      const valid = await request(path, { ...body, acceptedRevision: publicPrebook({ ...prebook(), price: total }).revision }, '192.0.2.11');
+      assert.equal(valid.status, 201, `${path}: ${await valid.clone().text()}`);
+      assert.equal(providerRequests.length, expectedProviderCalls);
+      assert.deepEqual(providerRequests.at(-1), { path: '/v3.0/rates/prebook', offerId: 'offer', usePaymentSdk: path === '/card/session' });
+      assert.deepEqual(created.at(-1).stay, stay);
+      assert.equal(created.at(-1).total, total);
+    }
+    assert.equal(created.length, paths.length);
   } finally {
     await new Promise(resolve => server.close(resolve)); globalThis.fetch = oldFetch; TravelBooking.create = oldCreate;
-    if (oldKey === undefined) delete process.env.NUITEE_API_KEY; else process.env.NUITEE_API_KEY = oldKey;
+    for (const [key, value] of Object.entries(oldEnv)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
   }
 });
 

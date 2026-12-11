@@ -2,7 +2,7 @@ import { requireAcceptedTerms } from "../services/hotelRateConditions.js";
 import { createBookingAccess, requireBookingAccess } from "../services/bookingAccess.js";
 import { finalizeBooking, bookingPayload } from "../services/finalizeBooking.js";
 import { optionalCustomer } from "../middleware/customerAuth.js";
-import { bookingStay } from "../services/bookingStay.js";
+import { requireHotelBookingStay } from "../services/bookingStay.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import crypto from "node:crypto";
@@ -104,6 +104,7 @@ const publicBooking = bookingPayload;
 
 cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async (request, response, next) => {
   try {
+    const stay = requireHotelBookingStay(request.body?.stay);
     const status = assertBookingReady();
     if (!status.configured || status.environment === "unconfigured") {
       throw requestError("Nuitee Connect is not configured.", 503);
@@ -143,7 +144,7 @@ cardPaymentsRouter.post("/session", cardPaymentLimiter, optionalCustomer, async 
       rateTerms: acceptedTerms,
       accessTokenHash: access.hash,
       customerId: request.customer?._id || null,
-      stay: bookingStay(request.body?.stay),
+      stay,
       clientReference,
       offerId,
       prebookId,

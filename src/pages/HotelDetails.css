@@ -448,6 +448,7 @@
 .hotelOfferDetails dt { color: var(--color-text-muted); }
 .hotelOffer > b,
 .hotelOfferDetails dd { color: var(--color-navy); }
+.hotelOffers > select,
 .hotelOffer > button,
 .hotelBookSelected,
 .hotelCheckoutLink,
@@ -478,25 +479,23 @@
   min-width: 0;
   min-height: 48px;
   padding: 10px 20px;
-  border: 1px solid #00978e;
+  border: 0;
   border-radius: 999px;
-  color: #043737;
-  background: #18d3c1;
-  box-shadow: 0 3px 12px rgb(21 71 90 / 8%);
   font: 650 0.9rem/1.4 system-ui, sans-serif;
   letter-spacing: .015em;
   cursor: pointer;
 }
 .hotelOffers > select:focus-visible {
-  outline: 3px solid #087d83;
+  outline: 3px solid var(--color-blue);
   outline-offset: 2px;
 }
+.hotelOffers > select option { background: #fff; color: #244558; }
 @supports (appearance: base-select) {
   .hotelOffers > select,
   .hotelOffers > select::picker(select) {
     appearance: base-select;
   }
-  .hotelOffers > select::picker-icon { color: #043737; }
+  .hotelOffers > select::picker-icon { color: #fff; }
   .hotelOffers > select::picker(select) {
     margin-block: 5px;
     padding: 5px;
@@ -516,5 +515,5 @@
     font: 500 0.9rem/1.45 system-ui, sans-serif;
   }
   .hotelOffers > select option:is(:hover, :focus-visible) { background: #eef4fa; }
-  .hotelOffers > select option:checked { background: #dff3ee; color: #095e59; }
+  .hotelOffers > select option:checked { background: #e8f0ff; color: #233e86; }
 }

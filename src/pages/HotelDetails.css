@@ -477,13 +477,13 @@
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  padding: 10px 14px;
-  border: 1px solid #8db7c3;
-  border-radius: 14px;
-  color: #133f50;
-  background: linear-gradient(110deg, #e8f7f4, #f4f8ff);
+  padding: 10px 20px;
+  border: 1px solid #00978e;
+  border-radius: 999px;
+  color: #043737;
+  background: #18d3c1;
   box-shadow: 0 3px 12px rgb(21 71 90 / 8%);
-  font: 600 1.05rem/1.4 Georgia, Cambria, serif;
+  font: 650 0.9rem/1.4 system-ui, sans-serif;
   letter-spacing: .015em;
   cursor: pointer;
 }
@@ -496,7 +496,7 @@
   .hotelOffers > select::picker(select) {
     appearance: base-select;
   }
-  .hotelOffers > select::picker-icon { color: #087d83; }
+  .hotelOffers > select::picker-icon { color: #043737; }
   .hotelOffers > select::picker(select) {
     margin-block: 5px;
     padding: 5px;
@@ -513,7 +513,7 @@
     border-radius: 10px;
     white-space: normal;
     color: #244558;
-    font: 500 1rem/1.45 Georgia, Cambria, serif;
+    font: 500 0.9rem/1.45 system-ui, sans-serif;
   }
   .hotelOffers > select option:is(:hover, :focus-visible) { background: #eef4fa; }
   .hotelOffers > select option:checked { background: #dff3ee; color: #095e59; }

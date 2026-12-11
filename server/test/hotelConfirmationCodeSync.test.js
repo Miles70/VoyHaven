@@ -90,7 +90,7 @@ test('rate limiting stops the bounded batch and never retries on the same tick',
   assert.ok(booking.hotelCodeCheckAfter > now);
 });
 
-test('the worker uses checkout first, then an upcoming check-in or stable recent metadata when checkout is unknown', {
+test('the worker uses checkout first, then an upcoming/recent check-in or stable recent metadata when checkout is unknown', {
   skip: process.env.GITHUB_ACTIONS !== 'true' && process.env.VOYHAVEN_TEST_LOCAL_MONGO !== '1',
 }, async () => {
   // CI already runs Mongo 7. Use a unique, local-only database and mock all provider calls.
@@ -113,6 +113,8 @@ test('the worker uses checkout first, then an upcoming check-in or stable recent
       ['impossible', { checkout: '2026-02-30' }, { createdAt: fresh }, true],
       ['legacy-type', { checkout: 20261220 }, { createdAt: fresh }, true],
       ['upcoming', { checkin: '2027-02-20' }, { createdAt: old }, true],
+      ['ongoing', { checkin: '2026-12-08' }, { createdAt: old }, true],
+      ['ancient-checkin', { checkin: '2026-09-05' }, { createdAt: old }, false],
       ['checkin-impossible', { checkin: '2027-02-30' }, { createdAt: old }, false],
       ['late-confirmation', {}, { confirmationEmailQueuedAt: fresh, createdAt: old }, true],
       ['legacy-queue-null', {}, { confirmationEmailQueuedAt: null, createdAt: fresh }, true],
@@ -127,13 +129,11 @@ test('the worker uses checkout first, then an upcoming check-in or stable recent
       ['archived', {}, { createdAt: fresh, adminHiddenAt: fresh }, false],
     ];
     await bookings.collection.insertMany(cases.map(([id, stay, metadata]) => ({
-      ...fixture, _id: new mongoose.Types.ObjectId(), clientReference: id, ...(stay ? { stay } : {}),
+      kind: 'hotel', status: 'confirmed', paymentStatus: 'paid', confirmationEmail: { state: 'accepted' },
+      _id: new mongoose.Types.ObjectId(), clientReference: id, ...(stay ? { stay } : {}),
       providerBooking: { bookingId: `NU-${id}`, status: 'CONFIRMED', hotelConfirmationCode: '' },
       ...metadata,
-    })).map((row, index) => {
-      if (!cases[index][1]) delete row.stay;
-      return row;
-    }));
+    })));
 
     const calls = [];
     const lookup = async bookingId => {

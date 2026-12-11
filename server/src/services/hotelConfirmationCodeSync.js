@@ -42,6 +42,7 @@ function calendarDate(path) {
 function dueStayDate(now) {
   const earliest = new Date(`${day(Number(now) - dayMs)}T00:00:00.000Z`);
   const recent = new Date(Number(now) - unknownDatesWindowMs);
+  const recentCalendarDay = new Date(`${day(Number(recent))}T00:00:00.000Z`);
   return {
     $let: {
       vars: {

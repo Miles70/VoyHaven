@@ -327,6 +327,9 @@ export function bookNuiteeAccount(body) {
 export function findNuiteeBooking(clientReference) {
   return requestNuitee(getSettings().bookingBaseUrl, '/bookings', { query: { clientReference, timeout: 30 }, timeoutMs: 35000 });
 }
+export function getNuiteeHotelBooking(bookingId) {
+  return requestNuitee(getSettings().bookingBaseUrl, `/bookings/${encodeURIComponent(bookingId)}`, { timeoutMs: 5000 });
+}
 export function prebookNuiteeFlight(body) {
   assertBookingReady();
   return requestNuitee(getSettings().dataBaseUrl, '/flights/prebooks', { method: 'POST', body: { ...body, usePaymentSdk: true }, timeoutMs: 125000 });

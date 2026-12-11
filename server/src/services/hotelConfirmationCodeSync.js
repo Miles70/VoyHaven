@@ -2,6 +2,8 @@ import { TravelBooking } from '../models/TravelBooking.js';
 import { getNuiteeHotelBooking, getNuiteeStatus } from './nuiteeApi.js';
 
 const minute = 60_000;
+const dayMs = 24 * 60 * minute;
+const unknownDatesWindowMs = 30 * dayMs;
 const intervalMs = minute;
 const batchSize = 4;
 
@@ -17,12 +19,60 @@ export function hotelCodeNeedsArrivalCheck(booking, reservation, now = Date.now(
     && checkin >= day(Number(now) - 24 * 60 * minute) && checkin <= day(Number(now) + 24 * 60 * minute);
 }
 
+// Stay dates are ISO calendar strings. Accept only real dates in the stored format;
+// any malformed legacy value is unknown, not an ended or upcoming stay.
+function calendarDate(path) {
+  const format = '%Y-%m-%d';
+  return {
+    $let: {
+      vars: { date: { $cond: [
+        { $eq: [{ $type: path }, 'string'] },
+        { $dateFromString: { dateString: path, format, onError: null, onNull: null } },
+        null,
+      ] } },
+      in: { $cond: [
+        { $eq: [{ $dateToString: { date: '$date', format, onNull: null } }, path] },
+        '$date',
+        null,
+      ] },
+    },
+  };
+}
+
+function dueStayDate(now) {
+  const earliest = new Date(`${day(Number(now) - dayMs)}T00:00:00.000Z`);
+  const recent = new Date(Number(now) - unknownDatesWindowMs);
+  return {
+    $let: {
+      vars: {
+        checkout: calendarDate('$stay.checkout'),
+        checkin: calendarDate('$stay.checkin'),
+        // Queued on provider confirmation and never overwritten by the code worker.
+        // Legacy records may have only the immutable creation time.
+        confirmedAt: { $ifNull: ['$confirmationEmailQueuedAt', '$createdAt'] },
+      },
+      in: { $cond: [
+        { $ne: ['$checkout', null] },
+        { $gte: ['$checkout', earliest] },
+        { $or: [
+          { $gte: ['$checkin', earliest] },
+          { $and: [
+            { $eq: [{ $type: '$confirmedAt' }, 'date'] },
+            { $gte: ['$confirmedAt', recent] },
+            { $lte: ['$confirmedAt', now] },
+          ] },
+        ] },
+      ] },
+    },
+  };
+}
+
 export function dueHotelCodeFilter(now) {
   return {
     kind: 'hotel',
     status: 'confirmed',
     adminHiddenAt: { $exists: false },
-    'stay.checkout': { $gte: day(Number(now) - 24 * 60 * minute) },
+    $expr: dueStayDate(now),
     'providerBooking.bookingId': { $type: 'string', $ne: '' },
     'providerBooking.hotelConfirmationCode': { $in: [null, ''] },
     $or: [

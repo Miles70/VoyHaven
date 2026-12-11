@@ -471,3 +471,50 @@
 @media (max-width: 540px) { .hotelStaySearch { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
 
 .hotelFavoriteControl{margin-top:14px}.hotelFavoriteButton{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #dbe6f2;border-radius:10px;background:#fff;color:#0b63f6;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.hotelFavoriteButton.saved{color:#c92a6d;background:#fff0f6;border-color:#f5c8df}.hotelFavoriteButton:disabled{opacity:.6;cursor:wait}.hotelFavoriteControl small{display:block;color:#c0372c;margin-top:8px}
+
+.hotelOffers > select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #8db7c3;
+  border-radius: 14px;
+  color: #133f50;
+  background: linear-gradient(110deg, #e8f7f4, #f4f8ff);
+  box-shadow: 0 3px 12px rgb(21 71 90 / 8%);
+  font: 600 1.05rem/1.4 Georgia, Cambria, serif;
+  letter-spacing: .015em;
+  cursor: pointer;
+}
+.hotelOffers > select:focus-visible {
+  outline: 3px solid #087d83;
+  outline-offset: 2px;
+}
+@supports (appearance: base-select) {
+  .hotelOffers > select,
+  .hotelOffers > select::picker(select) {
+    appearance: base-select;
+  }
+  .hotelOffers > select::picker-icon { color: #087d83; }
+  .hotelOffers > select::picker(select) {
+    margin-block: 5px;
+    padding: 5px;
+    max-height: min(45dvh, 22rem);
+    overflow-y: auto;
+    border: 1px solid #bfd8db;
+    border-radius: 15px;
+    background: #fcfefe;
+    box-shadow: 0 12px 32px rgb(15 48 68 / 18%);
+  }
+  .hotelOffers > select option {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    white-space: normal;
+    color: #244558;
+    font: 500 1rem/1.45 Georgia, Cambria, serif;
+  }
+  .hotelOffers > select option:is(:hover, :focus-visible) { background: #eef4fa; }
+  .hotelOffers > select option:checked { background: #dff3ee; color: #095e59; }
+}

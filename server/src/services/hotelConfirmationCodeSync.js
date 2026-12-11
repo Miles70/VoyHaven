@@ -31,8 +31,8 @@ function calendarDate(path) {
         null,
       ] } },
       in: { $cond: [
-        { $eq: [{ $dateToString: { date: '$date', format, onNull: null } }, path] },
-        '$date',
+        { $eq: [{ $dateToString: { date: '$$date', format, onNull: null } }, path] },
+        '$$date',
         null,
       ] },
     },
@@ -53,14 +53,14 @@ function dueStayDate(now) {
         confirmedAt: { $ifNull: ['$confirmationEmailQueuedAt', '$createdAt'] },
       },
       in: { $cond: [
-        { $ne: ['$checkout', null] },
-        { $gte: ['$checkout', earliest] },
+        { $ne: ['$$checkout', null] },
+        { $gte: ['$$checkout', earliest] },
         { $or: [
-          { $gte: ['$checkin', earliest] },
+          { $gte: ['$$checkin', recentCalendarDay] },
           { $and: [
-            { $eq: [{ $type: '$confirmedAt' }, 'date'] },
-            { $gte: ['$confirmedAt', recent] },
-            { $lte: ['$confirmedAt', now] },
+            { $eq: [{ $type: '$$confirmedAt' }, 'date'] },
+            { $gte: ['$$confirmedAt', recent] },
+            { $lte: ['$$confirmedAt', now] },
           ] },
         ] },
       ] },

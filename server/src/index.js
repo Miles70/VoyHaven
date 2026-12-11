@@ -4,6 +4,7 @@ import { connectDatabase, disconnectDatabase } from "./config/database.js";
 
 import { startBookingReconciliation } from "./services/bookingReconciliation.js";
 
+import { startHotelConfirmationCodeSync } from "./services/hotelConfirmationCodeSync.js";
 import { startHotelConfirmationEmails } from "./services/hotelConfirmationEmail.js";
 
 const port = Number(process.env.PORT) || 5000;
@@ -11,12 +12,14 @@ const app = createApp();
 let server;
 let stopReconciliation;
 let stopConfirmationEmails;
+let stopConfirmationCodeSync;
 
 async function startServer() {
   await connectDatabase();
 
   stopReconciliation = startBookingReconciliation();
   stopConfirmationEmails = startHotelConfirmationEmails();
+  stopConfirmationCodeSync = startHotelConfirmationCodeSync();
   server = app.listen(port, () => {
     console.log(`VoyHaven Travel API running on http://localhost:${port}`);
   });
@@ -27,6 +30,7 @@ async function shutdown(signal) {
 
   stopReconciliation?.();
   stopConfirmationEmails?.();
+  stopConfirmationCodeSync?.();
   if (server) {
     await new Promise((resolve) => server.close(resolve));
   }

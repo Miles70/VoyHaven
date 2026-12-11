@@ -21,6 +21,7 @@ const travelBookingSchema = new mongoose.Schema(
     adminArchiveBatch: { type: String, index: true },
     accessTokenHash: { type: String, default: "" },
     confirmationEmailQueuedAt: Date,
+    hotelCodeCheckAfter: Date,
     confirmationEmail: { type: new mongoose.Schema({
       state: String, firstAttemptAt: Date, lease: String, leaseUntil: Date,
       payload: mongoose.Schema.Types.Mixed, messageId: String, acceptedAt: Date,
@@ -64,6 +65,8 @@ travelBookingSchema.index(
     partialFilterExpression: { "payment.transactionHash": { $type: "string", $gt: "" } },
   },
 );
+
+travelBookingSchema.index({ kind: 1, status: 1, hotelCodeCheckAfter: 1, 'stay.checkin': 1, _id: 1 });
 
 travelBookingSchema.plugin(softArchive);
 export const TravelBooking = mongoose.model("TravelBooking", travelBookingSchema);

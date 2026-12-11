@@ -13,9 +13,9 @@ export default function HotelReservationConfirmation({ booking }) {
       <h1 id="hotel-confirmation-title">{ui('Otel rezervasyonun onaylandı')}</h1>
       {stay?.hotelName && <p className="hotelConfirmationName">{stay.hotelName}</p>}
       <div className="hotelConfirmationDetails">
-        {reservation?.bookingId && <p>{ui('Rezervasyon numarası: ')}<strong>{reservation.bookingId}</strong></p>}
-        {booking.clientReference && <p>{ui('VoyHaven referansı: ')}<strong>{booking.clientReference}</strong></p>}
-        {reservation?.hotelConfirmationCode && <p>{ui('Otel onay kodu: ')}<strong>{reservation.hotelConfirmationCode}</strong></p>}
+        {reservation?.bookingId && <p>{ui('Sağlayıcı rezervasyon numarası: ')}<strong>{reservation.bookingId}</strong></p>}
+        {booking.clientReference && <p>{ui('VoyHaven referansı: ')}<strong>{booking.clientReference}</strong> ({ui('Destek')})</p>}
+        <p>{ui('Otel onay kodu: ')}<strong>{reservation?.hotelConfirmationCode || ui('Bekleniyor')}</strong></p>
       </div>
       <div className="hotelConfirmationActions">
         <Link to="/account">{ui('Rezervasyonlarım')}</Link>

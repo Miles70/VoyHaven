@@ -137,6 +137,10 @@ export async function logoutCustomerSession() {
   }
 }
 
+export function customerReservationRequest(reference) {
+  return request(`/api/reservations/${encodeURIComponent(reference)}`, { cache: 'no-store', signal: AbortSignal.timeout(5000) }, { authenticated: true });
+}
+
 export function accountRequest(path = '', options = {}) {
   return request(`/api/account${path}`, {
     ...options,

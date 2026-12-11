@@ -27,9 +27,9 @@ export function hotelConfirmationMessage(booking, { from, supportEmail, supportP
   ]);
   const support = [supportEmail, supportPhone, 'https://voyhaven.com/support'].filter(Boolean).join(' · ');
   const fields = [
-    ['Booking number', reference],
-    ['VoyHaven reference', booking.clientReference],
-    ...(booking.providerBooking?.hotelConfirmationCode ? [['Hotel confirmation', booking.providerBooking.hotelConfirmationCode]] : []),
+    ...(booking.providerBooking?.bookingId ? [['Provider booking number', booking.providerBooking.bookingId]] : []),
+    ['VoyHaven reference (support)', booking.clientReference],
+    ...(booking.providerBooking?.hotelConfirmationCode ? [['Hotel confirmation code', booking.providerBooking.hotelConfirmationCode]] : []),
     ['Hotel', stay.hotelName || terms.hotelId || stay.hotelId || unknown],
     ['Check-in', terms.checkin || stay.checkin || unknown],
     ['Check-out', terms.checkout || stay.checkout || unknown],
@@ -47,8 +47,8 @@ export function hotelConfirmationMessage(booking, { from, supportEmail, supportP
     to: [booking.holder.email],
     ...(supportEmail ? { reply_to: supportEmail } : {}),
     subject: `VoyHaven hotel booking confirmed · ${String(reference).replace(/[\r\n]/g, ' ')}`,
-    text: ['Your hotel reservation is confirmed.', '', ...fields.map(([label, value]) => `${label}: ${value}`)].join('\n'),
-    html: `<!doctype html><html lang="en"><body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,sans-serif;color:#14233c"><div style="max-width:620px;margin:auto;background:#fff;padding:28px;border-radius:12px"><table role="presentation" style="border-collapse:separate"><tr><td bgcolor="#14233c" style="background-color:#14233c;border-radius:8px;padding:8px 10px;color:#fff"><img src="https://voyhaven.com/brand/voyhaven-horizontal-v3.png" width="180" alt="VoyHaven" style="display:block;max-width:100%;height:auto"></td></tr></table><h1 style="font-size:26px">Your hotel reservation is confirmed</h1><table style="width:100%;border-collapse:collapse;table-layout:fixed">${fields.map(([label, value]) => `<tr><th style="width:36%;text-align:left;vertical-align:top;padding:8px;overflow-wrap:anywhere;word-wrap:break-word;border-bottom:1px solid #e2e8f0">${escape(label)}</th><td style="vertical-align:top;padding:8px;overflow-wrap:anywhere;word-wrap:break-word;border-bottom:1px solid #e2e8f0">${escape(value).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p><a href="https://voyhaven.com/support" style="color:#214d99">Contact VoyHaven support</a></p></div></body></html>`,
+    text: ['Your hotel reservation is confirmed.', '', ...fields.map(([label, value]) => `${label}: ${value}`), '', 'View the latest reservation details and download your PDF from My Reservations: https://voyhaven.com/account'].join('\n'),
+    html: `<!doctype html><html lang="en"><body style="margin:0;padding:24px;background:#f1f5f9;font-family:Arial,sans-serif;color:#14233c"><div style="max-width:620px;margin:auto;background:#fff;padding:28px;border-radius:12px"><table role="presentation" style="border-collapse:separate"><tr><td bgcolor="#14233c" style="background-color:#14233c;border-radius:8px;padding:8px 10px;color:#fff"><img src="https://voyhaven.com/brand/voyhaven-horizontal-v3.png" width="180" alt="VoyHaven" style="display:block;max-width:100%;height:auto"></td></tr></table><h1 style="font-size:26px">Your hotel reservation is confirmed</h1><table style="width:100%;border-collapse:collapse;table-layout:fixed">${fields.map(([label, value]) => `<tr><th style="width:36%;text-align:left;vertical-align:top;padding:8px;overflow-wrap:anywhere;word-wrap:break-word;border-bottom:1px solid #e2e8f0">${escape(label)}</th><td style="vertical-align:top;padding:8px;overflow-wrap:anywhere;word-wrap:break-word;border-bottom:1px solid #e2e8f0">${escape(value).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p><a href="https://voyhaven.com/account" style="color:#214d99">My Reservations and PDF</a></p><p><a href="https://voyhaven.com/support" style="color:#214d99">Contact VoyHaven support</a></p></div></body></html>`,
   };
 }
 

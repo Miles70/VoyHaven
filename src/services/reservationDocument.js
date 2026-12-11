@@ -36,7 +36,7 @@ function hotelDetails(layout, booking, ui, t, language) {
   layout.row(ui('Otel rezervasyonu'), stay.hotelName);
   layout.row(t('checkin'), formatTravelDate(stay.checkin, language));
   layout.row(t('checkout'), formatTravelDate(stay.checkout, language));
-  layout.row(ui('Otel onay kodu:'), booking.reservation?.hotelConfirmationCode);
+  layout.row(ui('Otel onay kodu:'), booking.reservation?.hotelConfirmationCode || (booking.status === 'confirmed' ? t('pending') : ''));
 }
 
 function flightDetails(layout, booking, t, language, referenceLabel) {
@@ -214,8 +214,9 @@ export async function downloadReservationDocument(booking, language, statuses) {
 
   if (booking.status !== 'confirmed') layout.warning(t('provisional'));
   layout.section(t('record'));
-  layout.row(ui('Referans:'), booking.clientReference);
-  layout.row(ui('Rezervasyon numarası:'), booking.reservation?.bookingId);
+  const isFlight = booking.kind === 'flight';
+  layout.row(isFlight ? ui('Referans:') : `VoyHaven (${ui('Destek')})`, booking.clientReference);
+  layout.row(isFlight ? ui('Rezervasyon numarası:') : ui('Sağlayıcı rezervasyon numarası:'), booking.reservation?.bookingId);
   layout.row(t('status'), status(booking.status, statuses, ui, t) || t('unspecified'));
   layout.row(ui('Ödeme:'), status(booking.paymentStatus, statuses, ui, t));
   if (booking.total != null && Number.isFinite(Number(booking.total)) && /^[A-Z]{3}$/i.test(booking.currency)) {

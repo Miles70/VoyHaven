@@ -342,8 +342,9 @@ hotelsRouter.get("/", searchLimiter, async (request, response, next) => {
             cityName: optionalText(request.query.cityName, 100) || undefined,
           };
 
+    const { destination: regionName, ...providerLocation } = location;
     const result = await listNuiteeHotels({
-      ...location,
+      ...providerLocation,
       hotelTypeIds: hotelTypeIds || undefined,
       hotelName: optionalText(request.query.hotelName, 100),
       limit: boundedInteger(request.query.limit, 100, 1, 200),
@@ -351,7 +352,10 @@ hotelsRouter.get("/", searchLimiter, async (request, response, next) => {
     });
 
     response.set("Cache-Control", nearby ? "private, no-store" : "public, max-age=900");
-    response.json({ ...result, location: { ...location, ...(hotelTypeIds ? { hotelTypeIds } : {}) } });
+    // Keep named regions as named searches when paging; do not treat them
+    // as searches near the customer's current coordinates.
+    const publicLocation = regionName ? { destination: regionName } : providerLocation;
+    response.json({ ...result, location: { ...publicLocation, ...(hotelTypeIds ? { hotelTypeIds } : {}) } });
   } catch (error) {
     next(error);
   }

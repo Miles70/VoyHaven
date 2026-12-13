@@ -4,6 +4,26 @@ import { listNuiteeCountries, searchNuiteePlaces, getNuiteePlace, listNuiteeHote
 const languages = supportedLanguages;
 const normalize = (value) => String(value || '').toLowerCase().normalize('NFD')
   .replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]/gu, '');
+// Intent overrides for verified cases where Places/catalog resolve a smaller
+// city or an unrelated homonym. Use a bounded area for common broad names;
+// more specific towns and explicitly different countries stay on the normal path.
+const regionalDestinations = new Map();
+function addRegion(destination, countryCode, latitude, longitude, radius, aliases) {
+  const location = Object.freeze({ destination, countryCode, latitude, longitude, radius });
+  for (const name of [destination, ...aliases]) regionalDestinations.set(normalize(name), location);
+}
+
+addRegion('Zanzibar', 'TZ', -6.14, 39.34, 50000,
+  ['Zanzibar Island', 'Zanzibar Adası', 'Unguja', 'Unguja Island', 'Zanzibar, Tanzania', 'Zanzibar, Tanzanya']);
+addRegion('Stone Town', 'TZ', -6.162, 39.19, 2500,
+  ['Stone Town, Zanzibar', 'Stone Town, Tanzania', 'Stone Town, Tanzanya']);
+addRegion('Tenerife', 'ES', 28.29, -16.62, 42000,
+  ['Tenerife Island', 'Tenerife, Spain', 'Tenerife, España', 'Tenerife, İspanya']);
+addRegion('Mallorca', 'ES', 39.62, 2.97, 50000,
+  ['Majorca', 'Mallorca Island', 'Mallorca, Spain', 'Mallorca, España', 'Mallorca, İspanya']);
+addRegion('Cappadocia', 'TR', 38.65, 34.835, 28000,
+  ['Kapadokya', 'Cappadocia, Türkiye', 'Cappadocia, Turkey', 'Kapadokya, Türkiye']);
+
 let countryIndex;
 let expiresAt = 0;
 let pendingCountries;
@@ -11,6 +31,8 @@ const locations = new Map();
 
 export async function resolveHotelDestination(destination) {
   const key = normalize(destination);
+  const regional = regionalDestinations.get(key);
+  if (regional) return regional;
   const cached = locations.get(key);
   if (cached && cached.expiresAt > Date.now()) return cached.location;
   if (!countryIndex || expiresAt < Date.now()) {

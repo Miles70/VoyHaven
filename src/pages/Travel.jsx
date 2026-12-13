@@ -1172,10 +1172,9 @@ function Travel({ hotelsOnly = false }) {
               <p>{results.length} {t("travelPage.runtime.resultsSuffix")}</p>
             </div>
 
-            <HotelResultControls filters={resultFilters} onChange={filters => { setResultFilters(filters); setSearchSort(filters.sort); }} destination={cityName} onDestinationChange={setCityName} onDestinationSearch={() => {
-              setNearbyCoordinates(null);
-              runSearch({ destination: cityName.trim() }, { fromCategory: true });
-            }} checkin={checkin} checkout={checkout} minimumCheckin={addDays(0)} minimumCheckout={minimumCheckout}
+            <HotelResultControls filters={resultFilters} onChange={filters => { setResultFilters(filters); setSearchSort(filters.sort); }} destination={nearbyCoordinates ? "" : cityName} nearby={Boolean(nearbyCoordinates)}
+            onDestinationChange={value => { setNearbyCoordinates(null); setCityName(value); }}
+            onDestinationSearch={() => runSearch(undefined, { fromCategory: true })} checkin={checkin} checkout={checkout} minimumCheckin={addDays(0)} minimumCheckout={minimumCheckout}
             adults={adults} onAdultsChange={setAdults}
             onCheckinChange={value => { setCheckin(value); if (checkout <= value) setCheckout(""); }} onCheckoutChange={setCheckout}
             currency={filterCurrency || (results.length === 0 ? "USD" : null)} visibleCount={visibleResults.length} loadedCount={results.length} hasMore={hasMoreHotels} />

@@ -65,7 +65,7 @@ export function TravelQuestions() {
   );
 }
 
-export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange, adults, onAdultsChange }) {
+export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange, adults, onAdultsChange, nearby }) {
   const { t } = useLanguage();
   const update = (key) => (event) => onChange({ ...filters, [key]: event.target.value });
   return (
@@ -73,7 +73,7 @@ export function HotelResultControls({ filters, onChange, currency, visibleCount,
       <form className="travelResultDestination" onSubmit={event => { event.preventDefault(); onDestinationSearch(); }}>
         <label>
           <span>{t("travelPage.services.hotels.locationLabel")}</span>
-          <input type="search" required value={destination} onChange={event => onDestinationChange(event.target.value)} />
+          <input type="search" required={!nearby} placeholder={nearby ? t("travelPage.nearby.title") : undefined} value={destination} onChange={event => onDestinationChange(event.target.value)} />
         </label>
         <label>
           <span>{t("travelPage.search.start")}</span>

@@ -4,7 +4,8 @@ import { startSeoTestServer } from './seo-test-server.mjs';
 import { markAnalyticsTest } from './analytics-test-context.mjs';
 
 const destinations = [['Patong Beach', 'TH'], ['Dubai', 'AE'], ['Las Vegas', 'US'], ['Rio de Janeiro', 'BR'], ['Barcelona', 'ES'], ['Siem Reap', 'KH']];
-const hotels = destinations.map(([city, country], i) => ({ id: `destination-${i}`, name: `${city} fixture hotel`, city, country, stars: 5, main_photo: '/brand/voyhaven-angel-v-v4.png' }));
+const regionalDestinations = [['Zanzibar', 'TZ'], ['Tenerife', 'ES'], ['Mallorca', 'ES'], ['Cappadocia', 'TR'], ['Stone Town', 'TZ']];
+const hotels = [...destinations, ...regionalDestinations].map(([city, country], i) => ({ id: `destination-${i}`, name: `${city} fixture hotel`, city, country, stars: 5, main_photo: '/brand/voyhaven-angel-v-v4.png' }));
 const server = await startSeoTestServer();
 let browser;
 try {
@@ -13,11 +14,11 @@ try {
   await markAnalyticsTest(context, { fixture: true });
   await context.route('**/*', route => new URL(route.request().url()).origin === server.base ? route.continue() : route.abort());
   const catalogCalls = [], rateCalls = [];
-  const searchCalls = () => catalogCalls.filter(url => destinations.some(([city]) => (url.searchParams.get("cityName") || url.searchParams.get("destination")) === city));
+  const searchCalls = () => catalogCalls.filter(url => [...destinations, ...regionalDestinations].some(([city]) => (url.searchParams.get("cityName") || url.searchParams.get("destination")) === city));
   await context.route('**/api/**', async route => {
     const url = new URL(route.request().url());
     let payload = { data: [], hotels: [] };
-    if (url.pathname === '/api/hotels/showcase-index') payload = { hotels: hotels.map(hotel => ({ hotelId: hotel.id, cityName: hotel.city, countryCode: hotel.country, mainPhoto: hotel.main_photo })) };
+    if (url.pathname === '/api/hotels/showcase-index') payload = { hotels: hotels.slice(0, destinations.length).map(hotel => ({ hotelId: hotel.id, cityName: hotel.city, countryCode: hotel.country, mainPhoto: hotel.main_photo })) };
     if (url.pathname === '/api/hotels') {
       catalogCalls.push(url);
       const city = url.searchParams.get('cityName') || url.searchParams.get('destination');
@@ -26,7 +27,7 @@ try {
       // A resolved catalog scope is required for discovery links. Manual new text
       // uses destination resolution instead; a stale country must not survive it.
       const valid = hotel && (url.searchParams.get('countryCode') === hotel.country || url.searchParams.get('destination') === city);
-      payload = { data: valid ? [{ ...hotel, id: `${hotel.id}-${offset}`, hotelTypeId: 204 }] : [], hotelIds: valid ? [`${hotel.id}-${offset}`] : [], total: valid ? 3 : 0, location: valid ? { countryCode: hotel.country, cityName: hotel.city } : {} };
+      payload = { data: valid ? [{ ...hotel, id: `${hotel.id}-${offset}`, hotelTypeId: 204 }] : [], hotelIds: valid ? [`${hotel.id}-${offset}`] : [], total: valid ? 3 : 0, location: valid ? regionalDestinations.some(([name]) => name === city) ? { destination: city } : { countryCode: hotel.country, cityName: hotel.city } : {} };
     }
     if (url.pathname === '/api/hotels/rates') {
       const body = route.request().postDataJSON(); rateCalls.push(body);
@@ -79,6 +80,21 @@ try {
     assert.equal(searchCalls().at(-1).searchParams.has('countryCode'), false);
     assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth), true);
   }
+  for (const [i, [city]] of regionalDestinations.entries()) {
+    await page.setViewportSize({ width: i % 2 === 0 ? 390 : 1280, height: 900 });
+    await page.goto(`${server.base}/?lang=tr`);
+    const form = page.locator('.travelSearchCard');
+    await form.locator('input[type=text]').fill(city);
+    await form.locator('button[type=submit]').click();
+    await page.waitForURL(url => url.pathname === '/hotels');
+    await page.locator('.travelHotelResults .travelHotelCard').filter({ hasText: `${city} fixture hotel` }).first().waitFor();
+    assert.equal(searchCalls().at(-1).searchParams.get('destination'), city);
+    assert.equal(searchCalls().at(-1).searchParams.get('offset'), '1');
+    await page.locator('.travelLoadMoreButton').click();
+    await page.waitForFunction(() => globalThis.document.querySelectorAll('.travelHotelResults .travelHotelCard').length === 2);
+    assert.equal(searchCalls().at(-1).searchParams.get('destination'), city);
+    assert.equal(searchCalls().at(-1).searchParams.get('offset'), '2');
+  }
   assert.deepEqual(errors, []);
-  console.log('PASS: six discovery destinations, exact country/city, mobile + desktop date changes, unavailable-page skipping, load more, switching country, no runtime errors.');
+  console.log('PASS: six discovery destinations, five typed regions, exact country/city, mobile + desktop date changes, unavailable-page skipping, load more, switching country, no runtime errors.');
 } finally { await browser?.close(); await server.close(); }

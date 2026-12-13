@@ -63,7 +63,7 @@ function wait(ms) {
 async function requestNuitee(
   baseUrl,
   path,
-  { method = "GET", query, body, retries = 0, timeoutMs } = {},
+  { method = "GET", query, body, retries = 0, timeoutMs, acceptEmptyRates = false } = {},
 ) {
   const settings = getSettings();
 
@@ -108,6 +108,13 @@ async function requestNuitee(
       }
     }
 
+    // LiteAPI returns HTTP 200 + code 2001 for an exhausted rates batch.
+    // Keep that outcome distinct from timeouts and from prebook/book errors.
+    if (acceptEmptyRates && response.ok && String(payload?.error?.code) === "2001"
+        && (payload.data == null || (Array.isArray(payload.data) && payload.data.length === 0))) {
+      return { data: [], hotels: [] };
+    }
+
     if (!response.ok || payload?.error) {
       const error = createNuiteeError(
         getUpstreamMessage(payload, response.status),
@@ -133,6 +140,7 @@ async function requestNuitee(
         body,
         retries: retries - 1,
         timeoutMs,
+        acceptEmptyRates,
       });
     }
 
@@ -221,6 +229,7 @@ export function getNuiteeReviews(hotelId, language, offset = 0) {
 
 export function searchNuiteeRates(body) {
   return requestNuitee(getSettings().dataBaseUrl, "/hotels/rates", {
+    acceptEmptyRates: true,
     method: "POST",
     body,
     retries: 1,

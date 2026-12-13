@@ -11,19 +11,22 @@ try {
   await markAnalyticsTest(context,{fixture:true});
   await context.addInitScript(()=>Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(success){success({coords:{latitude:36.9,longitude:30.7}});}}}));
   await context.route('**/*',r=>new URL(r.request().url()).origin===server.base?r.continue():r.abort());
-  const calls=[];const types=new Map();
+  const calls=[];const rateCalls=[];const types=new Map();
   await context.route('**/api/**',async r=>{
     const url=new URL(r.request().url());let payload={data:[],hotels:[]};
     if(url.pathname==='/api/hotels'&&(url.searchParams.has('destination')||url.searchParams.has('latitude'))){
       calls.push(url);
       if (url.searchParams.get('destination') === 'Emptyville') { await r.fulfill({json:{hotelIds:'',total:0,data:[]}}); return; }
       const type=Number(url.searchParams.get('hotelTypeIds'))||204;
-      const ids=[0,1,2].map(i=>`${type}-${url.searchParams.get('offset')||0}-${i}`);
+      const prefix=url.searchParams.get('destination') === 'Bangkok' ? 'bangkok-' : '';
+      const ids=[0,1,2].map(i=>`${prefix}${type}-${url.searchParams.get('offset')||0}-${i}`);
       ids.forEach(id=>types.set(id,type));
       payload={hotelIds:ids,total:6,data:ids.map(id=>({id,hotelTypeId:type})),location:{...(url.searchParams.has('latitude')?{latitude:36.9,longitude:30.7,radius:10000}:{}),hotelTypeIds:url.searchParams.get('hotelTypeIds')||undefined}};
     } else if(url.pathname==='/api/hotels/rates') {
       const body=r.request().postDataJSON();
-      payload={data:body.hotelIds.map((id,i)=>({hotelId:id,roomTypes:[{offerId:`offer-${id}`,suggestedSellingPrice:{amount:[100,9,35][i],currency:'USD'},rates:[]}]})),hotels:body.hotelIds.map(id=>({id,name:`Fixture ${id}`,stars:4,rating:8.5}))};
+      rateCalls.push(body);
+      const hostelPrices = body.occupancies[0].adults === 1 ? [27.32, 31, 36] : [48.44, 51, 56];
+      payload={data:body.hotelIds.map((id,i)=>({hotelId:id,roomTypes:[{offerId:`offer-${id}`,suggestedSellingPrice:{amount:(id.startsWith('bangkok-203-') ? hostelPrices : [100,9,35])[i],currency:'USD'},rates:[]}]})),hotels:body.hotelIds.map(id=>({id,name:`Fixture ${id}`,stars:4,rating:8.5}))};
     }
     await r.fulfill({json:payload});
   });
@@ -120,6 +123,27 @@ try {
     assert.equal(calls.at(-1).searchParams.get('hotelTypeIds'),'201');
     assert.equal(calls.at(-1).searchParams.get('latitude'),'36.9');
     assert.deepEqual(await page.locator('.travelAccommodationBadge').allTextContents(),Array(3).fill(copy.tr.types[201]));
+    const nearbyRatesCount = rateCalls.length;
+    const nearbyGuests = page.locator('.travelResultDestination select');
+    const nearbyDestination = page.locator('.travelResultDestination input[type=search]');
+    assert.equal(await nearbyDestination.inputValue(), '', 'Nearby results must not show the previously typed city');
+    assert.equal(await nearbyDestination.getAttribute('required'), null);
+    await nearbyGuests.selectOption('1');
+    await page.locator('.travelResultDestination button').click();
+    await page.locator('.travelHotelResults .travelHotelCard').first().waitFor();
+    assert.equal(calls.at(-1).searchParams.get('latitude'),'36.9');
+    assert.equal(calls.at(-1).searchParams.get('longitude'),'30.7');
+    assert.equal(calls.at(-1).searchParams.get('radius'),'10000');
+    assert.equal(calls.at(-1).searchParams.has('destination'),false);
+    assert.ok(rateCalls.slice(nearbyRatesCount).some(body => body.hotelIds.some(id => id.startsWith('201-')) && body.occupancies[0].adults === 1));
+    const nearbyHref = await page.locator('.travelHotelResults .travelHotelMedia').first().getAttribute('href');
+    assert.equal(new URL(nearbyHref, server.base).searchParams.get('adults'), '1');
+    await nearbyGuests.selectOption('2');
+    await nearbyDestination.fill('Paris');
+    await nearbyDestination.press('Enter');
+    await page.locator('.travelHotelResults .travelHotelCard').first().waitFor();
+    assert.equal(calls.at(-1).searchParams.get('destination'),'Paris');
+    assert.equal(calls.at(-1).searchParams.has('latitude'),false);
     await page.locator('.travelFilterSummary button').click();
     assert.equal(await sort.inputValue(),'recommended');
     assert.equal(await formSort.inputValue(),'recommended');
@@ -144,6 +168,26 @@ try {
     await cityField.fill('Paris');
     await cityField.press('Enter');
     await page.locator('.travelHotelCard').first().waitFor();
+    await page.goto(`${server.base}/hotels?cityName=Bangkok&hotelTypeIds=203&auto=1&lang=tr`);
+    const results = page.locator('.travelHotelResults');
+    const guests = results.locator('.travelResultDestination select');
+    const resultPrices = results.locator('.travelHotelPrice strong');
+    await resultPrices.first().waitFor();
+    assert.equal(await guests.inputValue(), '2', 'Hostel searches must not override the default');
+    assert.match(await resultPrices.first().innerText(), /48,44/);
+    await guests.selectOption('1');
+    await results.locator('.travelResultDestination button').click();
+    await resultPrices.first().waitFor();
+    assert.match(await resultPrices.first().innerText(), /27,32/);
+    assert.equal(await guests.inputValue(), '1');
+    assert.equal(calls.at(-1).searchParams.get('hotelTypeIds'), '203');
+    assert.deepEqual(rateCalls.filter(body => body.hotelIds.some(id => id.startsWith('bangkok-'))).at(-1).occupancies, [{ adults: 1 }]);
+    const detailHref = await results.locator('.travelHotelMedia').first().getAttribute('href');
+    assert.equal(new URL(detailHref, server.base).searchParams.get('adults'), '1');
+    await results.locator('.travelLoadMoreButton').click();
+    await page.waitForFunction(() => globalThis.document.querySelectorAll('.travelHotelResults .travelHotelCard').length === 6);
+    assert.deepEqual(rateCalls.filter(body => body.hotelIds.some(id => id.startsWith('bangkok-'))).at(-1).occupancies, [{ adults: 1 }]);
+    assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth), true);
     await page.screenshot({path:`/tmp/voyhaven-accommodation-${width}.png`,fullPage:true});
     console.log(`Passed ${width}px: type request, URL, metadata, pagination, nearby, both price orders and reset.`);
   }

@@ -65,7 +65,7 @@ export function TravelQuestions() {
   );
 }
 
-export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange }) {
+export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange, adults, onAdultsChange, nearby }) {
   const { t } = useLanguage();
   const update = (key) => (event) => onChange({ ...filters, [key]: event.target.value });
   return (
@@ -73,7 +73,7 @@ export function HotelResultControls({ filters, onChange, currency, visibleCount,
       <form className="travelResultDestination" onSubmit={event => { event.preventDefault(); onDestinationSearch(); }}>
         <label>
           <span>{t("travelPage.services.hotels.locationLabel")}</span>
-          <input type="search" required value={destination} onChange={event => onDestinationChange(event.target.value)} />
+          <input type="search" required={!nearby} placeholder={nearby ? t("travelPage.nearby.title") : undefined} value={destination} onChange={event => onDestinationChange(event.target.value)} />
         </label>
         <label>
           <span>{t("travelPage.search.start")}</span>
@@ -82,6 +82,12 @@ export function HotelResultControls({ filters, onChange, currency, visibleCount,
         <label>
           <span>{t("travelPage.search.end")}</span>
           <input type="date" required value={checkout} min={minimumCheckout} onChange={event => onCheckoutChange(event.target.value)} />
+        </label>
+        <label>
+          <span>{t("travelPage.search.guests")}</span>
+          <select value={adults} onChange={event => onAdultsChange(Number(event.target.value))}>
+            {[1, 2, 3, 4, 5].map(count => <option key={count} value={count}>{t(`travelPage.search.people${count}`)}</option>)}
+          </select>
         </label>
         <button type="submit"><MapPin size={17} aria-hidden="true" />{t("travelPage.services.hotels.button")}</button>
       </form>

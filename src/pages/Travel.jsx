@@ -1176,6 +1176,7 @@ function Travel({ hotelsOnly = false }) {
               setNearbyCoordinates(null);
               runSearch({ destination: cityName.trim() }, { fromCategory: true });
             }} checkin={checkin} checkout={checkout} minimumCheckin={addDays(0)} minimumCheckout={minimumCheckout}
+            adults={adults} onAdultsChange={setAdults}
             onCheckinChange={value => { setCheckin(value); if (checkout <= value) setCheckout(""); }} onCheckoutChange={setCheckout}
             currency={filterCurrency || (results.length === 0 ? "USD" : null)} visibleCount={visibleResults.length} loadedCount={results.length} hasMore={hasMoreHotels} />
             {!visibleResults.length && <p className="travelFilterEmpty" role="status">{searchState === "choosing" ? t("stayDiscovery.description") : searchState === "error" ? searchError : t("discovery.empty")}</p>}

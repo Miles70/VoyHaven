@@ -1,3 +1,4 @@
+import { flightNotification } from '../services/flightNotification.js';
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -11,6 +12,7 @@ export const flightBookingsRouter = Router();
 const checkoutLimiter = rateLimit({ windowMs: 600000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false });
 
 flightBookingsRouter.use((req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); });
+flightBookingsRouter.post('/webhook', rateLimit({ windowMs: 60000, limit: 120 }), flightNotification);
 const bad = message => Object.assign(new Error(message), { statusCode: 400 });
 const validPrice = price => Number.isFinite(Number(price?.total)) && Number(price.total) > 0 && /^[A-Z]{3}$/.test(price.currency);
 const samePrice = (price, accepted) => Number(price.total) === Number(accepted.total) && price.currency === accepted.currency;

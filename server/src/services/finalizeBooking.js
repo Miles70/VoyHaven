@@ -1,21 +1,24 @@
-import { reservationSummary } from './bookingState.js';
+import { reservationSummary, visibleBookingStatus, flightState } from './bookingState.js';
 import { TravelBooking } from '../models/TravelBooking.js';
 import { bookNuiteeTransaction, bookNuiteeAccount, bookNuiteeFlight, findNuiteeBooking, getNuiteeFlightBooking } from './nuiteeApi.js';
 import { providerBookingData, confirmedProviderBooking, publicReservation } from './bookingState.js';
 export function bookingPayload(b) {
-  return { id: b.clientReference, clientReference: b.clientReference, kind: b.kind || 'hotel', flight: b.flight || {}, stay: b.stay || {}, status: b.status, paymentStatus: b.paymentStatus, total: b.total, currency: b.currency,
+  return { id: b.clientReference, clientReference: b.clientReference, kind: b.kind || 'hotel', flight: b.flight || {}, stay: b.stay || {}, status: visibleBookingStatus(b), paymentStatus: b.paymentStatus, total: b.total, currency: b.currency,
     payment: b.payment?.method === 'card' ? { method: 'card', provider: 'nuitee' } : b.payment || {},
     customer: { fullName: `${b.holder?.firstName || ''} ${b.holder?.lastName || ''}`.trim(), email: b.holder?.email || '' }, reservation: reservationSummary(b.providerBooking, b.kind) };
 }
-async function applyFlightResult(b, result) {
+async function applyFlightResult(b, result, { notification = false, fromBook = false } = {}) {
   const data = providerBookingData(result, 'flight');
   const current = reservationSummary(b.providerBooking, 'flight');
   const next = publicReservation(result, 'flight');
   const providerStatus = String(data.status || '').trim().toUpperCase();
-  const status = providerStatus === 'CONFIRMED' ? 'confirmed'
-    : ['FAILED', 'CANCELLED', 'CANCELED'].includes(providerStatus) ? 'failed' : 'processing';
+  // A Book response is provisional until the provider GET verifies ticketing.
+  const status = fromBook && providerStatus === 'CONFIRMED' ? 'processing' : flightState(next);
+  if (b.status === 'confirmed' && status === 'processing') return b;
+  if (b.status === 'confirmed' && status === 'confirmed' && visibleBookingStatus(b) === 'confirmed') return b;
   const paid = ['completed', 'succeeded', 'paid'].includes(String(data.paymentStatus || '').trim().toLowerCase());
   const paidStatus = b.paymentStatus === 'paid' || paid;
+  if (notification && current.status === next.status && b.status === status && (!paid || b.paymentStatus === 'paid')) return b;
   const update = {
     $set: {
       status,
@@ -31,18 +34,18 @@ async function applyFlightResult(b, result) {
       ...(status === 'confirmed' ? { failureReason: '' } : {}),
       ...(status === 'failed' ? { failureReason: `Nuitée flight status: ${providerStatus}` } : {}),
     },
-    ...(status === 'confirmed' || paidStatus ? { $unset: { adminHiddenAt: '', adminArchiveBatch: '' } } : {}),
+    ...(b.status === 'processing' && (status === 'confirmed' || paidStatus) ? { $unset: { adminHiddenAt: '', adminArchiveBatch: '' } } : {}),
   };
   // Compare the observed row version so a delayed GET cannot overwrite newer booking evidence.
   const saved = await TravelBooking.findOneAndUpdate(
-    { _id: b._id, status: 'processing', ...(b.updatedAt ? { updatedAt: b.updatedAt } : {}) },
+    { _id: b._id, status: b.status, ...(b.updatedAt ? { updatedAt: b.updatedAt } : {}) },
     update, { new: true },
   );
   return saved || TravelBooking.findById(b._id);
 }
 
 async function applyResult(b, result) {
-  if (b.kind === 'flight') return applyFlightResult(b, result);
+  if (b.kind === 'flight') return applyFlightResult(b, result, { fromBook: true });
   const kind = b.kind || 'hotel'; const data = providerBookingData(result, kind);
   b.providerBooking = publicReservation(result, kind);
   b.status = confirmedProviderBooking(result, kind) ? 'confirmed' : 'processing';
@@ -62,8 +65,10 @@ async function applyResult(b, result) {
   }
   await b.save(); return b;
 }
-export async function refreshBooking(b) {
-  if (b.status !== 'processing') return b;
+export async function refreshBooking(b, { notification = false } = {}) {
+  const checkTicket = b.kind === 'flight' && b.status === 'confirmed' &&
+    (notification || visibleBookingStatus(b) !== 'confirmed');
+  if (b.status !== 'processing' && !checkTicket) return b;
   const kind = b.kind || 'hotel';
   let result;
   if (kind === 'flight') {
@@ -82,7 +87,7 @@ export async function refreshBooking(b) {
     if (!found) return b;
     result = { data: found };
   }
-  return applyResult(b, result);
+  return kind === 'flight' ? applyFlightResult(b, result, { notification }) : applyResult(b, result);
 }
 export async function finalizeBooking(b) {
   if (b.status === 'confirmed' || (b.kind === 'flight' && ['failed', 'expired'].includes(b.status))) return b;

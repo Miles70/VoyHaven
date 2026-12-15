@@ -1,3 +1,4 @@
+import { flightLabel } from '../services/flightStatus.js';
 import { jsPDF } from 'jspdf';
 import { baggageRows, baggageText } from './flightBaggage.js';
 import { reservationDocumentCopy } from '../i18n/reservationDocumentTranslations.js';
@@ -217,7 +218,7 @@ export async function downloadReservationDocument(booking, language, statuses) {
   const isFlight = booking.kind === 'flight';
   layout.row(isFlight ? ui('Referans:') : `VoyHaven (${ui('Destek')})`, booking.clientReference);
   layout.row(isFlight ? ui('Rezervasyon numarası:') : ui('Sağlayıcı rezervasyon numarası:'), booking.reservation?.bookingId);
-  layout.row(t('status'), status(booking.status, statuses, ui, t) || t('unspecified'));
+  layout.row(t('status'), flightLabel(booking, language) || status(booking.status, statuses, ui, t) || t('unspecified'));
   layout.row(ui('Ödeme:'), status(booking.paymentStatus, statuses, ui, t));
   if (booking.total != null && Number.isFinite(Number(booking.total)) && /^[A-Z]{3}$/i.test(booking.currency)) {
     layout.row(t('amount'), new Intl.NumberFormat(language, { style: 'currency', currency: booking.currency }).format(booking.total));

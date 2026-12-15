@@ -14,7 +14,7 @@ function journeyEnd(booking) {
 
 export function classifyBooking(b, now) {
   const provider = String(b.reservation?.status || '').trim().toUpperCase();
-  if (['CANCELLED', 'CANCELED'].includes(provider)) return { group: 'cancelled', status: 'cancelled' };
+  if (['CANCELLED', 'CANCELED'].includes(provider) || (b.kind === 'flight' && provider === 'CANCELLED_WITH_CHARGES')) return { group: 'cancelled', status: 'cancelled' };
   if (provider === 'EXPIRED') return { group: 'cancelled', status: 'expired' };
   if (provider === 'FAILED' || b.status === 'failed' || b.paymentStatus === 'failed') return { group: 'cancelled', status: 'failed' };
   if (b.status === 'expired') return { group: 'cancelled', status: 'expired' };

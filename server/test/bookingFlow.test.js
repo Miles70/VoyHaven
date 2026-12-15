@@ -51,7 +51,7 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
       return Response.json({ data: [{ booking: {
         bookingId: flightResultId, status: flightStatus,
         ...(options?.method === 'POST' ? { bookingRef: 'FLIGHT-REF', airlineLocators: [{ airlineCode: 'XX', airlinePnr: 'PNR-TEST' }] } : {}),
-        ...(flightStatus === 'CONFIRMED' ? { ticketData: { ticketedAt: '2026-12-03T08:00:00Z' } } : {}),
+        ...(flightStatus === 'CONFIRMED' ? { ticketData: { confirmationId: 'TICKET-1', ticketedAt: '2026-12-03T08:00:00Z' } } : {}),
       }, paymentStatus: options?.method === 'POST' ? 'SUCCEEDED' : undefined }] });
     }
     if (options?.method === 'POST') { providerPosts++; assert.equal(JSON.parse(options.body).payment.method, 'TRANSACTION_ID'); return Response.json({ data: url.hostname === 'book.liteapi.travel' ? providerResult() : [providerResult()] }); }
@@ -79,6 +79,10 @@ test('HTTP hotel and flight payment sessions finalize only on provider confirmat
     const soldOut = await request('/flights/verify', { offerId: 'flight' });
     assert.equal(soldOut.status, 410);
     assert.equal((await soldOut.json()).code, 'OFFER_EXPIRED');
+    const expiredCheckout = await request('/flights/checkout', { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 175, acceptedCurrency: 'USD' });
+    assert.equal(expiredCheckout.status, 410);
+    assert.deepEqual(await expiredCheckout.json(), { code: 'OFFER_EXPIRED' });
+    assert.equal(records.size, 1);
     verifySoldOut = false;
     const priceChange = await request('/flights/checkout', { offerId: 'flight', contact, passengers: [passenger], acceptedTotal: 100, acceptedCurrency: 'USD' });
     assert.equal(priceChange.status, 409); assert.equal((await priceChange.json()).code, 'PRICE_CHANGED');

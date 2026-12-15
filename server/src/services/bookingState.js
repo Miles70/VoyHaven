@@ -23,3 +23,18 @@ export function reservationSummary(value, kind = 'hotel') {
   if (!value) return {};
   try { return publicReservation(value.data ? value : { data: value }, kind); } catch { return {}; }
 }
+
+export function flightState(reservation) {
+  const status = String(reservation?.status || '').trim().toUpperCase();
+  if (['CANCELLED', 'CANCELED', 'CANCELLED_WITH_CHARGES', 'FAILED'].includes(status)) return 'failed';
+  const ticket = reservation?.ticketData;
+  return status === 'CONFIRMED' && String(ticket?.confirmationId ?? '').trim()
+    && ticket?.ticketedAt && Number.isFinite(Date.parse(ticket.ticketedAt)) ? 'confirmed' : 'processing';
+}
+
+// Recheck legacy records before exposing a confirmed flight to any client.
+export function visibleBookingStatus(b) {
+  if (b.kind !== 'flight' || !['processing', 'confirmed'].includes(b.status)) return b.status;
+  const state = flightState(reservationSummary(b.providerBooking, 'flight'));
+  return state === 'confirmed' ? b.status : state;
+}

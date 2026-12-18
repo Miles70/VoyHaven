@@ -1164,7 +1164,7 @@ function Travel({ hotelsOnly = false }) {
                 runSearch(undefined, { hotelType: id, fromCategory: true });
               }}>
               <span><Icon size={26} aria-hidden="true" /></span>
-              <strong>{id ? accommodationCopy.types[id] : t("discovery.all")}</strong>
+              <strong>{id ? accommodationCopy.types[id] : accommodationCopy.allShort}</strong>
               <ArrowRight size={16} className="travelStayArrow" aria-hidden="true" />
             </button>
           ))}

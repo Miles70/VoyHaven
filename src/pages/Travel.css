@@ -1794,3 +1794,71 @@
 }
 
 .travelQuotePending { display: flex; align-items: center; gap: 8px; min-height: 72px; color: var(--color-text-secondary); }
+
+/* Keep the video sized to the booking panels, including on short screens. */
+.travelHero { padding-block: clamp(16px, 2.5vh, 28px); }
+.travelHeroContent { gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.travelServiceTabs { padding: 9px; gap: 6px; }
+.travelServiceTabs button { min-width: 0; min-height: 44px; padding: 6px 8px; overflow-wrap: anywhere; }
+.travelSearchCard { padding: 8px 20px 16px; }
+.travelSearchHeading { margin-bottom: 12px; }
+.travelSearchHeading > span, .travelIntro .travelPill { display: none; }
+.travelSearchHeading h2 { margin: 0; font-size: 1.3rem; }
+.travelNearbyControls { margin-bottom: 12px; gap: 8px 14px; }
+.travelNearbyButton { font-size: .875rem; }
+.travelSearchGrid { gap: 10px 12px; align-items: end; }
+.travelField { gap: 5px; }
+.travelField > div { min-height: 44px; padding-inline: 10px; gap: 7px; }
+.travelField select { text-overflow: ellipsis; }
+.travelSearchButton { min-height: 46px; grid-column: 1 / -1; }
+.travelPrototypeNote { margin-top: 9px; }
+.travelIntro .hotelCatalogSearch { padding: 14px; border-radius: 15px; }
+.travelIntro .hotelCatalogSearch h2 { font-size: 1.05rem; margin-bottom: 5px; }
+.travelIntro .hotelCatalogSearch > p { margin: 4px 0 10px; line-height: 1.4; }
+.travelIntro .hotelCatalogInput input { min-height: 44px; padding: 9px 12px; }
+@media (min-width: 641px) {
+  .travelHeroContent > .travelIntro { padding: 22px 24px; }
+  .travelIntro .heroVoyHavenLogo { width: 215px; }
+  .travelBrandBlock { margin-bottom: 14px; }
+  .travelIntro h1 { font-size: clamp(2.15rem, 3.45vw, 3.15rem); line-height: 1.08; }
+  .travelIntro > p { margin-top: 12px; font-size: .94rem; line-height: 1.5; }
+  .travelTrustRow { margin-top: 12px; }
+  .travelIntro > .hotelCatalogSearch { margin-top: 16px; }
+  .travelSearchGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .travelSearchGrid .travelField { grid-column: span 2; }
+  .travelSearchGrid .travelField--wide { grid-column: span 3; }
+  .travelSearchGrid .travelField:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1081px) {
+  .travelHeroContent { grid-template-columns: minmax(0, .86fr) minmax(570px, 1.14fr); gap: 24px; }
+  .travelHeroContent > .travelIntro { justify-content: center; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  .travelHeroContent > .travelIntro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-content: center; }
+  .travelIntro > .hotelCatalogSearch { grid-column: 2; grid-row: 1 / 5; align-self: center; margin: 0; }
+  .travelIntro > :not(.hotelCatalogSearch) { grid-column: 1; }
+  .travelIntro h1 { font-size: 1.8rem; overflow-wrap: anywhere; }
+  .travelIntro .hotelCatalogInput { flex-wrap: wrap; }
+  .travelIntro .hotelCatalogInput input { flex-basis: 130px; }
+  .travelIntro .hotelCatalogSearch { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 640px) {
+  .travelHeroContent { row-gap: 14px; }
+  .travelMobileIntro p { margin-top: 5px; line-height: 1.4; }
+  .travelSearchCard { padding: 6px 12px 14px; }
+  .travelSearchHeading { display: none; }
+  .travelServiceTabs { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 7px; gap: 4px; }
+  .travelServiceTabs button { flex-direction: column; font-size: .7rem; gap: 4px; padding: 6px 2px; min-width: 0; }
+  .travelNearbyControls { justify-content: center; }
+  .travelSearchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 8px; }
+  .travelField--wide { grid-column: 1 / -1; }
+  .travelSearchGrid .travelSearchButton { min-width: 0; grid-column: auto; padding: 6px; min-height: 44px; overflow-wrap: anywhere; }
+  .travelField > div:has(input[type="date"]) { padding-inline: 6px; }
+  .travelField > div:has(input[type="date"]) svg { display: none; }
+  .travelField input[type="date"] { padding: 0; }
+  .travelIntro .hotelCatalogInput { flex-direction: row; flex-wrap: wrap; }
+  .travelIntro .hotelCatalogInput input { flex: 1 1 130px; }
+}
+@media (max-width: 359px) {
+  .travelSearchGrid { grid-template-columns: minmax(0, 1fr); }
+}

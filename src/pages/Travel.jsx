@@ -15,6 +15,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   AlertCircle,
   ArrowRight,
+  DoorOpen,
   BedDouble,
   Globe2,
   Building2,
@@ -59,7 +60,7 @@ const stayCategories = [
   { id: "219", icon: Building2 },
   { id: "201", icon: KeyRound },
   { id: "203", icon: BedDouble },
-  { id: "216", icon: House },
+  { id: "216", icon: DoorOpen },
   { id: "213", icon: House },
   { id: "206", icon: Palmtree },
 ];
@@ -1146,6 +1147,7 @@ function Travel({ hotelsOnly = false }) {
         <div className="travelStayCategories" role="group" aria-labelledby="travel-stay-title">
           {stayCategories.map(({ id, icon: Icon }) => (
             <button key={id || "all"} type="button" aria-pressed={accommodationType === id}
+              aria-label={id ? undefined : accommodationCopy.all}
               disabled={searchState === "loading" || locating}
               onClick={() => {
                 setAccommodationType(id);
@@ -1162,7 +1164,7 @@ function Travel({ hotelsOnly = false }) {
                 runSearch(undefined, { hotelType: id, fromCategory: true });
               }}>
               <span><Icon size={26} aria-hidden="true" /></span>
-              <strong>{id ? accommodationCopy.types[id] : accommodationCopy.all}</strong>
+              <strong>{id ? accommodationCopy.types[id] : accommodationCopy.allShort}</strong>
               <ArrowRight size={16} className="travelStayArrow" aria-hidden="true" />
             </button>
           ))}

@@ -345,7 +345,13 @@ const copy = {
   ]
 };
 
+const allTypesShort = {
+  en: "All", tr: "Tümü", ru: "Все", ar: "الكل", zh: "全部", es: "Todos",
+  pt: "Todos", fr: "Tous", de: "Alle", it: "Tutti", nl: "Alle", nb: "Alle",
+  sv: "Alla", da: "Alle", fi: "Kaikki", ja: "すべて", ko: "전체", pl: "Wszystkie",
+};
+
 export default Object.fromEntries(Object.entries(copy).map(([language, values]) => [language, {
-  label: values[0], all: values[1],
+  label: values[0], all: values[1], allShort: allTypesShort[language] || values[1],
   types: Object.fromEntries(accommodationTypeIds.map((id, index) => [id, values[index + 2]])),
 }]));

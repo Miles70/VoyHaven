@@ -1,8 +1,9 @@
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, CalendarDays, ShieldCheck, Ticket, RefreshCw, Luggage, ClipboardCheck, Headphones } from "lucide-react";
+import { SlidersHorizontal, ArrowUpDown, Search, ChevronDown, ArrowRight, MapPin, CalendarDays, ShieldCheck, Ticket, RefreshCw, Luggage, ClipboardCheck, Headphones } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import questionTranslations from '../i18n/travelQuestionTranslations';
-import { showcaseDestinations } from "../services/hotelDiscovery.js";
+import { defaultHotelFilters, showcaseDestinations } from "../services/hotelDiscovery.js";
 
 export function DestinationDiscovery({ hotels, checkin, checkout, adults }) {
   const { t } = useLanguage();
@@ -67,6 +68,10 @@ export function TravelQuestions() {
 
 export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange, adults, onAdultsChange, nearby }) {
   const { t } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
+  const panelId = useId();
+  const activeCount = [filters.name.trim(), filters.stars, filters.rating, currency && filters.maxPrice].filter(Boolean).length;
+  const changed = activeCount > 0 || filters.sort !== defaultHotelFilters.sort;
   const update = (key) => (event) => onChange({ ...filters, [key]: event.target.value });
   return (
     <div className="travelResultControls">
@@ -89,18 +94,44 @@ export function HotelResultControls({ filters, onChange, currency, visibleCount,
             {[1, 2, 3, 4, 5].map(count => <option key={count} value={count}>{t(`travelPage.search.people${count}`)}</option>)}
           </select>
         </label>
-        <button type="submit"><MapPin size={17} aria-hidden="true" />{t("travelPage.services.hotels.button")}</button>
+        <button type="submit"><Search size={17} aria-hidden="true" />{t("travelPage.services.hotels.button")}</button>
       </form>
-      <div className="travelFilterFields">
-        <label><span>{t("discovery.hotelName")}</span><input type="search" value={filters.name} onChange={update("name")} /></label>
-        <label><span>{t("discovery.stars")}</span><select value={filters.stars} onChange={update("stars")}><option value="">{t("discovery.all")}</option>{[3, 4, 5].map((stars) => <option key={stars} value={stars}>{stars}★+</option>)}</select></label>
-        <label><span>{t("discovery.rating")}</span><select value={filters.rating} onChange={update("rating")}><option value="">{t("discovery.all")}</option>{[7, 8, 9].map((rating) => <option key={rating} value={rating}>{rating}+/10</option>)}</select></label>
-        {currency && <label><span>{t("discovery.maxPrice")} ({currency})</span><input type="number" min="0" step="any" value={filters.maxPrice} onChange={update("maxPrice")} /></label>}
-        <label><span>{t("discovery.sort")}</span><select value={filters.sort} onChange={update("sort")}><option value="recommended">{t("discovery.defaultOrder")}</option>{currency && <><option value="priceAsc">{t("discovery.priceAsc")}</option><option value="priceDesc">{t("discovery.priceDesc")}</option></>}<option value="rating">{t("discovery.rating")}</option></select></label>
+      <div className="travelFilterBar">
+        <button type="button" className="travelFilterToggle" aria-expanded={expanded}
+          aria-controls={panelId} onClick={() => setExpanded(open => !open)}>
+          <SlidersHorizontal size={17} aria-hidden="true" />
+          {t("discovery.filters")}
+          {activeCount > 0 && <span>{activeCount}</span>}
+          <ChevronDown size={15} aria-hidden="true" />
+        </button>
+        <label className="travelFilterSort">
+          <ArrowUpDown size={16} aria-hidden="true" />
+          <select aria-label={t("discovery.sort")} value={filters.sort} onChange={update("sort")}>
+            <option value="recommended">{t("discovery.defaultOrder")}</option>
+            {currency && <>
+              <option value="priceAsc">{t("discovery.priceAsc")}</option>
+              <option value="priceDesc">{t("discovery.priceDesc")}</option>
+            </>}
+            <option value="rating">{t("discovery.rating")}</option>
+          </select>
+        </label>
+        {changed && (
+          <div className="travelFilterActions">
+            {activeCount > 0 && <span role="status">{visibleCount} / {loadedCount}</span>}
+            <button type="button" onClick={() => onChange({ ...defaultHotelFilters })}>
+              {t("discovery.reset")}
+            </button>
+          </div>
+        )}
       </div>
-      <div className="travelFilterSummary">
-        <p role="status">{visibleCount} / {loadedCount} · {t("discovery.loadedNote")}{hasMore ? ` ${t("discovery.moreNote")}` : ""}</p>
-        <button type="button" onClick={() => onChange({ name: "", stars: "", rating: "", maxPrice: "", sort: "recommended" })}>{t("discovery.reset")}</button>
+      <div id={panelId} hidden={!expanded} className="travelFilterPanel">
+        <div className="travelFilterFields">
+          <label><span>{t("discovery.hotelName")}</span><input type="search" value={filters.name} onChange={update("name")} /></label>
+          <label><span>{t("discovery.stars")}</span><select value={filters.stars} onChange={update("stars")}><option value="">{t("discovery.all")}</option>{[3, 4, 5].map((stars) => <option key={stars} value={stars}>{stars}★+</option>)}</select></label>
+          <label><span>{t("discovery.rating")}</span><select value={filters.rating} onChange={update("rating")}><option value="">{t("discovery.all")}</option>{[7, 8, 9].map((rating) => <option key={rating} value={rating}>{rating}+/10</option>)}</select></label>
+          {currency && <label><span>{t("discovery.maxPrice")} ({currency})</span><input type="number" min="0" step="any" value={filters.maxPrice} onChange={update("maxPrice")} /></label>}
+        </div>
+        <p>{t("discovery.loadedNote")}{hasMore ? ` ${t("discovery.moreNote")}` : ""}</p>
       </div>
     </div>
   );

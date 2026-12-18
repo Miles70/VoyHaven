@@ -463,7 +463,9 @@ function Travel({ hotelsOnly = false }) {
     const video = travelVideoRef.current;
     if (!video) return undefined;
 
+    video.defaultPlaybackRate = 0.8;
     const startPlayback = () => {
+      video.playbackRate = video.defaultPlaybackRate;
       const playback = video.play();
       if (playback?.catch) playback.catch(() => {});
     };

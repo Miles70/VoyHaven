@@ -115,6 +115,14 @@ function money(amount, currency = "EUR") {
   }).format(Number(amount || 0));
 }
 
+function hotelResultsTitle(destination, hotels, language) {
+  const title = [destination, hotels].join(" ").trim().replace(/\s+/gu, " ");
+  // Format the heading only. Preserve the destination used for search and navigation.
+  return title.replace(/(^|[\s\p{Pd},(])(\p{L})([\p{L}\p{M}]*)/gu, (_, prefix, first, rest) =>
+    prefix + first.toLocaleUpperCase(language) + rest.toLocaleLowerCase(language)
+  );
+}
+
 function stayNights(checkin, checkout) {
   if (!checkin || !checkout) return 0;
 
@@ -1167,7 +1175,7 @@ function Travel({ hotelsOnly = false }) {
             <div className="travelResultsHeading">
               <div>
                 <span>{t("travelPage.runtime.liveAvailability")}</span>
-                <h2>{searchState === "choosing" ? t("stayDiscovery.title") : resultSelection?.latitude !== undefined ? `${t("travelPage.nearby.title")} · ${resultSelection.radius / 1000} km` : `${resultSelection?.destination || cityName} ${t("travelPage.runtime.hotels")}`}</h2>
+                <h2>{searchState === "choosing" ? t("stayDiscovery.title") : resultSelection?.latitude !== undefined ? `${t("travelPage.nearby.title")} · ${resultSelection.radius / 1000} km` : hotelResultsTitle(resultSelection?.destination || cityName, t("travelPage.runtime.hotels"), language)}</h2>
               </div>
               <p>{results.length} {t("travelPage.runtime.resultsSuffix")}</p>
             </div>

@@ -16,3 +16,12 @@ const localizedTranslations = Object.fromEntries(Object.entries(copy).map(([lang
 export default localizedTranslations;
 
 Object.assign(localizedTranslations, additionalTranslations("discoveryTranslations.js", "default"));
+
+const filterLabels = {
+  en: "Filters", de: "Filter", fr: "Filtres", ru: "Фильтры", es: "Filtros", ar: "الفلاتر",
+  tr: "Filtreler", pt: "Filtros", it: "Filtri", zh: "筛选", nl: "Filters", nb: "Filtre",
+  sv: "Filter", da: "Filtre", fi: "Suodattimet", ja: "絞り込み", ko: "필터", pl: "Filtry",
+};
+for (const [language, values] of Object.entries(localizedTranslations)) {
+  localizedTranslations[language] = { ...values, filters: filterLabels[language] || filterLabels.en };
+}

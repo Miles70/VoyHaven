@@ -55,12 +55,20 @@ try {
     assert.equal(new URL(page.url()).pathname,'/');
     assert.equal(await destination.inputValue(),'');
     assert.equal(await page.locator('.travelHotelCard').count(),0);
-    const initialSort=page.locator('.travelResultControls select').last();
+    const initialSort=page.locator('.travelFilterSort select');
+    const toggle = page.locator('.travelFilterToggle');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
     await initialSort.selectOption('priceAsc');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
     await page.locator('.travelFilterFields input[type=number]').fill('50');
     await page.locator('.travelFilterFields input[type=search]').fill('Fixture');
     await page.locator('.travelFilterFields select').nth(0).selectOption('4');
     await page.locator('.travelFilterFields select').nth(1).selectOption('8');
+    assert.equal(await toggle.locator('span').innerText(), '4');
+    await toggle.click();
+    assert.equal(await page.locator('.travelFilterFields').isVisible(), false);
+    assert.equal(await initialSort.isVisible(), true);
     assert.equal(await page.locator('.travelResultDestination input[type=date]').count(),2);
     assert.equal(await page.locator('.travelResultDestination input[type=date]').nth(1).inputValue(),'');
     await page.locator('.travelResultDestination input[type=date]').nth(1).fill(savedCheckout);
@@ -72,6 +80,7 @@ try {
     assert.equal(calls.at(-1).searchParams.get('hotelTypeIds'),'219');
     await page.waitForFunction(() => { const top=globalThis.document.querySelector('.travelHotelResults').getBoundingClientRect().top; return top >= 0 && top < 250; });
     assert.equal(await page.locator('.travelHotelCard').count(),2);
+    await toggle.click();
     assert.equal(await page.locator('.travelFilterFields input[type=number]').inputValue(),'50');
     assert.equal(await page.locator('.travelFilterFields input[type=search]').inputValue(),'Fixture');
     assert.equal(await page.locator('.travelFilterFields select').nth(0).inputValue(),'4');
@@ -81,7 +90,7 @@ try {
     await page.locator('.travelFilterFields select').nth(0).selectOption('');
     await page.locator('.travelFilterFields select').nth(1).selectOption('');
     assert.deepEqual(await page.locator('.travelAccommodationBadge').allTextContents(),Array(3).fill(copy.tr.types[219]));
-    const sort=page.locator('.travelResultControls select').last();
+    const sort=page.locator('.travelFilterSort select');
     assert.equal(await sort.inputValue(),'priceAsc');
     assert.match(await page.locator('.travelHotelPrice strong').first().innerText(),/9/);
     const formSort=page.locator('.travelSearchCard select').filter({has:page.locator('option[value="priceAsc"]')});
@@ -144,7 +153,7 @@ try {
     await page.locator('.travelHotelResults .travelHotelCard').first().waitFor();
     assert.equal(calls.at(-1).searchParams.get('destination'),'Paris');
     assert.equal(calls.at(-1).searchParams.has('latitude'),false);
-    await page.locator('.travelFilterSummary button').click();
+    await page.locator('.travelFilterActions button').click();
     assert.equal(await sort.inputValue(),'recommended');
     assert.equal(await formSort.inputValue(),'recommended');
     assert.equal(await field.inputValue(),'201');

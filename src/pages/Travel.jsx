@@ -887,8 +887,6 @@ function Travel({ hotelsOnly = false }) {
     );
   }
 
-  const mobileSlogan = t("brand.mobileSlogan");
-  const sloganBreak = mobileSlogan.search(/[,،，、]/) + 1;
   const currentShowcase = showcaseHotels.filter(hotel => hotel.showcaseCheckin === checkin && hotel.showcaseCheckout === checkout && hotel.showcaseAdults === adults);
   const showcaseCards = currentShowcase.length ? currentShowcase : indexedShowcase.map(hotel => ({
     ...hotel, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
@@ -917,16 +915,11 @@ function Travel({ hotelsOnly = false }) {
         <div className="travelHeroGlow travelHeroGlow--two" />
 
         <div className="travelContainer travelHeroContent">
-          <div className="travelMobileIntro">
+          <div className="travelMobileIntro" lang={language}>
             <h1 className="travelMobileSlogan">
-              {sloganBreak ? (
-                <>
-                  {mobileSlogan.slice(0, sloganBreak)}{" "}
-                  <span>{mobileSlogan.slice(sloganBreak).trim()}</span>
-                </>
-              ) : mobileSlogan}
+              {t("brand.mobileSlogan")} <span>{t("brand.mobileAccent")}</span>
             </h1>
-            <p>{t("travelPage.heroText")}</p>
+            <p>{t("brand.mobileDescription")}</p>
           </div>
           <div className="travelIntro">
             <div className="travelBrandBlock">

@@ -56,27 +56,26 @@ export default brandTranslations;
 
 Object.assign(brandTranslations, additionalTranslations("brandTranslations.js", "default"));
 
-// A compact welcome keeps the booking form in view on small screens.
-const mobileSlogans = {
-  en: "New places, unforgettable memories.",
-  tr: "Yeni yerler, unutulmaz anılar.",
-  de: "Neue Orte, unvergessliche Erinnerungen.",
-  fr: "De nouveaux horizons, des souvenirs inoubliables.",
-  ru: "Новые места, незабываемые впечатления.",
-  es: "Nuevos lugares, recuerdos inolvidables.",
-  ar: "أماكن جديدة، ذكريات لا تُنسى.",
-  pt: "Novos lugares, memórias inesquecíveis.",
-  it: "Nuovi luoghi, ricordi indimenticabili.",
-  zh: "探索新天地，留下难忘回忆。",
-  nl: "Nieuwe plekken, onvergetelijke herinneringen.",
-  nb: "Nye steder, uforglemmelige minner.",
-  sv: "Nya platser, oförglömliga minnen.",
-  da: "Nye steder, uforglemmelige minder.",
-  fi: "Uusia paikkoja, unohtumattomia muistoja.",
-  ja: "新しい場所で、忘れられない思い出を。",
-  ko: "새로운 곳에서, 잊지 못할 추억을.",
-  pl: "Nowe miejsca, niezapomniane wspomnienia.",
+const mobileHeadlines = {
+  en: ["Book Hotels & Flights", "Worldwide", "Compare prices. Book with card or crypto."],
+  tr: ["Dünyanın Her Yerinde", "Otel ve Uçak Rezervasyonu", "Fiyatları karşılaştır, kart veya kripto ile rezervasyon yap."],
+  de: ["Hotels & Flüge", "weltweit buchen", "Preise vergleichen. Mit Karte oder Krypto buchen."],
+  fr: ["Réservez hôtels et vols", "dans le monde entier", "Comparez les prix. Réservez par carte ou en crypto."],
+  ru: ["Отели и авиабилеты", "по всему миру", "Сравните цены. Бронируйте с оплатой картой или криптовалютой."],
+  es: ["Reserva hoteles y vuelos", "en todo el mundo", "Compara precios. Reserva con tarjeta o criptomonedas."],
+  ar: ["احجز الفنادق والرحلات الجوية", "حول العالم", "قارن الأسعار واحجز بالبطاقة أو بالعملات الرقمية."],
+  pt: ["Reserve hotéis e voos", "no mundo inteiro", "Compare preços. Reserve com cartão ou criptomoedas."],
+  it: ["Prenota hotel e voli", "in tutto il mondo", "Confronta i prezzi. Prenota con carta o criptovalute."],
+  zh: ["预订全球", "酒店和机票", "比较价格，使用银行卡或加密货币预订。"],
+  nl: ["Boek hotels en vluchten", "wereldwijd", "Vergelijk prijzen. Boek met je kaart of crypto."],
+  nb: ["Bestill hotell og fly", "over hele verden", "Sammenlign priser. Bestill med kort eller krypto."],
+  sv: ["Boka hotell och flyg", "i hela världen", "Jämför priser. Boka med kort eller krypto."],
+  da: ["Book hoteller og fly", "i hele verden", "Sammenlign priser. Book med kort eller krypto."],
+  fi: ["Varaa hotellit ja lennot", "ympäri maailmaa", "Vertaa hintoja. Varaa kortilla tai kryptovaluutalla."],
+  ja: ["世界中のホテルと", "航空券を予約", "料金を比較して、カードまたは暗号資産で予約。"],
+  ko: ["전 세계 호텔과", "항공권 예약", "가격을 비교하고 카드나 암호화폐로 예약하세요."],
+  pl: ["Rezerwuj hotele i loty", "na całym świecie", "Porównaj ceny. Zarezerwuj, płacąc kartą lub kryptowalutą."],
 };
-for (const [language, mobileSlogan] of Object.entries(mobileSlogans)) {
-  brandTranslations[language].mobileSlogan = mobileSlogan;
+for (const [language, [mobileSlogan, mobileAccent, mobileDescription]] of Object.entries(mobileHeadlines)) {
+  Object.assign(brandTranslations[language], { mobileSlogan, mobileAccent, mobileDescription });
 }

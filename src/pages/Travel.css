@@ -1403,7 +1403,7 @@
   .travelMobileSlogan {
     margin: 0;
     color: inherit;
-    font-size: clamp(1.875rem, 8.8vw, 2.625rem);
+    font-size: clamp(1.375rem, 7.35vw, 2.25rem);
     font-weight: 800;
     line-height: 1.08;
     letter-spacing: -.04em;
@@ -1412,10 +1412,11 @@
   }
   .travelMobileSlogan span {
     display: block;
-    margin-top: 3px;
-    font: italic 500 clamp(1.5rem, 7.2vw, 2.125rem)/1.12 Georgia, "Times New Roman", serif;
-    letter-spacing: -.025em;
-    color: #a5fff1;
+    margin-top: 4px;
+    color: #95eee5;
+  }
+  .travelMobileIntro:lang(tr) .travelMobileSlogan span {
+    font-size: .89em;
   }
   .travelMobileIntro p {
     margin: 10px auto 0;
@@ -1423,7 +1424,7 @@
     color: #f4faff;
     font-size: .875rem;
     line-height: 1.45;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .travelHeroContent > .travelSearchShell { order: -1; }
   .travelHeroContent > .travelIntro > :not(.hotelCatalogSearch) { display: none; }

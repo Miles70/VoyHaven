@@ -1665,12 +1665,22 @@
 }
 
 .travelStayDiscovery {
-  margin-block: clamp(28px, 4vw, 52px);
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(28px, 4vw, 52px) max(24px, (100% - var(--container-width)) / 2);
+  background:
+    radial-gradient(ellipse 49% 60% at 50% 17%, #f5fcffed 0%, #ecfaffad 52%, transparent 100%),
+    url("/images/voyhaven-stays-coast.webp") center 57% / cover no-repeat #b9e7fa;
   scroll-margin-block-start: 100px;
+}
+.travelStayHeading {
+  text-align: center;
+  color: #081e39;
+  text-shadow: 0 1px 6px #fff9;
 }
 .travelStayHeading h2 {
   margin: 0;
-  color: var(--color-navy);
+  color: inherit;
   font-size: clamp(1.3rem, 2.25vw, 1.875rem);
   line-height: 1.2;
   font-weight: 750;
@@ -1679,118 +1689,94 @@
   scroll-margin-block-start: 100px;
 }
 .travelStayHeading p {
-  margin: 8px 0 0;
-  max-width: 72ch;
-  color: #536681;
+  margin: 8px auto 0;
+  max-width: min(68%, 84ch);
   font-size: .94rem;
-  line-height: 1.55;
-  text-wrap: pretty;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 .travelStayCategories {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 .travelStayCategories button {
-  --icon: #225ed4;
-  --tile: #edf4ff;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
-  min-height: 74px;
-  padding: 12px 15px;
-  border: 1px solid #e0e7f2;
+  min-height: 106px;
+  padding: 12px 6px;
+  border: 1px solid #fffd;
   border-radius: 16px;
-  background: white;
-  color: #172f50;
-  box-shadow: 0 2px 5px #132e5606;
-  text-align: start;
+  background: linear-gradient(150deg, #ffffffed, #eff8ffb8);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+  color: #0a2546;
+  box-shadow: inset 0 1px 0 #fff9, 0 5px 16px #082a471c;
   font: inherit;
+  text-align: center;
   cursor: pointer;
-  transition: border-color .16s, box-shadow .16s;
+  transition: background-color .16s, box-shadow .16s;
 }
-.travelStayCategories button:nth-child(3),
-.travelStayCategories button:nth-child(6) { --icon: #704ac3; --tile: #f3efff; }
-.travelStayCategories button:nth-child(4),
-.travelStayCategories button:nth-child(7) { --icon: #ad581d; --tile: #fff3e6; }
-.travelStayCategories button:nth-child(5),
-.travelStayCategories button:nth-child(8) { --icon: #087875; --tile: #e4f7f4; }
 .travelStayCategories button > span {
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  color: var(--icon);
-  background: var(--tile);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #173b6710;
 }
 .travelStayCategories button > span svg { width: 23px; height: 23px; stroke-width: 1.8; }
 .travelStayCategories strong {
-  flex: 1;
   min-width: 0;
-  font-size: .94rem;
+  max-width: 100%;
+  font-size: .9rem;
   font-weight: 650;
-  line-height: 1.35;
+  line-height: 1.3;
   hyphens: auto;
   overflow-wrap: anywhere;
 }
-.travelStayArrow { flex: none; color: #8092aa; }
-[dir="rtl"] .travelStayArrow { transform: rotate(180deg); }
+.travelStayArrow { display: none; }
 @media (hover: hover) {
   .travelStayCategories button:enabled:hover {
-    border-color: #92b4ea;
-    box-shadow: 0 4px 14px #17396812;
+    background-color: #fff9;
+    box-shadow: 0 6px 18px #082a4738;
   }
 }
 .travelStayCategories button[aria-pressed="true"] {
-  background: linear-gradient(115deg, #102844, #164585);
-  color: white;
-  border-color: transparent;
-  box-shadow: 0 4px 12px #153c7924;
+  background: #fffffff2;
+  border-color: white;
+  box-shadow: inset 0 0 0 1px #12376255, 0 6px 18px #082a473d;
 }
-.travelStayCategories button[aria-pressed="true"] > span { color: white; background: #ffffff20; }
-.travelStayCategories button[aria-pressed="true"] .travelStayArrow { display: none; }
-.travelStayCategories button[aria-pressed="true"]::after {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 11px;
-  margin: -3px 4px 0 0;
-  border: solid #77efda;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-.travelStayCategories button:focus-visible { outline: 3px solid #2065dc; outline-offset: 3px; }
+.travelStayCategories button[aria-pressed="true"] > span { background: #0b274a; color: white; }
+.travelStayCategories button:focus-visible { outline: 3px solid #08274d; outline-offset: 2px; box-shadow: 0 0 0 6px white; }
 .travelStayCategories button:disabled { cursor: wait; opacity: .65; }
-@media (max-width: 1000px) {
-  .travelStayCategories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1050px) {
+  .travelStayCategories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .travelStayCategories button { min-height: 74px; padding: 8px; gap: 4px; }
+  .travelStayCategories button > span { width: 34px; height: 34px; }
 }
 @media (max-width: 640px) {
-  .travelStayHeading p { font-size: .875rem; line-height: 1.5; }
-  .travelStayCategories { gap: 9px; margin-top: 16px; }
-  .travelStayCategories button { min-height: 62px; padding: 10px; gap: 8px; border-radius: 14px; }
-  .travelStayCategories button > span { width: 34px; height: 34px; border-radius: 10px; }
+  .travelStayDiscovery {
+    padding-inline: 12px;
+    background-image: linear-gradient(#ecf9ffed, #ecf9ffbd 26%, transparent 51%), url("/images/voyhaven-stays-coast.webp");
+    background-position: 28% center;
+  }
+  .travelStayHeading p { max-width: 42ch; font-size: .875rem; }
+  .travelStayCategories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
+  .travelStayCategories button { flex-direction: row; justify-content: flex-start; min-height: 62px; padding: 9px; gap: 8px; border-radius: 14px; text-align: start; }
   .travelStayCategories button > span svg { width: 20px; height: 20px; }
   .travelStayCategories strong { font-size: .84rem; }
-  .travelStayArrow { display: none; }
-}
-@media (max-width: 480px) {
-  .travelStayCategories button { position: relative; }
-  .travelStayCategories button[aria-pressed="true"]::after {
-    position: absolute;
-    inset-block-start: 8px;
-    inset-inline-end: 10px;
-    width: 5px;
-    height: 9px;
-    margin: 0;
-  }
 }
 @media (max-width: 370px) {
   .travelStayCategories button { padding-inline: 7px; gap: 6px; }
-  .travelStayCategories button > span { width: 28px; height: 30px; }
+  .travelStayCategories button > span { width: 28px; height: 28px; }
 }
 
 .travelQuotePending { display: flex; align-items: center; gap: 8px; min-height: 72px; color: var(--color-text-secondary); }

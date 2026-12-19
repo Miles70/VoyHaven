@@ -3,7 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import TravelTracker from "../components/TravelTracker";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
-import { SITE_URL } from "../../seo/model.js";
+import { SITE_URL, organization } from "../../seo/model.js";
 import { appPolicy } from "../../seo/app-policy.js";
 import { useLanguage } from "../i18n/LanguageContext";
 import Seo from "../components/Seo/Seo";
@@ -26,6 +26,9 @@ function MainLayout() {
     <div className="app">
       <TravelTracker />
       {!/^\/travel\/hotels\/[^/]+$/.test(pathname) && <Seo
+        jsonLd={pathname === "/" || pathname === "/travel" || pathname === "/hotels"
+          ? { "@context": "https://schema.org", ...organization }
+          : null}
         title={policy.title}
         description={policy.description}
         path={policy.canonical?.replace(SITE_URL, "") || pathname}

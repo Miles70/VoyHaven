@@ -6,8 +6,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
-import { buildPages, SITE_URL } from '../seo/model.js';
-import { renderDocument, escapeHtml } from '../seo/html.js';
+import { buildPages, SITE_URL, organization } from '../seo/model.js';
+import { renderDocument, escapeHtml, safeJson } from '../seo/html.js';
 const hotels = await Promise.all((await readdir('seo/hotels')).filter(f => f.endsWith('.json')).map(async f => JSON.parse(await readFile(join('seo/hotels', f), 'utf8'))));
 const pages = buildPages(hotels);
 const maxPages = Number(process.env.SEO_MAX_PAGES || 15000);
@@ -39,7 +39,8 @@ try {
  }
  const entry = await readFile('dist/index.html', 'utf8');
  const englishEntry = entry.replace(/<noscript>[\s\S]*?<\/noscript>/, () => information.en['/']);
- await writeFile('dist/index.html', englishEntry);
+ const organizationJson = safeJson({ '@context': 'https://schema.org', ...organization });
+ await writeFile('dist/index.html', englishEntry.replace('</head>', () => `<script type="application/ld+json">${organizationJson}</script></head>`));
  await writeFile('.seo-server/app-shell.html', englishEntry);
  await writeFile('.seo-server/information.json', JSON.stringify(information));
  const xml = value => escapeHtml(value).replaceAll('&#39;', '&apos;');

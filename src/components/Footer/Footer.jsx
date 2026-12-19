@@ -1,3 +1,4 @@
+import { socialLinks } from "../../../shared/social-links.js";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { copy } from "../../../seo/copy.js";
 import { Link } from "react-router-dom";
@@ -66,8 +67,8 @@ function Footer() {
           <p>{siteConfig.description}</p>
 
           <div className="socialLinks" aria-label="VoyHaven social channels">
-            <span aria-label="Facebook"><FaFacebookF /></span>
-            <span aria-label="Instagram"><FaInstagram /></span>
+            <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
+            <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
             <span aria-label="X"><FaXTwitter /></span>
             <span aria-label="YouTube"><FaYoutube /></span>
           </div>

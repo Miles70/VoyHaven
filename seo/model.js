@@ -1,8 +1,16 @@
+import { socialLinks } from '../shared/social-links.js';
 import { homeBookingCopy } from '../shared/home-booking-copy.js';
 import flightInfoTranslations from '../src/i18n/flightInfoTranslations.js';
 import { copy, languages, interpolate } from './copy.js';
 import { destinations, airports, routes } from './destinations.js';
 export const SITE_URL = 'https://voyhaven.com';
+export const organization = {
+ '@type': 'Organization',
+ '@id': SITE_URL + '/#organization',
+ name: 'VoyHaven',
+ url: SITE_URL + '/',
+ sameAs: Object.values(socialLinks),
+};
 export const languagePath = (lang, suffix = '') => `/${lang}${suffix ? `/${suffix}` : ''}`;
 export const routeSlug = route => `${route.from.toLowerCase()}-${route.to.toLowerCase()}`;
 export const eligibleHotel = h => h.published === true && h.source?.provider === 'Nuitee/LiteAPI' && h.source?.environment === 'production' && /^lp[a-z0-9]+$/.test(h.id) && h.name && h.address && h.image && h.source.descriptionHash && !h.deletedAt && languages.every(lang => typeof h.descriptions?.[lang] === 'string' && h.descriptions[lang].trim().length >= 60);
@@ -52,6 +60,10 @@ export function structuredData(page) {
  const url = SITE_URL + page.path;
  const c = copy[page.lang];
  const graph = [{ '@type': 'WebPage', '@id': url, url, name: page.title, description: page.description, inLanguage: page.lang }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: c.home, item: SITE_URL + languagePath(page.lang) }, ...(page.kind === 'home' ? [] : [{ '@type': 'ListItem', position: 2, name: page.title, item: url }])] }];
+ if (page.kind === 'home') {
+  graph[0].publisher = { '@id': organization['@id'] };
+  graph.push(organization);
+ }
  if (page.flightTopics?.length) graph[0].hasPart = page.flightTopics.map(topic => ({
   '@type': 'WebPageElement', '@id': `${url}#${topic.id}`, url: `${url}#${topic.id}`, name: topic.title, description: topic.body, inLanguage: page.lang,
  }));

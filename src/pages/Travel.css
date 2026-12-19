@@ -1667,12 +1667,14 @@
 .travelStayDiscovery {
   box-sizing: border-box;
   width: 100%;
-  padding: clamp(28px, 4vw, 52px) max(24px, (100% - var(--container-width)) / 2);
+  min-height: clamp(410px, 34vw, 540px);
+  padding: clamp(32px, 3vw, 48px) max(24px, (100% - var(--container-width)) / 2) 48px;
   background:
-    radial-gradient(ellipse 49% 60% at 50% 17%, #f5fcffed 0%, #ecfaffad 52%, transparent 100%),
-    url("/images/voyhaven-stays-coast.webp") center 57% / cover no-repeat #b9e7fa;
+    radial-gradient(ellipse 46% 40% at 50% 15%, #f5fcffbf 0%, #ecfaff85 50%, transparent 100%),
+    url("/images/voyhaven-stays-coast.webp") center 64% / cover no-repeat #b9e7fa;
   scroll-margin-block-start: 100px;
 }
+.travelStayDiscovery + .travelDiscoverySection { padding-top: 16px; }
 .travelStayHeading {
   text-align: center;
   color: #081e39;
@@ -1764,13 +1766,13 @@
 }
 @media (max-width: 640px) {
   .travelStayDiscovery {
-    padding-inline: 12px;
-    background-image: linear-gradient(#ecf9ffed, #ecf9ffbd 26%, transparent 51%), url("/images/voyhaven-stays-coast.webp");
-    background-position: 28% center;
+    padding: 24px 12px clamp(110px, 32vw, 140px);
+    background-image: linear-gradient(#ecf9ffde, #ecf9ffb5 23%, transparent 42%), url("/images/voyhaven-stays-coast.webp");
+    background-position: 33% center;
   }
   .travelStayHeading p { max-width: 42ch; font-size: .875rem; }
   .travelStayCategories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 16px; }
-  .travelStayCategories button { flex-direction: row; justify-content: flex-start; min-height: 62px; padding: 9px; gap: 8px; border-radius: 14px; text-align: start; }
+  .travelStayCategories button { flex-direction: row; justify-content: flex-start; min-height: 54px; padding: 8px 9px; gap: 8px; border-radius: 14px; text-align: start; }
   .travelStayCategories button > span svg { width: 20px; height: 20px; }
   .travelStayCategories strong { font-size: .84rem; }
 }

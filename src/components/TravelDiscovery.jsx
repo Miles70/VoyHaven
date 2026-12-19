@@ -66,6 +66,40 @@ export function TravelQuestions() {
   );
 }
 
+const stayDateLabels = {
+  en: ["Check-in", "Check-out"], tr: ["Giriş", "Çıkış"],
+  de: ["Anreise", "Abreise"], fr: ["Arrivée", "Départ"],
+  ru: ["Заезд", "Выезд"], es: ["Entrada", "Salida"],
+  ar: ["تسجيل الوصول", "تسجيل المغادرة"], pt: ["Check-in", "Check-out"],
+  it: ["Arrivo", "Partenza"], zh: ["入住", "退房"],
+  nl: ["Inchecken", "Uitchecken"], nb: ["Innsjekking", "Utsjekking"],
+  sv: ["Incheckning", "Utcheckning"], da: ["Indtjekning", "Udtjekning"],
+  fi: ["Sisäänkirjautuminen", "Uloskirjautuminen"], ja: ["チェックイン", "チェックアウト"],
+  ko: ["체크인", "체크아웃"], pl: ["Zameldowanie", "Wymeldowanie"],
+};
+
+export function HotelDateField({ departure = false, hero = false, onChange, value, ...inputProps }) {
+  const { language } = useLanguage();
+  const label = (stayDateLabels[language] || stayDateLabels.en)[departure ? 1 : 0];
+  const locale = language === "en" ? "en-GB" : language;
+  // A stay date is a calendar day, independent of the guest's time zone.
+  const date = new Date(value + "T00:00:00Z");
+  const display = Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString(locale, {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+  return (
+    <label className={hero ? "travelField" : undefined}>
+      <span>{label}</span>
+      <div className="hotelDateControl">
+        <CalendarDays size={16} aria-hidden="true" />
+        <span aria-hidden="true" dir="auto">{display}</span>
+        <input {...inputProps} lang={locale} type="date" value={value}
+          onChange={event => onChange(event.target.value)} />
+      </div>
+    </label>
+  );
+}
+
 export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange, adults, onAdultsChange, nearby }) {
   const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
@@ -80,14 +114,8 @@ export function HotelResultControls({ filters, onChange, currency, visibleCount,
           <span>{t("travelPage.services.hotels.locationLabel")}</span>
           <input type="search" required={!nearby} placeholder={nearby ? t("travelPage.nearby.title") : undefined} value={destination} onChange={event => onDestinationChange(event.target.value)} />
         </label>
-        <label>
-          <span>{t("travelPage.search.start")}</span>
-          <input type="date" required value={checkin} min={minimumCheckin} onChange={event => onCheckinChange(event.target.value)} />
-        </label>
-        <label>
-          <span>{t("travelPage.search.end")}</span>
-          <input type="date" required value={checkout} min={minimumCheckout} onChange={event => onCheckoutChange(event.target.value)} />
-        </label>
+        <HotelDateField required value={checkin} min={minimumCheckin} onChange={onCheckinChange} />
+        <HotelDateField departure required value={checkout} min={minimumCheckout} onChange={onCheckoutChange} />
         <label>
           <span>{t("travelPage.search.guests")}</span>
           <select value={adults} onChange={event => onAdultsChange(Number(event.target.value))}>

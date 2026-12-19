@@ -3,7 +3,7 @@ import { accommodationTypeIds, normalizeAccommodationType, attachAccommodationTy
 import accommodationTranslations from "../i18n/accommodationTranslations.js";
 import HotelCatalogSearch from '../components/HotelCatalogSearch';
 import { trackTravel } from '../services/analytics';
-import { DestinationDiscovery, HotelResultControls, TravelQuestions } from "../components/TravelDiscovery";
+import { DestinationDiscovery, HotelDateField, HotelResultControls, TravelQuestions } from "../components/TravelDiscovery";
 import { defaultHotelFilters, filterHotelResults, hotelCurrencies, hotelDisplayPhoto } from "../services/hotelDiscovery.js";
 import Flights from "./Flights";
 import CategoryPage from "./CategoryPage";
@@ -1044,37 +1044,24 @@ function Travel({ hotelsOnly = false }) {
                   </div>
                 </label>
 
-                <label className="travelField">
-                  <span>{t("travelPage.search.start")}</span>
-                  <div>
-                    <CalendarDays size={18} />
-                    <input
-                      type="date"
-                      value={checkin}
-                      min={addDays(0)}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        setCheckin(value);
-                        if (checkout <= value) setCheckout("");
-                      }}
-                      disabled={searchState === "loading" || locating}
-                    />
-                  </div>
-                </label>
-
-                <label className="travelField">
-                  <span>{t("travelPage.search.end")}</span>
-                  <div>
-                    <CalendarDays size={18} />
-                    <input
-                      type="date"
-                      value={checkout}
-                      min={minimumCheckout}
-                      onChange={(event) => setCheckout(event.target.value)}
-                      disabled={searchState === "loading" || locating}
-                    />
-                  </div>
-                </label>
+                <HotelDateField
+                  hero
+                  value={checkin}
+                  min={addDays(0)}
+                  onChange={value => {
+                    setCheckin(value);
+                    if (checkout <= value) setCheckout("");
+                  }}
+                  disabled={searchState === "loading" || locating}
+                />
+                <HotelDateField
+                  hero
+                  departure
+                  value={checkout}
+                  min={minimumCheckout}
+                  onChange={setCheckout}
+                  disabled={searchState === "loading" || locating}
+                />
 
                 <label className="travelField">
                   <span>{t("travelPage.search.guests")}</span>

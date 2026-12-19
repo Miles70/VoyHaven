@@ -5,6 +5,11 @@ import { startSeoTestServer } from './seo-test-server.mjs';
 import { markAnalyticsTest } from './analytics-test-context.mjs';
 import { languages, copy } from '../seo/copy.js';
 import { homeBookingCopy } from '../shared/home-booking-copy.js';
+const mobileBookingCopy = {
+ en: 'Compare prices. Book with card or crypto.',
+ tr: 'Fiyatları karşılaştır, kart veya kripto ile rezervasyon yap.',
+ ar: 'قارن الأسعار واحجز بالبطاقة أو بالعملات الرقمية.',
+};
 const server = await startSeoTestServer();
 let browser;
 try {
@@ -40,7 +45,10 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   for (const lang of ['en', 'tr', 'ar']) {
    await page.goto(`${server.base}/?lang=${lang}`);
-   await page.getByText(homeBookingCopy[lang], { exact: true }).filter({ visible: true }).waitFor();
+   const mobile = width <= 640;
+   const intro = page.locator(mobile ? '.travelMobileIntro' : '.travelIntro');
+   const expected = mobile ? mobileBookingCopy[lang] : homeBookingCopy[lang];
+   await intro.getByText(expected, { exact: true }).waitFor({ state: 'visible' });
    assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth > globalThis.innerWidth), false, `Homepage overflow at ${width}px in ${lang}`);
   }
   await page.goto(`${server.base}/tr/travel/hotels/lp55de7`);

@@ -79,3 +79,15 @@ const mobileHeadlines = {
 for (const [language, [mobileSlogan, mobileAccent, mobileDescription]] of Object.entries(mobileHeadlines)) {
   Object.assign(brandTranslations[language], { mobileSlogan, mobileAccent, mobileDescription });
 }
+
+const moreHotels = {
+  en: "Show more hotels", tr: "Daha fazla otel gör", de: "Mehr Hotels anzeigen",
+  fr: "Voir plus d’hôtels", ru: "Показать больше отелей", es: "Ver más hoteles",
+  ar: "عرض المزيد من الفنادق", pt: "Ver mais hotéis", it: "Mostra altri hotel",
+  zh: "查看更多酒店", nl: "Meer hotels bekijken", nb: "Vis flere hoteller",
+  sv: "Visa fler hotell", da: "Vis flere hoteller", fi: "Näytä lisää hotelleja",
+  ja: "ホテルをもっと見る", ko: "호텔 더 보기", pl: "Pokaż więcej hoteli",
+};
+for (const [language, label] of Object.entries(moreHotels)) {
+  brandTranslations[language].moreHotels = label;
+}

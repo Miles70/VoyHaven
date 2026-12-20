@@ -6,6 +6,7 @@ import { finalizeBooking, bookingPayload } from "../services/finalizeBooking.js"
 import { optionalCustomer } from "../middleware/customerAuth.js";
 import { requireHotelBookingStay } from "../services/bookingStay.js";
 import { readTravelMargin } from "../services/travelAdminSettings.js";
+import { TravelAnalytics } from "../models/TravelAnalytics.js";
 import { HotelVideoIndex } from "../models/HotelVideoIndex.js";
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
@@ -277,6 +278,28 @@ hotelsRouter.get("/video-showcase", async (request, response, next) => {
   }
 });
 
+// Only publish relative demand for known catalog cities, never raw searches.
+let demandCache;
+const cityKey = city => String(city || "").trim().toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+async function popularShowcaseCities(hotels) {
+  if (!demandCache || demandCache.expires <= Date.now()) {
+    const scores = TravelAnalytics.aggregate([
+      { $match: { type: "hotel_search", trafficType: "visitor",
+        createdAt: { $gte: new Date(Date.now() - 30 * 86400000) },
+        "details.destination": { $type: "string" } } },
+      { $group: { _id: { city: { $toLower: "$details.destination" }, visitor: "$visitorId" } } },
+      { $group: { _id: "$_id.city", visitors: { $sum: 1 } } },
+      { $match: { visitors: { $gte: 5 } } },
+      { $sort: { visitors: -1 } }, { $limit: 100 },
+    ]).option({ maxTimeMS: 800 }).exec().catch(() => []);
+    demandCache = { scores, expires: Date.now() + 3600000 };
+  }
+  const rows = await demandCache.scores;
+  const known = new Set(hotels.map(h => cityKey(h.cityName)).filter(Boolean));
+  const matches = rows.filter(row => known.has(cityKey(row._id)));
+  return Object.fromEntries(matches.map(row => [cityKey(row._id), row.visitors / matches[0].visitors]));
+}
+
 hotelsRouter.get("/showcase-index", async (request, response, next) => {
   try {
     const limit = boundedInteger(request.query.limit, 80, 1, 120);
@@ -285,6 +308,7 @@ hotelsRouter.get("/showcase-index", async (request, response, next) => {
 
     response.set("Cache-Control", "no-cache");
     response.json({
+      popularCities: await popularShowcaseCities(hotels),
       excludedHotelIds: hidden.map((hotel) => hotel.hotelId),
       hotels: hotels.map((hotel) => ({
         hotelId: hotel.hotelId,

@@ -1,3 +1,4 @@
+import { FIRST_PAGE, MORE, countryCode, dailyCities, rankShowcase, recentCity } from "../services/showcase.js";
 import { findAvailableHotelPage } from "../services/availableHotelPage.js";
 import { accommodationTypeIds, normalizeAccommodationType, attachAccommodationTypes } from "../../shared/accommodationTypes.js";
 import accommodationTranslations from "../i18n/accommodationTranslations.js";
@@ -65,7 +66,7 @@ const stayCategories = [
   { id: "206", icon: Palmtree },
 ];
 const hotelSorts = ["recommended", "priceAsc", "priceDesc", "rating"];
-const SHOWCASE_LIMIT = 21;
+
 // Replace The Marmara Antalya with a verified video hotel from the same country.
 const SHOWCASE_REPLACED_HOTEL_ID = "lp3917c";
 const SHOWCASE_VIDEO_REPLACEMENT = {
@@ -74,7 +75,7 @@ const SHOWCASE_VIDEO_REPLACEMENT = {
   countryCode: "TR",
   videoUrl: "https://nuitee-static-content.s3.us-east-1.amazonaws.com/videos/lp77b4b.mp4",
 };
-// Keep the selected international video hotels first, alternating destinations.
+// Reviewed videos remain candidates, without fixed positions.
 const SHOWCASE_FEATURED_VIDEOS = [
   ["lp34e82", "Patong Beach", "TH"],
   ["lp42f57", "Dubai", "AE"],
@@ -92,15 +93,7 @@ const SHOWCASE_FEATURED_VIDEOS = [
   countryCode,
   videoUrl: `https://nuitee-static-content.s3.us-east-1.amazonaws.com/videos/${hotelId}.mp4`,
 }));
-// Nuitee availability can vary from one request to the next. Scan a wider
-// catalog window, then keep previously found live offers while new results
-// replenish the showcase. This prevents the 5★ shelf from jumping from 20
-// cards down to 11–14 during a background refresh.
-const SHOWCASE_SCAN_BATCH = 100;
-const SHOWCASE_MAX_BATCHES = 5;
 const SHOWCASE_REFRESH_MS = 10 * 60 * 1000;
-const DEFAULT_SHOWCASE_CITY = "Antalya";
-const DEFAULT_SHOWCASE_FALLBACK_CITIES = ["Belek", "Side", "Kemer", "Alanya"];
 
 function addDays(days, value) {
   const date = value ? new Date(`${value}T12:00:00`) : new Date();
@@ -228,11 +221,6 @@ function buildResults(rateResponse) {
     );
 }
 
-function isFiveStarHotel(hotel) {
-  const stars = Number.parseFloat(String(hotel?.stars ?? "").replace(/[^\d.]/g, ""));
-  return Number.isFinite(stars) && stars >= 5;
-}
-
 function countryFlagImage(countryCode) {
   const code = String(countryCode || "").trim().toLowerCase();
   return /^[a-z]{2}$/.test(code)
@@ -251,63 +239,9 @@ function countryName(countryCode, language) {
   }
 }
 
-function diversifyShowcaseHotels(hotels, limit) {
-  const unique = [];
-  const seen = new Set();
-
-  for (const hotel of hotels) {
-    if (!hotel?.hotelId || seen.has(hotel.hotelId)) continue;
-    seen.add(hotel.hotelId);
-    unique.push(hotel);
-  }
-
-  const output = [];
-  const outputIds = new Set();
-
-  for (const featured of SHOWCASE_FEATURED_VIDEOS) {
-    const hotel = unique.find((candidate) => candidate.hotelId === featured.hotelId);
-    if (!hotel || output.length >= limit) continue;
-    output.push(hotel);
-    outputIds.add(hotel.hotelId);
-  }
-
-  const takeRoundRobin = (items) => {
-    const groups = new Map();
-
-    for (const hotel of items) {
-      const country =
-        hotel.showcaseCountryCode ||
-        hotel.countryCode ||
-        hotel.country_code ||
-        "GLOBAL";
-
-      if (!groups.has(country)) groups.set(country, []);
-      groups.get(country).push(hotel);
-    }
-
-    while (groups.size && output.length < limit) {
-      for (const [country, group] of [...groups.entries()]) {
-        const hotel = group.shift();
-
-        if (hotel && !outputIds.has(hotel.hotelId)) {
-          outputIds.add(hotel.hotelId);
-          output.push(hotel);
-        }
-
-        if (!group.length) groups.delete(country);
-        if (output.length >= limit) break;
-      }
-    }
-  };
-
-  takeRoundRobin(unique.filter((hotel) => hotel.videoUrl));
-  takeRoundRobin(unique.filter((hotel) => !hotel.videoUrl));
-
-  return output.slice(0, limit);
-}
-
 function ShowcaseHotelMedia({ hotel, to, ariaLabel, starLabel, language }) {
   const videoRef = useRef(null);
+  const [flagFailed, setFlagFailed] = useState(false);
 
   const playVideo = () => {
     if (!hotel.videoUrl || !videoRef.current) return;
@@ -356,14 +290,15 @@ function ShowcaseHotelMedia({ hotel, to, ariaLabel, starLabel, language }) {
       <span className="travelHotelMediaOverlay" aria-hidden="true">
 
         <span className="travelCountryBadge">
-          {countryFlagImage(hotel.showcaseCountryCode) ? (
+          {!flagFailed ? (
             <img
               className="travelCountryFlag"
+              onError={() => setFlagFailed(true)}
               src={countryFlagImage(hotel.showcaseCountryCode)}
               alt=""
               loading="lazy"
             />
-          ) : null}
+          ) : <span>{Array.from(hotel.showcaseCountryCode, c => String.fromCodePoint(c.charCodeAt(0) + 127397)).join("")}</span>}
           <span className="travelCountryName">
             {countryName(hotel.showcaseCountryCode, language)}
           </span>
@@ -383,6 +318,9 @@ function Travel({ hotelsOnly = false }) {
   const travelVideoRef = useRef(null);
   const showcaseRefreshingRef = useRef(null);
   const lastShowcaseRequest = useRef(0);
+  const showcasePool = useRef(null);
+  const [showcaseLimit, setShowcaseLimit] = useState(FIRST_PAGE);
+  const [hasMoreShowcase, setHasMoreShowcase] = useState(false);
   const [activeService, setActiveService] = useState("hotels");
   const [cityName, setCityName] = useState(
     () => homeSearchParams.get("cityName") || "",
@@ -488,7 +426,7 @@ function Travel({ hotelsOnly = false }) {
   });
   useEffect(() => { runInitialSearch(); }, []);
 
-  const refreshShowcaseHotels = useEffectEvent(options => loadFiveStarShowcase(options));
+  const refreshShowcaseHotels = useEffectEvent(options => loadShowcase(options));
   useEffect(() => {
     refreshShowcaseHotels();
 
@@ -512,190 +450,117 @@ function Travel({ hotelsOnly = false }) {
     };
   }, [checkin, checkout, adults]);
 
-  async function loadFiveStarShowcase({ silent = false } = {}) {
+  async function loadShowcase({ silent = false, more = false } = {}) {
     if (showcaseRefreshingRef.current) return;
-
     if (silent && Date.now() - lastShowcaseRequest.current < SHOWCASE_REFRESH_MS) return;
-    lastShowcaseRequest.current = Date.now();
+    const target = more ? showcaseLimit + MORE : silent ? showcaseLimit : FIRST_PAGE;
+    if (!more) lastShowcaseRequest.current = Date.now();
+    if (!silent && !more) {
+      setShowcaseLimit(FIRST_PAGE);
+      setShowcaseHotels([]);
+      setHasMoreShowcase(false);
+      showcasePool.current = null;
+    }
+    if (!checkin || !checkout || checkout <= checkin) {
+      setShowcaseState("idle");
+      return;
+    }
     const request = {};
     showcaseRefreshingRef.current = request;
     const active = () => showcaseRefreshingRef.current === request;
-    const requestedCity = DEFAULT_SHOWCASE_CITY;
-    const showcaseCities = [
-      DEFAULT_SHOWCASE_CITY,
-      ...DEFAULT_SHOWCASE_FALLBACK_CITIES,
-    ];
-
     setShowcaseState("loading");
-    setShowcaseHotels([]);
-
     setShowcaseError("");
-
     try {
-      const collected = [];
-      const knownIds = new Set([SHOWCASE_REPLACED_HOTEL_ID]);
-
-      const publishCollectedHotels = () => {
-        if (!active()) return;
-
-        setShowcaseHotels(
-          diversifyShowcaseHotels(
-            collected,
-            SHOWCASE_LIMIT,
-          ),
-        );
+      const previous = more ? showcasePool.current : null;
+      let pool = previous && {
+        ...previous, cities: [...previous.cities], checked: new Set(previous.checked),
+        candidates: new Map(previous.candidates), ranked: [...previous.ranked],
       };
-
-      let indexError;
-      try {
-        const indexedResponse = await listIndexedShowcaseHotels(60);
-        for (const hotelId of indexedResponse?.excludedHotelIds || []) knownIds.add(hotelId);
-        const indexedHotels = Array.isArray(indexedResponse?.hotels)
-          ? indexedResponse.hotels
-          : [];
+      if (!pool) {
+        const index = await listIndexedShowcaseHotels(80);
         if (!active()) return;
-        setIndexedShowcase(diversifyShowcaseHotels(indexedHotels.filter(hotel => hotel?.hotelId && !knownIds.has(hotel.hotelId) && isFiveStarHotel(hotel)).map(hotel => ({
-          hotelId: hotel.hotelId, name: hotel.name, videoUrl: hotel.videoUrl,
-          showcaseCity: hotel.cityName,
-          showcaseCountryCode: hotel.countryCode,
-          main_photo: hotelDisplayPhoto(hotel.hotelId, hotel.mainPhoto),
-        })), SHOWCASE_LIMIT));
-        const indexedById = new Map(
-          indexedHotels
-            .filter((hotel) => hotel?.hotelId && hotel.hotelId !== SHOWCASE_REPLACED_HOTEL_ID)
-            .map((hotel) => [hotel.hotelId, hotel]),
-        );
-        indexedById.set(SHOWCASE_VIDEO_REPLACEMENT.hotelId, {
-          ...indexedById.get(SHOWCASE_VIDEO_REPLACEMENT.hotelId),
-          ...SHOWCASE_VIDEO_REPLACEMENT,
+        const excluded = new Set([SHOWCASE_REPLACED_HOTEL_ID, ...(index.excludedHotelIds || [])]);
+        const candidates = new Map();
+        for (const item of index.hotels || []) {
+          if (item.hotelId && !excluded.has(item.hotelId)) candidates.set(item.hotelId, item);
+        }
+        const preview = [...candidates.values()].map(item => ({
+          hotelId: item.hotelId, name: item.name, stars: Number(item.stars),
+          videoUrl: item.videoUrl, main_photo: hotelDisplayPhoto(item.hotelId, item.mainPhoto),
+          showcaseCity: item.cityName, showcaseCountryCode: countryCode(item.countryCode),
+        })).filter(h => h.showcaseCountryCode && h.stars >= 3 && h.stars <= 5);
+        setIndexedShowcase(preview);
+        for (const item of [SHOWCASE_VIDEO_REPLACEMENT, ...SHOWCASE_FEATURED_VIDEOS]) {
+          if (!excluded.has(item.hotelId)) candidates.set(item.hotelId, { ...candidates.get(item.hotelId), ...item });
+        }
+        const now = Date.now();
+        const preference = recentCity();
+        pool = {
+          excluded, candidates, now, preference, popular: index.popularCities,
+          cities: dailyCities(Math.floor(now / 86400000), preference),
+          checked: new Set(), ranked: [], first: true,
+        };
+      }
+      // Fetch city catalogs together, then quote a single batch of at most 200 IDs.
+      // Later pages consume the existing pool first so earlier cards never move.
+      let failed;
+      while (pool.ranked.length < target && pool.cities.length) {
+        const cities = pool.cities.splice(0, 3);
+        const catalogs = await Promise.allSettled(cities.map(([cityName, code]) =>
+          listHotels({ cityName, countryCode: code, limit: 100, offset: 0 })));
+        if (!active()) return;
+        const ids = pool.first ? [...pool.candidates.keys()].slice(0, 95) : [];
+        const perCity = pool.first ? 35 : 65;
+        const indexedIds = new Set(ids);
+        pool.first = false;
+        catalogs.forEach((result, i) => {
+          if (result.status === "rejected") { failed = result.reason; return; }
+          const [cityName, code] = cities[i];
+          const catalog = result.value;
+          const details = new Map((Array.isArray(catalog.data) ? catalog.data : []).map(h => [h.id, h]));
+          const raw = catalog.hotelIds;
+          const catalogIds = Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(",") : [...details.keys()];
+          const available = [...new Set(catalogIds)].filter(id => id && !pool.excluded.has(id) && !pool.candidates.has(id));
+          const offset = available.length ? Math.floor(pool.now / 86400000) % available.length : 0;
+          for (const id of [...available.slice(offset), ...available.slice(0, offset)].slice(0, perCity)) {
+            const entry = details.get(id);
+            pool.candidates.set(id, { cityName, countryCode: code, mainPhoto: entry?.main_photo, stars: entry?.stars, name: entry?.name });
+            ids.push(id);
+          }
         });
-        for (const featured of SHOWCASE_FEATURED_VIDEOS) {
-          indexedById.set(featured.hotelId, {
-            ...indexedById.get(featured.hotelId),
-            ...featured,
-          });
-        }
-        const indexedHotelIds = [...indexedById.keys()];
-
-        if (indexedHotelIds.length) {
-          const indexedRates = await searchHotelRates({
-            hotelIds: indexedHotelIds,
-            checkin,
-            checkout,
-            adults,
-          });
-
-          for (const hotel of buildResults(indexedRates)) {
-            const indexedHotel = indexedById.get(hotel.hotelId);
-
-            if (
-              !indexedHotel ||
-              !isFiveStarHotel(hotel) ||
-              knownIds.has(hotel.hotelId)
-            ) {
-              continue;
-            }
-
-            knownIds.add(hotel.hotelId);
-            collected.push({
-              ...hotel,
-              main_photo: hotelDisplayPhoto(
-                hotel.hotelId,
-                hotel.hotelId === "lp22e91"
-                  ? "https://static.cupid.travel/hotels/527859140.jpg"
-                  : (indexedHotel.mainPhoto || hotel.main_photo || ""),
-              ),
-              videoUrl: indexedHotel.videoUrl || hotel.videoUrl || "",
-              showcaseCheckin: checkin,
-              showcaseCheckout: checkout,
-              showcaseAdults: adults,
-              showcaseCity:
-                indexedHotel.cityName ||
-                hotel.city_name ||
-                "Global",
-              showcaseCountryCode:
-                indexedHotel.countryCode ||
-                hotel.countryCode ||
-                hotel.country_code ||
-                "",
-            });
-          }
-
-          publishCollectedHotels();
-        }
-      } catch (error) {
-        indexError = error;
-        // The global index is optional. The fallback below keeps the page usable.
-      }
-
-      for (const showcaseCity of showcaseCities) {
+        if (!ids.length) continue;
+        const rates = await searchHotelRates({ hotelIds: ids, checkin, checkout, adults });
         if (!active()) return;
-        if (collected.length >= SHOWCASE_LIMIT) break;
-
-        let offset = 0;
-        let total = Number.POSITIVE_INFINITY;
-
-        const maxBatchesForCity =
-          showcaseCity === requestedCity ? SHOWCASE_MAX_BATCHES : 1;
-
-        for (
-          let batch = 0;
-          batch < maxBatchesForCity &&
-          collected.length < SHOWCASE_LIMIT &&
-          offset < total;
-          batch += 1
-        ) {
-          const catalog = await listHotels({
-            countryCode: "TR",
-            cityName: showcaseCity,
-            limit: SHOWCASE_SCAN_BATCH,
-            offset,
+        const batch = [];
+        for (const hotel of buildResults(rates)) {
+          const meta = pool.candidates.get(hotel.hotelId);
+          if (!meta || pool.checked.has(hotel.hotelId)) continue;
+          const stars = Number(hotel.stars ?? meta.stars);
+          const code = countryCode(hotel.countryCode, hotel.country_code, hotel.country, meta.countryCode);
+          if (!code || !(stars >= 3 && stars <= 5) || !(hotel.name || meta.name)) continue;
+          pool.checked.add(hotel.hotelId);
+          batch.push({
+            ...hotel, stars, indexed: indexedIds.has(hotel.hotelId), name: hotel.name || meta.name,
+            main_photo: hotelDisplayPhoto(hotel.hotelId, hotel.hotelId === "lp22e91"
+              ? "https://static.cupid.travel/hotels/527859140.jpg" : (meta.mainPhoto || hotel.main_photo || "")),
+            videoUrl: meta.videoUrl || hotel.videoUrl || "",
+            showcaseCity: hotel.city_name || meta.cityName, showcaseCountryCode: code,
+            showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
           });
-
-          const hotelIds = (catalog?.hotelIds || []).slice(0, SHOWCASE_SCAN_BATCH);
-          total = Number(catalog?.total || offset + hotelIds.length);
-
-          if (!hotelIds.length) break;
-
-          const rateResponse = await searchHotelRates({
-            hotelIds,
-            checkin,
-            checkout,
-            adults,
-          });
-
-          for (const hotel of buildResults(rateResponse)) {
-            if (!isFiveStarHotel(hotel) || knownIds.has(hotel.hotelId)) continue;
-
-            knownIds.add(hotel.hotelId);
-            collected.push({
-              ...hotel,
-              showcaseCheckin: checkin,
-              showcaseCheckout: checkout,
-              showcaseAdults: adults,
-              showcaseCity,
-              showcaseCountryCode: "TR",
-            });
-
-            if (collected.length >= SHOWCASE_LIMIT) break;
-          }
-
-          // Video metadata is taken only from the existing rates payload.
-          // No per-hotel detail requests are fired from the showcase.
-          publishCollectedHotels();
-          offset += hotelIds.length;
         }
+        pool.ranked.push(...rankShowcase(batch, pool.now, pool.preference, pool.popular));
+        if (!silent && !more && pool.ranked.length && pool.ranked.length < target) setShowcaseHotels([...pool.ranked]);
       }
-
-      if (!collected.length && indexError) throw indexError;
-      publishCollectedHotels();
-      if (active()) setShowcaseState("success");
+      if (pool.ranked.length < target && failed && (more || !pool.ranked.length)) throw failed;
+      setShowcaseHotels(pool.ranked);
+      showcasePool.current = pool;
+      setShowcaseLimit(target);
+      setHasMoreShowcase(pool.ranked.length > target || pool.cities.length > 0);
+      setShowcaseState("success");
     } catch (error) {
       if (active()) {
         setShowcaseState("error");
-        setShowcaseError(
-          customerHotelError(error, "travelPage.runtime.serviceUnavailable"),
-        );
+        setShowcaseError(customerHotelError(error, "travelPage.runtime.serviceUnavailable"));
       }
     } finally {
       if (active()) showcaseRefreshingRef.current = null;
@@ -750,6 +615,7 @@ function Travel({ hotelsOnly = false }) {
 
       completedSearch.current = { ...location, ...catalog.location, checkin, checkout, adults };
       setResultSelection(completedSearch.current);
+      if (availableHotels.length && location.latitude === undefined) recentCity(catalog.location?.cityName || availableHotels[0].city_name);
       setResults(availableHotels);
       setCatalogOffset(nextOffset);
       setHasMoreHotels(hasMore);
@@ -888,7 +754,7 @@ function Travel({ hotelsOnly = false }) {
   }
 
   const currentShowcase = showcaseHotels.filter(hotel => hotel.showcaseCheckin === checkin && hotel.showcaseCheckout === checkout && hotel.showcaseAdults === adults);
-  const showcaseCards = currentShowcase.length ? currentShowcase : indexedShowcase.map(hotel => ({
+  const showcaseCards = currentShowcase.length ? currentShowcase.slice(0, showcaseLimit) : indexedShowcase.slice(0, FIRST_PAGE).map(hotel => ({
     ...hotel, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
   }));
 
@@ -1391,8 +1257,8 @@ function Travel({ hotelsOnly = false }) {
                   <ShowcaseHotelMedia
                     hotel={hotel}
                     to={hotelDetailsUrl(hotel)}
-                    ariaLabel={`${hotel.name || t("travelPage.runtime.hotelFallback")} ${t("travelPage.runtime.detailsAria")}`}
-                    starLabel={`5 ${t("travelPage.runtime.stars")}`}
+                    ariaLabel={`${hotel.name || t("travelPage.runtime.hotelFallback")} ${countryName(hotel.showcaseCountryCode, language)} ${t("travelPage.runtime.detailsAria")}`}
+                    starLabel={`${hotel.stars} ${t("travelPage.runtime.stars")}`}
                     language={language}
                   />
 
@@ -1476,6 +1342,17 @@ function Travel({ hotelsOnly = false }) {
                 </article>
               ))}
             </div>
+          )}
+          {hasMoreShowcase && (
+            <button
+              type="button"
+              className="travelLoadMoreButton travelShowcaseMore"
+              disabled={showcaseState === "loading"}
+              onClick={() => loadShowcase({ more: true })}
+            >
+              {showcaseState === "loading" ? <><LoaderCircle className="travelSpin" size={17} />{t("travelPage.runtime.loadingMore")}</>
+                : <>{t("brand.moreHotels")} <ArrowRight size={17} /></>}
+            </button>
           )}
         </div>
       </section>

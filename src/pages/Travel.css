@@ -804,6 +804,12 @@
   white-space: nowrap;
 }
 
+.travelShowcaseGrid .travelCountryName {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
 .travelHotelBody {
   flex: 1;
   padding: 22px;

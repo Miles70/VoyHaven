@@ -41,3 +41,17 @@
   .vhDealImage { transition:transform .6s ease }
   .vhDeal:hover .vhDealImage { transform:scale(1.055) }
 }
+
+.vhPhotoCount { position:absolute; inset-inline-end:18px; top:18px; padding:6px 12px; color:white; background:#071c35cb; border-radius:32px; font-weight:700 }
+@media (prefers-reduced-motion:no-preference) {
+  .vhDeal .vhDealFrame { animation:vhPhotoIn .7s ease-out both }
+  @keyframes vhPhotoIn { from { opacity:0; transform:scale(1.04) } to { opacity:1; transform:scale(1) } }
+}
+@media (min-width:800px) {
+  .vhDeals .vhDealTrack[data-count="1"] .vhDeal { min-height:320px; align-items:center; background:#112d46 }
+  .vhDealTrack[data-count="1"] .vhDealImage { width:62%; inset-inline-start:auto; inset-inline-end:0 }
+  .vhDealTrack[data-count="1"] .vhDeal::after { background:linear-gradient(90deg,#112d46 38%,transparent 65%) }
+  .vhDealTrack[data-count="1"]:dir(rtl) .vhDeal::after { background:linear-gradient(270deg,#112d46 38%,transparent 65%) }
+  .vhDealTrack[data-count="1"] .vhDealInfo { width:40%; padding:66px 26px 24px }
+  .vhDealTrack[data-count="1"] h3 { -webkit-line-clamp:4; font-size:1.5rem }
+}

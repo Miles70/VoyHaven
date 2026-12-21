@@ -11,9 +11,13 @@ try {
   await markAnalyticsTest(context,{fixture:true});
   await context.addInitScript(()=>Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(success){success({coords:{latitude:36.9,longitude:30.7}});}}}));
   await context.route('**/*',r=>new URL(r.request().url()).origin===server.base?r.continue():r.abort());
+  let singleDeal=false;
   const calls=[];const rateCalls=[];const types=new Map();
   await context.route('**/api/**',async r=>{
     const url=new URL(r.request().url());let payload={data:[],hotels:[]};
+    if(singleDeal && url.pathname==='/api/hotels/lp77b4b') {
+      return r.fulfill({json:{data:{hotelImages:[{urlHd:'https://fixture.test/second.jpg'}]}}});
+    }
     if(url.pathname==='/api/hotels'&&(url.searchParams.has('destination')||url.searchParams.has('latitude'))){
       calls.push(url);
       if (url.searchParams.get('destination') === 'Emptyville') { await r.fulfill({json:{hotelIds:'',total:0,data:[]}}); return; }
@@ -32,7 +36,7 @@ try {
           data:hit?[{hotelId:'smart',roomTypes:[{offerId:'pool-rate',suggestedSellingPrice:{amount:99,currency:'USD'}}]}]:[]}});
       }
       if (body.hotelIds[0]?.startsWith('lp')) {
-        const ids=body.hotelIds.slice(0,5);
+        const ids=body.hotelIds.slice(0,singleDeal ? 1 : 5);
         return r.fulfill({json:{
           hotels:ids.map(id=>({id,name:'Special '+id,stars:4,main_photo:'/fixture.jpg'})),
           data:ids.map((id,i)=>({hotelId:id,roomTypes:[{offerId:'special-'+id,
@@ -252,6 +256,24 @@ try {
     await page.getByRole('button',{name:'Oynat',exact:true}).waitFor();
     await page.getByRole('button',{name:'Sonraki',exact:true}).click();
     assert.equal(await page.evaluate(()=>globalThis.document.documentElement.scrollWidth<=globalThis.innerWidth),true);
+    singleDeal=true;
+    await page.goto(`${server.base}/?lang=tr`);
+    await page.mouse.move(1,1);
+    await rail.waitFor({timeout:8000});
+    await rail.scrollIntoViewIfNeeded();
+    assert.equal(await rail.locator('a').count(),1);
+    await page.waitForFunction(()=>globalThis.document.querySelector('.vhPhotoCount')?.textContent==='2 / 2',null,{timeout:13000});
+    assert.equal(await rail.locator('b').first().innerText(),'−20%');
+    const preference=page.locator('.travelSearchCard .heroPreference input');
+    await destination.fill('Lisbon');
+    await preference.fill('pool');
+    await page.locator('.travelSearchCard .travelSearchButton').click();
+    await results.getByText('Pool Hotel',{exact:true}).first().waitFor({timeout:7000});
+    assert.equal(await results.locator('.smartStay input').inputValue(),'pool');
+    await results.locator('.smartStay button').click();
+    assert.equal(await preference.inputValue(),'');
+    assert.equal(await results.locator('.travelHotelCard').count(),3);
+    singleDeal=false;
     console.log(`Passed ${width}px: type request, URL, metadata, pagination, nearby, both price orders and reset.`);
   }
   assert.deepEqual(errors,[]);console.log('All 18 languages render without overflow or runtime errors.');

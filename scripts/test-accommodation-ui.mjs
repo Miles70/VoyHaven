@@ -31,9 +31,18 @@ try {
         return r.fulfill({json:{smartSearch:true, hotels:[{id:'smart',name:'Pool Hotel'}],
           data:hit?[{hotelId:'smart',roomTypes:[{offerId:'pool-rate',suggestedSellingPrice:{amount:99,currency:'USD'}}]}]:[]}});
       }
+      if (body.hotelIds[0]?.startsWith('lp')) {
+        const ids=body.hotelIds.slice(0,5);
+        return r.fulfill({json:{
+          hotels:ids.map(id=>({id,name:'Special '+id,stars:4,main_photo:'/fixture.jpg'})),
+          data:ids.map((id,i)=>({hotelId:id,roomTypes:[{offerId:'special-'+id,
+            suggestedSellingPrice:{amount:80+i,currency:'USD'},
+            promotion:{percent:20-i,original:100},rates:[]}]}))
+        }});
+      }
       rateCalls.push(body);
       const hostelPrices = body.occupancies[0].adults === 1 ? [27.32, 31, 36] : [48.44, 51, 56];
-      payload={data:body.hotelIds.map((id,i)=>({hotelId:id,roomTypes:[{offerId:`offer-${id}`,suggestedSellingPrice:{amount:(id.startsWith('bangkok-203-') ? hostelPrices : [100,9,35])[i],currency:'USD'},rates:[]}]})),hotels:body.hotelIds.map(id=>({id,name:`Fixture ${id}`,stars:4,rating:8.5}))};
+      payload={data:body.hotelIds.map((id,i)=>({hotelId:id,roomTypes:[{offerId:`offer-${id}`,...(i===0?{promotion:{original:125,percent:20}}:{}),suggestedSellingPrice:{amount:(id.startsWith('bangkok-203-') ? hostelPrices : [100,9,35])[i],currency:'USD'},rates:[]}]})),hotels:body.hotelIds.map(id=>({id,name:`Fixture ${id}`,stars:4,rating:8.5}))};
     }
     await r.fulfill({json:payload});
   });
@@ -224,6 +233,25 @@ try {
       assert.equal(await results.locator('.travelLoadMoreButton').count(),1);
       assert.equal(await page.evaluate(()=>globalThis.document.documentElement.scrollWidth<=globalThis.innerWidth),true);
     }
+    await results.locator('.travelFilterToggle').click();
+    await results.locator('.vhDealOnly input').check();
+    assert.equal(await results.locator('.travelHotelCard').count(),1);
+    assert.equal(await results.locator('.vhSavings b').innerText(),'−20%');
+    await results.locator('.travelFilterActions button').click();
+    assert.equal(await results.locator('.travelHotelCard').count(),3);
+    await page.goto(`${server.base}/?lang=tr`);
+    const rail=page.locator('.vhDealTrack');
+    await rail.waitFor({timeout:8000});
+    await rail.scrollIntoViewIfNeeded();
+    await page.mouse.move(1,1);
+    assert.equal(await rail.locator('a').count(),5);
+    assert.equal(await rail.locator('b').first().innerText(),'−20%');
+    assert.equal(await page.locator('.travelShowcaseGrid .travelHotelCard').count(),5);
+    await page.waitForFunction(()=>Math.abs(globalThis.document.querySelector('.vhDealTrack').scrollLeft)>10,null,{timeout:12000});
+    await page.getByRole('button',{name:'Duraklat',exact:true}).click();
+    await page.getByRole('button',{name:'Oynat',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Sonraki',exact:true}).click();
+    assert.equal(await page.evaluate(()=>globalThis.document.documentElement.scrollWidth<=globalThis.innerWidth),true);
     console.log(`Passed ${width}px: type request, URL, metadata, pagination, nearby, both price orders and reset.`);
   }
   assert.deepEqual(errors,[]);console.log('All 18 languages render without overflow or runtime errors.');

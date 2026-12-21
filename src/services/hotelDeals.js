@@ -1,3 +1,11 @@
+// Properties with previously observed discounts. Membership never implies a
+// current promotion: reprice the stay and check the exact offer every time.
+export const dealCandidates = [
+  "lp397a8", "lp2ef23", // Lisbon
+  "lpcbb0d", "lp55362", "lp51dc2", // Porto
+  "lp34306", "lp64ca6", "lp3f728", "lp6557815a", "lp2a152", "lp82bd5", "lp1e919", // Rio
+];
+
 export function discountedHotel(hotel) {
   const offers = (hotel.offers || [hotel.offer]).filter(offer => offer?.promotion &&
     offer.promotion.original > offer.suggestedSellingPrice?.amount && offer.promotion.percent > 0);

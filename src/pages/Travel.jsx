@@ -1,5 +1,5 @@
 import HotelDeals from "../components/HotelDeals.jsx";
-import { showcaseDeals } from "../services/hotelDeals.js";
+import { dealCandidates, showcaseDeals } from "../services/hotelDeals.js";
 import SmartStaySearch, { HeroPreference } from "../components/SmartStaySearch.jsx";
 import { FIRST_PAGE, MORE, countryCode, dailyCities, rankShowcase, recentCity } from "../services/showcase.js";
 import { findAvailableHotelPage } from "../services/availableHotelPage.js";
@@ -323,6 +323,7 @@ function Travel({ hotelsOnly = false }) {
   const showcaseRefreshingRef = useRef(null);
   const lastShowcaseRequest = useRef(0);
   const showcasePool = useRef(null);
+  const dealRequest = useRef(null);
   const [showcaseLimit, setShowcaseLimit] = useState(FIRST_PAGE);
   const [hasMoreShowcase, setHasMoreShowcase] = useState(false);
   const [activeService, setActiveService] = useState("hotels");
@@ -344,6 +345,7 @@ function Travel({ hotelsOnly = false }) {
   const [searchSort, setSearchSort] = useState(() => hotelSorts.includes(homeSearchParams.get("sort")) ? homeSearchParams.get("sort") : "recommended");
   const [resultFilters, setResultFilters] = useState({ ...defaultHotelFilters, sort: searchSort });
   const [indexedShowcase, setIndexedShowcase] = useState([]);
+  const [quotedDeals, setQuotedDeals] = useState([]);
   const [showcaseHotels, setShowcaseHotels] = useState([]);
   const [showcaseState, setShowcaseState] = useState("idle");
   const [showcaseError, setShowcaseError] = useState("");
@@ -357,6 +359,7 @@ function Travel({ hotelsOnly = false }) {
   const [nearbyCoordinates, setNearbyCoordinates] = useState(null);
   const [nearbyRadius, setNearbyRadius] = useState(10000);
   const [locating, setLocating] = useState(false);
+  const [smart, setSmart] = useState(null);
   const [searchState, setSearchState] = useState("idle");
   useEffect(() => {
     if (!["success", "error", "choosing"].includes(searchState) || !scrollToNearbyResults.current) return;
@@ -364,12 +367,12 @@ function Travel({ hotelsOnly = false }) {
     const frame = requestAnimationFrame(() => {
       if (searchState === "choosing") resultsRef.current?.querySelector(".travelResultDestination input")?.focus({ preventScroll: true });
       resultsRef.current?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        behavior: smart?.hotels || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start",
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [searchState]);
+  }, [searchState, smart?.hotels]);
   const [searchError, setSearchError] = useState("");
   const [prebookState, setPrebookState] = useState("idle");
   const [prebookError, setPrebookError] = useState("");
@@ -379,7 +382,6 @@ function Travel({ hotelsOnly = false }) {
   const accommodationCopy = accommodationTranslations[language];
   const activeServiceKey = "travelPage.services.hotels";
   const [preference, setPreference] = useState("");
-  const [smart, setSmart] = useState(null);
   const results = smart?.hotels ?? catalogResults;
   const hasMoreHotels = catalogHasMore && !smart?.hotels;
   const visibleResults = useMemo(() => filterHotelResults(results, resultFilters), [results, resultFilters]);
@@ -452,6 +454,7 @@ function Travel({ hotelsOnly = false }) {
     document.addEventListener("visibilitychange", refreshShowcase);
 
     return () => {
+      dealRequest.current = null;
       showcaseRefreshingRef.current = null;
       window.clearInterval(refreshTimer);
       document.removeEventListener("visibilitychange", refreshShowcase);
@@ -466,6 +469,7 @@ function Travel({ hotelsOnly = false }) {
     if (!silent && !more) {
       setShowcaseLimit(FIRST_PAGE);
       setShowcaseHotels([]);
+      setQuotedDeals([]);
       setHasMoreShowcase(false);
       showcasePool.current = null;
     }
@@ -488,6 +492,21 @@ function Travel({ hotelsOnly = false }) {
         const index = await listIndexedShowcaseHotels(80);
         if (!active()) return;
         const excluded = new Set([SHOWCASE_REPLACED_HOTEL_ID, ...(index.excludedHotelIds || [])]);
+        if (!hotelsOnly) {
+          dealRequest.current = request;
+          const hotelIds = dealCandidates.filter(id => !excluded.has(id));
+          const allowed = new Set(hotelIds);
+          if (!hotelIds.length) setQuotedDeals([]);
+          else searchHotelRates({ hotelIds, checkin, checkout, adults }).then(response => {
+            if (dealRequest.current !== request) return;
+            const matched = buildResults(response).filter(h => allowed.has(h.hotelId) && h.name)
+              .map(h => ({ ...h, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
+                showcaseCountryCode: countryCode(h.country_code, h.countryCode, h.country),
+                showcaseCity: h.city_name || h.cityName }))
+              .filter(h => h.showcaseCountryCode && h.showcaseCity);
+            setQuotedDeals(showcaseDeals(matched));
+          }).catch(() => { if (dealRequest.current === request) setQuotedDeals([]); });
+        }
         const candidates = new Map();
         for (const item of index.hotels || []) {
           if (item.hotelId && !excluded.has(item.hotelId)) candidates.set(item.hotelId, item);
@@ -512,16 +531,7 @@ function Travel({ hotelsOnly = false }) {
       // Fetch city catalogs together, then quote a single batch of at most 200 IDs.
       // Later pages consume the existing pool first so earlier cards never move.
       let failed;
-      // Publish the normal grid immediately, then check up to two more batches
-      // for genuine deals without increasing the visible page or reordering it.
-      let extra = 0;
-      while (pool.cities.length) {
-        const enough = pool.ranked.length >= target;
-        if (enough) {
-          if (more || hotelsOnly || extra >= 2 || showcaseDeals(pool.ranked).length >= 5) break;
-          setShowcaseHotels([...pool.ranked]);
-          extra++;
-        }
+      while (pool.ranked.length < target && pool.cities.length) {
         const cities = pool.cities.splice(0, 3);
         const catalogs = await Promise.allSettled(cities.map(([cityName, code]) =>
           listHotels({ cityName, countryCode: code, limit: 100, offset: 0 })));
@@ -546,16 +556,7 @@ function Travel({ hotelsOnly = false }) {
           }
         });
         if (!ids.length) continue;
-        let rates;
-        try {
-          rates = await searchHotelRates({ hotelIds: ids, checkin, checkout, adults });
-        } catch (error) {
-          if (!active()) return;
-          if (!enough) throw error;
-          pool.cities.unshift(...cities);
-          for (const id of ids) pool.candidates.delete(id);
-          break;
-        }
+        const rates = await searchHotelRates({ hotelIds: ids, checkin, checkout, adults });
         if (!active()) return;
         const batch = [];
         for (const hotel of buildResults(rates)) {
@@ -609,12 +610,12 @@ function Travel({ hotelsOnly = false }) {
       return;
     }
 
-    if ((location.latitude === undefined && !location.destination && !location.cityName && !location.placeId) || !checkin || !checkout || checkout <= checkin) {
+    if ((!smartQuery && location.latitude === undefined && !location.destination && !location.cityName && !location.placeId) || !checkin || !checkout || checkout <= checkin) {
       setSearchError(t("travelPage.runtime.invalidSearch"));
       return;
     }
 
-    trackTravel('hotel_search', { destination: location.destination || location.cityName || 'Konum yakını', checkin, checkout, adults });
+    trackTravel('hotel_search', { destination: location.destination || location.cityName || (smartQuery ? 'AI' : 'Konum yakını'), checkin, checkout, adults });
     const requestId = ++searchRequestId.current;
     setSmart(null);
     completedSearch.current = null;
@@ -631,6 +632,20 @@ function Travel({ hotelsOnly = false }) {
     setSelectedHotel(null);
 
     try {
+      if (smartQuery) {
+        // A natural-language search must not depend on the first catalog page.
+        const selection = { ...location, checkin, checkout, adults, directAI: true };
+        setResultFilters({ ...defaultHotelFilters, sort: searchSort });
+        const rates = await searchSmartRates(selection, smartQuery);
+        if (requestId !== searchRequestId.current) return;
+        const hotels = smartMatches(rates);
+        if (!hotels.length) throw new Error(t("stayDiscovery.empty"));
+        completedSearch.current = selection;
+        setResultSelection(selection);
+        setSmart({ hotels, query: smartQuery });
+        setSearchState("success");
+        return;
+      }
       const { catalog, rates, nextOffset, hasMore } = await findAvailableHotelPage({
         location, listCatalog: listHotels,
         readRates: hotelIds => searchHotelRates({ hotelIds, checkin, checkout, adults }),
@@ -647,18 +662,10 @@ function Travel({ hotelsOnly = false }) {
       setCatalogOffset(nextOffset);
       setHasMoreHotels(hasMore);
       setSearchState("success");
-      if (smartQuery) {
-        const selected = completedSearch.current;
-        if (selected.latitude !== undefined || (selected.cityName && selected.countryCode)) {
-          await refineStay(smartQuery, selected);
-        } else {
-          setSmart({ query: smartQuery, error: "failed" });
-        }
-      }
     } catch (error) {
       if (requestId !== searchRequestId.current) return;
       setSearchState("error");
-      setSearchError(customerHotelError(error));
+      setSearchError(smartQuery && error.message !== t("stayDiscovery.empty") ? t("travelPage.runtime.serviceUnavailable") : customerHotelError(error));
     }
   }
 
@@ -712,9 +719,14 @@ function Travel({ hotelsOnly = false }) {
     return `/travel/hotels/${encodeURIComponent(hotel.hotelId)}?${query.toString()}`;
   }
 
-  async function refineStay(query, initialSelection) {
-    const selection = initialSelection || completedSearch.current;
-    if (!selection || (!initialSelection && smart?.pending)) return;
+  function smartMatches(rates) {
+    const matches = buildResults(rates).filter(h => h.name && h.hotelId);
+    return [...new Map(matches.map(h => [h.hotelId, h])).values()];
+  }
+
+  async function refineStay(query) {
+    const selection = completedSearch.current;
+    if (!selection || smart?.pending) return;
     setSmart({ pending: true, query });
     setSelectedHotel(null);
     setPrebook(null);
@@ -722,8 +734,7 @@ function Travel({ hotelsOnly = false }) {
     try {
       const rates = await searchSmartRates(selection, query);
       if (completedSearch.current !== selection) return;
-      const matches = buildResults(rates).filter(h => h.name && h.hotelId);
-      const hotels = [...new Map(matches.map(h => [h.hotelId, h])).values()];
+      const hotels = smartMatches(rates);
       setSmart(hotels.length ? { hotels, query } : { error: "empty", query });
     } catch {
       if (completedSearch.current === selection) setSmart({ error: "failed", query });
@@ -946,7 +957,7 @@ function Travel({ hotelsOnly = false }) {
                   </div>
                 </label>
 
-                <HeroPreference language={language} value={preference}
+                <HeroPreference language={language} value={preference} busy={searchState === "loading" && !!preference.trim()}
                   disabled={searchState === "loading" || locating}
                   onChange={value => { setPreference(value); if (value.trim()) setAccommodationType(""); }} />
 
@@ -1100,23 +1111,34 @@ function Travel({ hotelsOnly = false }) {
                 <span>{t("travelPage.runtime.liveAvailability")}</span>
                 <h2>{searchState === "choosing" ? t("stayDiscovery.title") : resultSelection?.latitude !== undefined ? `${t("travelPage.nearby.title")} · ${resultSelection.radius / 1000} km` : hotelResultsTitle(resultSelection?.destination || cityName, t("travelPage.runtime.hotels"), language)}</h2>
               </div>
-              <p>{results.length} {t("travelPage.runtime.resultsSuffix")}</p>
+              <p>{smart?.hotels && <strong className="vhAiResult">✦ AI · </strong>}{results.length} {t("travelPage.runtime.resultsSuffix")}</p>
             </div>
 
             <HotelResultControls filters={resultFilters} onChange={filters => { setResultFilters(filters); setSearchSort(filters.sort); }} destination={nearbyCoordinates ? "" : cityName} nearby={Boolean(nearbyCoordinates)}
             onDestinationChange={value => { setNearbyCoordinates(null); setCityName(value); }}
-            onDestinationSearch={() => runSearch(undefined, { fromCategory: true })} checkin={checkin} checkout={checkout} minimumCheckin={addDays(0)} minimumCheckout={minimumCheckout}
+            onDestinationSearch={() => runSearch(undefined, { fromCategory: true, smartQuery: smart?.query || "" })} checkin={checkin} checkout={checkout} minimumCheckin={addDays(0)} minimumCheckout={minimumCheckout}
             adults={adults} onAdultsChange={setAdults}
             onCheckinChange={value => { setCheckin(value); if (checkout <= value) setCheckout(""); }} onCheckoutChange={setCheckout}
             currency={filterCurrency || (results.length === 0 ? "USD" : null)} visibleCount={visibleResults.length} loadedCount={results.length} hasMore={hasMoreHotels} />
             {searchState === "success" && !resultSelection?.hotelTypeIds &&
-              (smart?.error || resultSelection?.latitude !== undefined || (resultSelection?.countryCode && resultSelection.cityName)) && (
+              (smart?.hotels || smart?.error || resultSelection?.latitude !== undefined || (resultSelection?.countryCode && resultSelection.cityName)) && (
               <SmartStaySearch language={language} state={smart} onSearch={refineStay}
                 disabled={loadMoreState === "loading" || prebookState === "loading" ||
                   checkin !== resultSelection.checkin || checkout !== resultSelection.checkout ||
                   adults !== resultSelection.adults || (resultSelection.latitude !== undefined
                     ? !nearbyCoordinates : cityName.trim() !== (resultSelection.destination || resultSelection.cityName))}
-                onClear={() => { setPreference(""); setSmart(null); setSelectedHotel(null); setPrebook(null); }} />
+                onClear={() => {
+                  setPreference(""); setSmart(null); setSelectedHotel(null); setPrebook(null);
+                  if (resultSelection.directAI) {
+                    if (cityName.trim() || nearbyCoordinates) runSearch(undefined, { fromCategory: true });
+                    else {
+                      completedSearch.current = null;
+                      setResultSelection(null);
+                      setSearchState("idle");
+                      document.getElementById("heroPreference")?.focus();
+                    }
+                  }
+                }} />
             )}
             {!visibleResults.length && <p className="travelFilterEmpty" role="status">{searchState === "choosing" ? t("stayDiscovery.description") : searchState === "error" ? searchError : t("discovery.empty")}</p>}
             <div className="travelHotelGrid">
@@ -1301,7 +1323,8 @@ function Travel({ hotelsOnly = false }) {
 
       {!hotelsOnly && <DestinationDiscovery hotels={indexedShowcase.length ? indexedShowcase : showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
 
-      {!hotelsOnly && <HotelDeals hotels={currentShowcase} language={language} detailsUrl={hotelDetailsUrl}
+      {!hotelsOnly && <HotelDeals hotels={[...quotedDeals.filter(h => h.showcaseCheckin === checkin &&
+        h.showcaseCheckout === checkout && h.showcaseAdults === adults), ...currentShowcase]} language={language} detailsUrl={hotelDetailsUrl}
         locationText={h => <>
           <img alt="" width="20" height="15" loading="lazy" src={countryFlagImage(h.showcaseCountryCode)} /> {h.showcaseCity} · {countryName(h.showcaseCountryCode, language)}
         </>}

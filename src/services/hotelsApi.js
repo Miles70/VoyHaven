@@ -120,7 +120,9 @@ export function searchHotelRates({
 
 export async function searchSmartRates(selection, aiSearch) {
   const { cityName, countryCode, latitude, longitude, radius, checkin, checkout, adults } = selection;
-  const scope = latitude === undefined ? { cityName, countryCode } : { latitude, longitude, radius };
+  const scope = latitude !== undefined ? { latitude, longitude, radius }
+    : cityName && countryCode ? { cityName, countryCode }
+    : { naturalLanguage: true, searchDestination: selection.destination || undefined };
   const rates = await hotelRequest("/rates", {
     method: "POST",
     body: JSON.stringify({

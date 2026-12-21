@@ -22,14 +22,24 @@ const copy = {
   pl: ["Szukaj z AI", "Spokojny hotel z basenem przy plaży", "Wszystkie wyniki", "Brak dopasowań. Pierwotne wyniki.", "AI niedostępna. Pierwotne wyniki."],
 };
 
-export function HeroPreference({ language, value, onChange, disabled }) {
+export function HeroPreference({ language, value, onChange, disabled, busy }) {
   const [label, example] = copy[language] || copy.en;
   return (
-    <label className="heroPreference">
-      <span><Sparkles size={16} aria-hidden="true" />{label}{!label.includes("AI") && <b>AI</b>}</span>
-      <input type="search" autoComplete="off" maxLength={180} placeholder={example}
+    <div className="heroPreference">
+      <label htmlFor="heroPreference"><Sparkles size={16} aria-hidden="true" />{label}</label>
+      <input id="heroPreference" type="search" autoComplete="off" maxLength={180}
+        placeholder={language === "tr" ? "Antalya’da denize sıfır havuzlu otel" : language === "en" ? "Beach hotel with a pool in Antalya" : example}
         value={value} onChange={event => onChange(event.target.value)} disabled={disabled} />
-    </label>
+      <button type="button" aria-label={label} disabled={disabled}
+        onClick={event => {
+          if (!value.trim()) {
+            event.preventDefault();
+            document.getElementById("heroPreference")?.focus();
+          } else event.currentTarget.form.requestSubmit();
+        }}>
+        {busy ? <LoaderCircle className="travelSpin" size={17} /> : <Search size={17} />} AI
+      </button>
+    </div>
   );
 }
 

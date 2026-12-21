@@ -1,3 +1,4 @@
+import { hotelPromotion } from "../services/hotelPromotion.js";
 import { normalizeAccommodationType } from "../../../shared/accommodationTypes.js";
 import { supportedLanguages } from "../../../shared/languages.js";
 import { normalizeOfferConditions, publicPrebook, requireAcceptedTerms } from "../services/hotelRateConditions.js";
@@ -195,7 +196,9 @@ function normalizeRatesResult(result) {
       roomTypes: (Array.isArray(hotel.roomTypes) ? hotel.roomTypes : []).flatMap(room => {
         const total = Number(room?.offerRetailRate?.amount);
         if (!Number.isFinite(total) || total <= 0) return [];
+        const promotion = hotelPromotion(room);
         return [{
+          ...(promotion ? { promotion } : {}),
           offerId: room.offerId,
           suggestedSellingPrice: { amount: roundMoney(total), currency: room.offerRetailRate.currency },
           conditions: normalizeOfferConditions(room),

@@ -1,3 +1,4 @@
+import { dealLabels } from "../services/hotelDeals.js";
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { SlidersHorizontal, ArrowUpDown, Search, ChevronDown, ArrowRight, MapPin, CalendarDays, ShieldCheck, Ticket, RefreshCw, Luggage, ClipboardCheck, Headphones } from "lucide-react";
@@ -101,10 +102,10 @@ export function HotelDateField({ departure = false, hero = false, onChange, valu
 }
 
 export function HotelResultControls({ filters, onChange, currency, visibleCount, loadedCount, hasMore, destination, onDestinationChange, onDestinationSearch, checkin, checkout, minimumCheckin, minimumCheckout, onCheckinChange, onCheckoutChange, adults, onAdultsChange, nearby }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
-  const activeCount = [filters.name.trim(), filters.stars, filters.rating, currency && filters.maxPrice].filter(Boolean).length;
+  const activeCount = [filters.name.trim(), filters.stars, filters.rating, currency && filters.maxPrice, filters.dealsOnly].filter(Boolean).length;
   const changed = activeCount > 0 || filters.sort !== defaultHotelFilters.sort;
   const update = (key) => (event) => onChange({ ...filters, [key]: event.target.value });
   return (
@@ -159,6 +160,11 @@ export function HotelResultControls({ filters, onChange, currency, visibleCount,
           <label><span>{t("discovery.rating")}</span><select value={filters.rating} onChange={update("rating")}><option value="">{t("discovery.all")}</option>{[7, 8, 9].map((rating) => <option key={rating} value={rating}>{rating}+/10</option>)}</select></label>
           {currency && <label><span>{t("discovery.maxPrice")} ({currency})</span><input type="number" min="0" step="any" value={filters.maxPrice} onChange={update("maxPrice")} /></label>}
         </div>
+        <label className="vhDealOnly">
+          <input type="checkbox" checked={!!filters.dealsOnly}
+            onChange={event => onChange({ ...filters, dealsOnly: event.target.checked })} />
+          {dealLabels(language)[1]}
+        </label>
         <p>{t("discovery.loadedNote")}{hasMore ? ` ${t("discovery.moreNote")}` : ""}</p>
       </div>
     </div>

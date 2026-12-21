@@ -1,3 +1,4 @@
+import HotelDeals from "../components/HotelDeals.jsx";
 import SmartStaySearch from "../components/SmartStaySearch.jsx";
 import { FIRST_PAGE, MORE, countryCode, dailyCities, rankShowcase, recentCity } from "../services/showcase.js";
 import { findAvailableHotelPage } from "../services/availableHotelPage.js";
@@ -1138,12 +1139,18 @@ function Travel({ hotelsOnly = false }) {
                     </div>
                     <div className="travelHotelPrice">
                       <span>{stayPriceLabel({ ...resultSelection, t })}</span>
+                      <div>
+                        {hotel.offer.promotion && <span className="vhSavings">
+                          <del>{money(hotel.offer.promotion.original, hotel.offer.suggestedSellingPrice.currency)}</del>
+                          <b dir="ltr">−{hotel.offer.promotion.percent}%</b>
+                        </span>}
                       <strong>
                         {money(
                           hotel.offer.suggestedSellingPrice.amount,
                           hotel.offer.suggestedSellingPrice.currency,
                         )}
                       </strong>
+                      </div>
                     </div>
                     <Link
                       className="travelHotelDetailsLink"
@@ -1256,6 +1263,12 @@ function Travel({ hotelsOnly = false }) {
       )}
 
       {!hotelsOnly && <DestinationDiscovery hotels={indexedShowcase.length ? indexedShowcase : showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
+
+      {!hotelsOnly && <HotelDeals hotels={currentShowcase} language={language} detailsUrl={hotelDetailsUrl}
+        locationText={h => <>
+          <img alt="" width="20" height="15" loading="lazy" src={countryFlagImage(h.showcaseCountryCode)} /> {h.showcaseCity} · {countryName(h.showcaseCountryCode, language)}
+        </>}
+        stayText={h => stayPriceLabel({ ...hotelStay(h), t })} />}
 
       <section className="travelRoutesSection" aria-live="polite">
         <div className="travelContainer">

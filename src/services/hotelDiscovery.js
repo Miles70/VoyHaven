@@ -1,3 +1,4 @@
+import { discountedHotel } from "./hotelDeals.js";
 export const defaultHotelFilters = { name: "", stars: "", rating: "", maxPrice: "", sort: "recommended" };
 
 const numeric = (value) => value == null || String(value).trim() === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
@@ -9,7 +10,8 @@ export function hotelCurrencies(hotels) {
 export function filterHotelResults(hotels, filters) {
   const oneCurrency = hotelCurrencies(hotels).length === 1;
   const name = searchText(filters.name).trim();
-  const visible = hotels.filter((hotel) => {
+  const candidates = filters.dealsOnly ? hotels.map(discountedHotel).filter(Boolean) : hotels;
+  const visible = candidates.filter((hotel) => {
     if (name && !searchText(hotel.name).includes(name)) return false;
     if (filters.stars && (numeric(hotel.stars) ?? -1) < Number(filters.stars)) return false;
     if (filters.rating && (numeric(hotel.rating) ?? -1) < Number(filters.rating)) return false;

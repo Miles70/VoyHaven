@@ -495,15 +495,28 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
       }
       const area = ["latitude", "longitude", "radius"].some(key => key in query);
       if (area && ("cityName" in query || "countryCode" in query)) throw requestError("Use one search area.");
-      scope = area ? {
-        latitude: coordinate(query.latitude, "latitude", -90, 90),
-        longitude: coordinate(query.longitude, "longitude", -180, 180),
-        radius: coordinate(query.radius, "radius", 1000, 50000),
-      } : {
-        countryCode: isoCode(query.countryCode, "countryCode", 2),
-        cityName: requiredText(query.cityName, "cityName", 100),
-      };
-      scope.aiSearch = requiredText(query.aiSearch, "aiSearch", 180);
+      const aiSearch = requiredText(query.aiSearch, "aiSearch", 180);
+      if (query.naturalLanguage === true) {
+        if (area || "countryCode" in query || "cityName" in query) throw requestError("Use one search area.");
+        const text = optionalText(query.searchDestination, 100);
+        const resolved = text ? await resolveHotelDestination(text) : {};
+        const { latitude, longitude, radius, cityName, countryCode } = resolved;
+        // placeId is incompatible with aiSearch. Include a named place in the
+        // prompt only if the catalog cannot give us a structured location.
+        scope = latitude !== undefined ? { latitude, longitude, radius, aiSearch }
+          : countryCode ? { countryCode, cityName, aiSearch }
+          : { aiSearch: text ? text + ", " + aiSearch : aiSearch };
+      } else {
+        scope = area ? {
+          latitude: coordinate(query.latitude, "latitude", -90, 90),
+          longitude: coordinate(query.longitude, "longitude", -180, 180),
+          radius: coordinate(query.radius, "radius", 1000, 50000),
+        } : {
+          countryCode: isoCode(query.countryCode, "countryCode", 2),
+          cityName: requiredText(query.cityName, "cityName", 100),
+        };
+        scope.aiSearch = aiSearch;
+      }
     }
     const location = smart ? scope : hotelIds.length
       ? { hotelIds }

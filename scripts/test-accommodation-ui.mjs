@@ -11,7 +11,7 @@ try {
   await markAnalyticsTest(context,{fixture:true});
   await context.addInitScript(()=>Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(success){success({coords:{latitude:36.9,longitude:30.7}});}}}));
   await context.route('**/*',r=>new URL(r.request().url()).origin===server.base?r.continue():r.abort());
-  let singleDeal=false;
+  let singleDeal=false, extraDeals=false;
   const calls=[];const rateCalls=[];const types=new Map();
   await context.route('**/api/**',async r=>{
     const url=new URL(r.request().url());let payload={data:[],hotels:[]};
@@ -30,10 +30,19 @@ try {
       const body=r.request().postDataJSON();
       if (body.aiSearch) {
         if (body.aiSearch === 'offline') return r.fulfill({status:503,json:{}});
-        const hit = body.aiSearch === 'pool' && body.cityName === 'Lisbon' && body.countryCode === 'PT' &&
+        const hit = ((body.aiSearch === 'pool' && ((body.cityName === 'Lisbon' && body.countryCode === 'PT') ||
+          (body.naturalLanguage && body.searchDestination==='Lisbon'))) ||
+          (body.aiSearch==='Lisbon pool' && body.naturalLanguage && !body.searchDestination)) &&
           !body.hotelIds && body.occupancies[0].adults === 2 && body.checkin && body.checkout;
         return r.fulfill({json:{smartSearch:true, hotels:[{id:'smart',name:'Pool Hotel'}],
           data:hit?[{hotelId:'smart',roomTypes:[{offerId:'pool-rate',suggestedSellingPrice:{amount:99,currency:'USD'}}]}]:[]}});
+      }
+      if (body.hotelIds[0]==='lp397a8') {
+        const ids=extraDeals ? body.hotelIds.slice(0,4) : [];
+        return r.fulfill({json:{
+          hotels:ids.map(id=>({id,name:'Independent '+id,city_name:'Lisbon',country_code:'pt',main_photo:'/fixture.jpg'})),
+          data:ids.map(id=>({hotelId:id,roomTypes:[{offerId:'deal-'+id,suggestedSellingPrice:{amount:75,currency:'USD'},promotion:{percent:25,original:100},rates:[]}]}))
+        }});
       }
       if (body.hotelIds[0]?.startsWith('lp')) {
         const ids=body.hotelIds.slice(0,singleDeal ? 1 : 5);
@@ -272,7 +281,16 @@ try {
     assert.equal(await results.locator('.smartStay input').inputValue(),'pool');
     await results.locator('.smartStay button').click();
     assert.equal(await preference.inputValue(),'');
-    assert.equal(await results.locator('.travelHotelCard').count(),3);
+    await results.locator('.travelHotelCard').nth(2).waitFor({timeout:5000});
+    await destination.fill('');
+    await preference.fill('Lisbon pool');
+    await page.locator('.heroPreference button').click();
+    await results.getByText('Pool Hotel',{exact:true}).first().waitFor({timeout:7000});
+    extraDeals=true;
+    await page.goto(`${server.base}/?lang=tr`);
+    await rail.locator('a').nth(4).waitFor({timeout:8000});
+    assert.equal(await page.locator('.travelShowcaseGrid .travelHotelCard').count(),1);
+    extraDeals=false;
     singleDeal=false;
     console.log(`Passed ${width}px: type request, URL, metadata, pagination, nearby, both price orders and reset.`);
   }

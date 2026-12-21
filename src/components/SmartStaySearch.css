@@ -14,15 +14,15 @@
 .smartStay span { flex-basis:100%; }
 
 .travelSearchGrid .heroPreference {
-  grid-column:1 / -1; display:flex; align-items:center; gap:10px; min-width:0;
-  padding:5px 12px; color:white; border:1px solid #74eadd; border-radius:14px;
-  background:linear-gradient(105deg,#07465be8,#0a2344eb); cursor:text;
+  grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:0 8px; min-width:0; padding:8px 9px 7px 13px; color:white;
+  border:1px solid #74eadd; border-radius:14px; background:linear-gradient(105deg,#07465bf5,#0a2344f5);
 }
-.heroPreference > span { display:inline-flex; gap:6px; align-items:center; color:#a5fff3; font-size:.84rem; font-weight:750; }
-.heroPreference b { color:#072c41; background:#8af1e6; border-radius:6px; font-size:.72rem; padding:2px 5px; }
-.heroPreference input { min-width:0; width:100%; flex:1; color:#fff; background:transparent; border:0; outline:none; font-size:16px; min-height:36px; }
-.heroPreference input::placeholder { color:#deedf6; font-size:.88rem; opacity:1; text-overflow:ellipsis; }
+.heroPreference > label { display:flex; gap:6px; align-items:center; color:#a5fff3; font-size:.84rem; font-weight:750; }
+.heroPreference input { min-width:0; width:100%; color:#fff; background:transparent; border:0; outline:none; font-size:16px; min-height:32px; }
+.heroPreference input::placeholder { color:#deedf6; font-size:.86rem; opacity:1; text-overflow:ellipsis; }
 .heroPreference:focus-within { box-shadow:0 0 0 3px #5fedda66; }
-@media(max-width:640px){
-  .travelSearchGrid .heroPreference { flex-direction:column; align-items:stretch; gap:0; padding:7px 10px 3px; }
-}
+.heroPreference button { grid-area:1/2/3/3; display:flex; align-items:center; justify-content:center; align-self:center; gap:5px; min-height:44px; padding:0 14px; background:#89ffdf; color:#062640; border:0; border-radius:12px; font-weight:800; cursor:pointer }
+.heroPreference button:disabled { opacity:.75; cursor:wait }
+.heroPreference button:focus-visible { outline:2px solid #fff; outline-offset:2px }
+.vhAiResult { color:#056866 }

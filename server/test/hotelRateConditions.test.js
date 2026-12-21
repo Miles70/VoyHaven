@@ -80,6 +80,17 @@ test('HTTP rates/prebook retain public conditions; ALL hotel checkout routes req
     const response = await request('/rates', { hotelIds: ['hotel'], checkin: '2027-11-06', checkout: '2027-11-08', occupancies: [{ adults: 2 }] });
     assert.equal(response.status, 200); const offer = (await response.json()).data[0].roomTypes[0];
     assert.equal(offer.conditions.rooms[0].mealPlan, 'roomOnly'); assert.equal(offer.commission, undefined); assert.equal(offer.rates[0].rateId, undefined);
+    const ai = { aiSearch: 'pool in Lisbon', naturalLanguage: true, checkin: '2027-11-06', checkout: '2027-11-08', occupancies: [{ adults: 2 }] };
+    const direct = await request('/rates', ai);
+    assert.equal(direct.status, 200);
+    assert.equal((await direct.json()).smartSearch, true);
+    assert.equal(providerRequests.at(-1).aiSearch, ai.aiSearch);
+    assert.equal(providerRequests.at(-1).hotelIds, undefined);
+    const area = await request('/rates', { ...ai, aiSearch: 'pool', searchDestination: 'Zanzibar' });
+    assert.equal(area.status, 200);
+    assert.equal(providerRequests.at(-1).radius, 50000);
+    assert.equal(providerRequests.at(-1).placeId, undefined);
+    assert.equal((await request('/rates', { ...ai, hotelIds: ['hotel'] })).status, 400);
     const initial = await (await request('/prebook', { offerId: 'offer', previousTerms: { total: 369, currency: 'USD', conditions: offer.conditions } })).json();
     assert.deepEqual(initial.data.changes, []); assert.ok(initial.data.revision);
     const holder = { firstName: 'Miles', lastName: 'Traveler', email: 'guest@example.com' };

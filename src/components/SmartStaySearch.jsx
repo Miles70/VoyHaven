@@ -22,6 +22,17 @@ const copy = {
   pl: ["Szukaj z AI", "Spokojny hotel z basenem przy plaży", "Wszystkie wyniki", "Brak dopasowań. Pierwotne wyniki.", "AI niedostępna. Pierwotne wyniki."],
 };
 
+export function HeroPreference({ language, value, onChange, disabled }) {
+  const [label, example] = copy[language] || copy.en;
+  return (
+    <label className="heroPreference">
+      <span><Sparkles size={16} aria-hidden="true" />{label}{!label.includes("AI") && <b>AI</b>}</span>
+      <input type="search" autoComplete="off" maxLength={180} placeholder={example}
+        value={value} onChange={event => onChange(event.target.value)} disabled={disabled} />
+    </label>
+  );
+}
+
 export default function SmartStaySearch({ language, state, disabled, onSearch, onClear }) {
   const [label, example, reset, empty, failed] = copy[language] || copy.en;
   return (
@@ -34,10 +45,10 @@ export default function SmartStaySearch({ language, state, disabled, onSearch, o
       <label htmlFor="stayPreference"><Sparkles size={17} aria-hidden="true" />{label}</label>
       <div>
         <input id="stayPreference" name="preference" autoComplete="off" maxLength={180}
-          required placeholder={example} readOnly={!!state?.hotels} disabled={disabled || state?.pending} />
+          defaultValue={state?.query || ""} required placeholder={example} readOnly={!!state?.hotels} disabled={disabled || state?.pending} />
         {state?.hotels
           ? <button type="button" aria-label={reset} title={reset} onClick={event => {
-              event.currentTarget.form.reset();
+              event.currentTarget.form.elements.preference.value = "";
               onClear();
             }}><X size={18} aria-hidden="true" /></button>
           : <button type="submit" aria-label={label} disabled={disabled || state?.pending}>

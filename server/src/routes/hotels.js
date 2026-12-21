@@ -482,7 +482,27 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
           .slice(0, 200)
       : [];
 
-    const location = hotelIds.length
+    const smart = request.body?.aiSearch !== undefined;
+    const query = request.body || {};
+    let scope;
+    if (smart) {
+      if (typeof query.aiSearch !== "string" ||
+          ["hotelIds", "hotelTypeIds", "placeId", "iataCode", "zip", "destination"].some(key => key in query)) {
+        throw requestError("Invalid AI search scope.");
+      }
+      const area = ["latitude", "longitude", "radius"].some(key => key in query);
+      if (area && ("cityName" in query || "countryCode" in query)) throw requestError("Use one search area.");
+      scope = area ? {
+        latitude: coordinate(query.latitude, "latitude", -90, 90),
+        longitude: coordinate(query.longitude, "longitude", -180, 180),
+        radius: coordinate(query.radius, "radius", 1000, 50000),
+      } : {
+        countryCode: isoCode(query.countryCode, "countryCode", 2),
+        cityName: requiredText(query.cityName, "cityName", 100),
+      };
+      scope.aiSearch = requiredText(query.aiSearch, "aiSearch", 180);
+    }
+    const location = smart ? scope : hotelIds.length
       ? { hotelIds }
       : {
           countryCode: isoCode(request.body?.countryCode, "countryCode", 2),
@@ -504,7 +524,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
       includeHotelData: true,
       roomMapping: true,
       maxRatesPerHotel: boundedInteger(request.body?.maxRatesPerHotel, 3, 1, 10),
-      limit: boundedInteger(request.body?.limit, 100, 1, 200),
+      limit: smart ? 40 : boundedInteger(request.body?.limit, 100, 1, 200),
       timeout: boundedInteger(request.body?.timeout, 8, 4, 12),
       sessionId: optionalText(request.body?.sessionId, 100) || undefined,
       refundableRatesOnly:
@@ -512,7 +532,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
     });
 
     response.set("Cache-Control", "no-store");
-    response.json(normalizeRatesResult(result));
+    response.json({ ...normalizeRatesResult(result), ...(smart ? { smartSearch: true } : {}) });
   } catch (error) {
     next(error);
   }

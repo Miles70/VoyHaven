@@ -118,6 +118,20 @@ export function searchHotelRates({
   });
 }
 
+export async function searchSmartRates(selection, aiSearch) {
+  const { cityName, countryCode, latitude, longitude, radius, checkin, checkout, adults } = selection;
+  const scope = latitude === undefined ? { cityName, countryCode } : { latitude, longitude, radius };
+  const rates = await hotelRequest("/rates", {
+    method: "POST",
+    body: JSON.stringify({
+      ...scope, aiSearch, checkin, checkout, currency: "USD", guestNationality: "TR",
+      occupancies: [{ adults }], timeout: 12,
+    }),
+  });
+  if (!rates.smartSearch) throw new Error("Smart search unavailable");
+  return rates;
+}
+
 export function prebookHotel(offerId, previousTerms) {
   return hotelRequest("/prebook", {
     method: "POST",

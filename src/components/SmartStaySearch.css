@@ -1,0 +1,14 @@
+.smartStay {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;
+  margin:12px 0 20px; padding:12px 16px; border:1px solid #cee7ed;
+  border-radius:16px; background:linear-gradient(110deg,#eefbf9,#f3f6ff);
+  color:#102b48; font-size:14px;
+}
+.smartStay label { display:flex; gap:8px; align-items:center; font-weight:700; }
+.smartStay label svg { color:#047b7d; }
+.smartStay > div { flex:1 1 360px; display:flex; min-width:0; gap:8px; }
+.smartStay input { min-width:0; flex:1; background:white; color:#102b48; border:1px solid #c4d7e3; border-radius:10px; padding:0 12px; font-size:16px; }
+.smartStay button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; background:#102b48; color:white; cursor:pointer; }
+.smartStay button:disabled { opacity:.6; cursor:default; }
+.smartStay :focus-visible { outline:3px solid #008584; outline-offset:2px; }
+.smartStay span { flex-basis:100%; }

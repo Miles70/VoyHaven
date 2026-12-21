@@ -21,9 +21,16 @@ try {
       const prefix=url.searchParams.get('destination') === 'Bangkok' ? 'bangkok-' : '';
       const ids=[0,1,2].map(i=>`${prefix}${type}-${url.searchParams.get('offset')||0}-${i}`);
       ids.forEach(id=>types.set(id,type));
-      payload={hotelIds:ids,total:6,data:ids.map(id=>({id,hotelTypeId:type})),location:{...(url.searchParams.has('latitude')?{latitude:36.9,longitude:30.7,radius:10000}:{}),hotelTypeIds:url.searchParams.get('hotelTypeIds')||undefined}};
+      payload={hotelIds:ids,total:6,data:ids.map(id=>({id,hotelTypeId:type})),location:{...(url.searchParams.get('destination')==='Lisbon'?{cityName:'Lisbon',countryCode:'PT'}:{}),...(url.searchParams.has('latitude')?{latitude:36.9,longitude:30.7,radius:10000}:{}),hotelTypeIds:url.searchParams.get('hotelTypeIds')||undefined}};
     } else if(url.pathname==='/api/hotels/rates') {
       const body=r.request().postDataJSON();
+      if (body.aiSearch) {
+        if (body.aiSearch === 'offline') return r.fulfill({status:503,json:{}});
+        const hit = body.aiSearch === 'pool' && body.cityName === 'Lisbon' && body.countryCode === 'PT' &&
+          !body.hotelIds && body.occupancies[0].adults === 2 && body.checkin && body.checkout;
+        return r.fulfill({json:{smartSearch:true, hotels:[{id:'smart',name:'Pool Hotel'}],
+          data:hit?[{hotelId:'smart',roomTypes:[{offerId:'pool-rate',suggestedSellingPrice:{amount:99,currency:'USD'}}]}]:[]}});
+      }
       rateCalls.push(body);
       const hostelPrices = body.occupancies[0].adults === 1 ? [27.32, 31, 36] : [48.44, 51, 56];
       payload={data:body.hotelIds.map((id,i)=>({hotelId:id,roomTypes:[{offerId:`offer-${id}`,suggestedSellingPrice:{amount:(id.startsWith('bangkok-203-') ? hostelPrices : [100,9,35])[i],currency:'USD'},rates:[]}]})),hotels:body.hotelIds.map(id=>({id,name:`Fixture ${id}`,stars:4,rating:8.5}))};
@@ -198,6 +205,25 @@ try {
     assert.deepEqual(rateCalls.filter(body => body.hotelIds.some(id => id.startsWith('bangkok-'))).at(-1).occupancies, [{ adults: 1 }]);
     assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth), true);
     await page.screenshot({path:`/tmp/voyhaven-accommodation-${width}.png`,fullPage:true});
+    assert.equal(await page.locator('.smartStay').count(),0);
+    await page.goto(`${server.base}/hotels?cityName=Lisbon&auto=1&lang=en`);
+    const smart = page.locator('.smartStay input');
+    await smart.waitFor({timeout:5000});
+    for (const q of ['offline','empty','pool']) {
+      await smart.fill(q);
+      await smart.press('Enter');
+      if(q==='pool') {
+        await results.getByText('Pool Hotel',{exact:true}).first().waitFor({timeout:5000});
+        assert.equal(await results.locator('.travelHotelCard').count(),1);
+        assert.equal(await results.locator('.travelLoadMoreButton').count(),0);
+        await results.getByRole('button',{name:'All results',exact:true}).click();
+      } else {
+        await page.locator('.smartStay span').filter({hasText:q==='offline'?/unavailable/:/No matches/}).waitFor({timeout:5000});
+      }
+      assert.equal(await results.locator('.travelHotelCard').count(),3);
+      assert.equal(await results.locator('.travelLoadMoreButton').count(),1);
+      assert.equal(await page.evaluate(()=>globalThis.document.documentElement.scrollWidth<=globalThis.innerWidth),true);
+    }
     console.log(`Passed ${width}px: type request, URL, metadata, pagination, nearby, both price orders and reset.`);
   }
   assert.deepEqual(errors,[]);console.log('All 18 languages render without overflow or runtime errors.');

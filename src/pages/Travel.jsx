@@ -849,6 +849,7 @@ function Travel({ hotelsOnly = false }) {
         <div className="travelHeroGlow travelHeroGlow--two" />
 
         <div className="travelContainer travelHeroContent">
+          <WaveGlass />
           <div className="travelMobileIntro" lang={language}>
             <h1 className="travelMobileSlogan">
               {t("brand.mobileSlogan")} <span>{t("brand.mobileAccent")}</span>
@@ -1466,6 +1467,57 @@ function Travel({ hotelsOnly = false }) {
       </section>
       {!hotelsOnly && <TravelQuestions />}
     </main>
+  );
+}
+
+function WaveGlass() {
+  return (
+    <svg className="waveGlass" aria-hidden="true" focusable="false"
+      viewBox="0 0 1340 340" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveSurface" x2="0" y2="1">
+          <stop stopColor="#fff" stopOpacity=".19" />
+          <stop offset=".1" stopColor="#bcf8ff" stopOpacity=".06" />
+          <stop offset=".54" stopColor="#55dfeb" stopOpacity=".025" />
+          <stop offset=".95" stopColor="#c0eeff" stopOpacity=".06" />
+          <stop offset="1" stopColor="#fff" stopOpacity=".17" />
+        </linearGradient>
+        <linearGradient id="wavePrism" x2="1" y2=".08">
+          {["#699fff", "#fff", "#d6ffff", "#8acbff", "#fff", "#58fff3",
+            "#ccfaff", "#889bff", "#d49eff", "#ff95ca", "#ff9377"].map((color, i) =>
+            <stop key={i} offset={i / 10} stopColor={color} />)}
+        </linearGradient>
+        <linearGradient id="waveGlint" x1=".05" y1="0" x2=".21" y2="1">
+          {[1, .1, 1, .24, 0, .03, .12, 1, .15, .9].map((opacity, i) =>
+            <stop key={i} offset={i / 9} stopColor="white" stopOpacity={opacity} />)}
+        </linearGradient>
+        <g id="waveOutline">
+          <path className="waveWide" d="M156 5 C293 1 391 55 502 55
+            S634 5 754 10 S1024 4 1155 5 Q1332 3 1334 168
+            C1338 272 1271 336 1167 335 S885 330 733 335
+            C624 338 591 304 482 305 S266 337 187 335
+            C69 333 1 232 6 135 Q13 10 156 5Z" />
+          <path className="waveCompact" d="M135 5 C282 2 380 49 500 49
+            S639 6 740 9 S1104 4 1213 5 Q1331 5 1334 134
+            C1337 264 1331 334 1222 335 S850 332 735 335
+            C623 337 570 313 475 313 S245 337 134 335
+            C29 332 6 270 6 150 Q6 6 135 5Z" />
+          <path className="waveStacked" d="M160 2 C350 0 415 4 580 4 S930 1 1170 2
+            Q1329 2 1330 23 C1334 105 1315 217 1330 313
+            Q1333 337 1175 338 C950 340 790 334 630 334 S338 339 160 338
+            Q6 337 10 316 C22 210 3 110 10 23 Q12 3 160 2Z" />
+        </g>
+      </defs>
+      <use href="#waveOutline" fill="url(#waveSurface)" />
+      <g fill="none">
+        <use href="#waveOutline" stroke="url(#wavePrism)" strokeWidth="13" opacity=".42" className="waveHalo" />
+        <use href="#waveOutline" stroke="url(#wavePrism)" strokeWidth="6" opacity=".29" />
+        <use href="#waveOutline" stroke="url(#waveGlint)" strokeWidth="4" />
+        <use href="#waveOutline" stroke="#16364b" strokeWidth="1.8" opacity=".35" />
+        <use href="#waveOutline" stroke="url(#wavePrism)" strokeWidth="1.1" />
+        <use href="#waveOutline" stroke="url(#waveGlint)" strokeWidth="1.4" transform="translate(0 -2)" />
+      </g>
+    </svg>
   );
 }
 

@@ -1934,3 +1934,74 @@ label:has(> .hotelDateControl) > span { overflow-wrap: anywhere; }
 @media (max-width: 359px) {
   .travelSearchGrid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the contour out of flow to preserve the existing video dimensions. */
+.waveGlass {
+  --bleed: clamp(16px, calc(50vw - 602px), 80px);
+  position: absolute;
+  inset: -18px calc(-1 * var(--bleed));
+  width: calc(100% + 2 * var(--bleed));
+  height: calc(100% + 36px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+}
+.waveGlass path { vector-effect: non-scaling-stroke; }
+.waveHalo { filter: blur(4px); }
+.waveStacked, .waveCompact { display: none; }
+
+.travelHeroContent :is(.travelIntro, .travelSearchShell, .hotelCatalogSearch) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.travelHeroContent :is(.travelIntro, .travelSearchShell, .travelMobileIntro)::before { content: none; }
+.travelHeroContent :is(h1, h2, p, label, .travelField > span, .travelTrustRow, small, .travelServiceTabs button:not(.active)) {
+  text-shadow: 0 1px 3px #00172e, 0 1px 9px #00172e, 0 0 16px #002336;
+}
+.travelHeroContent .travelServiceTabs button,
+.travelHeroContent .travelField > div,
+.travelHeroContent .hotelCatalogInput :is(input, button),
+.travelHeroContent .travelSearchButton,
+.travelHeroContent .travelNearbyButton { border-radius: 999px; }
+.travelHeroContent .heroPreference {
+  background: linear-gradient(105deg, #04536266, #00374a33);
+  border-radius: 20px;
+  text-shadow: 0 1px 4px #00182a;
+}
+.travelHeroContent .heroPreference input { text-shadow: inherit; }
+.travelHeroContent .travelSearchButton {
+  background: linear-gradient(105deg, #03bdcf, #204bcc 23%, #5a29c7 46%, #bb347c 73%, #fb6064);
+  text-shadow: 0 1px 4px #371252;
+}
+@media (min-width: 1081px) {
+  .travelHeroContent .travelServiceTabs {
+    margin-inline: 9% 7%;
+    background: linear-gradient(#ffffff1c, #e0ffff10) center / 100% calc(100% - 18px) no-repeat;
+    border-radius: 999px;
+  }
+  .travelHeroContent .travelServiceTabs button { padding-inline: 3px; }
+}
+@media (max-width: 1080px) {
+  .waveWide { display: none; }
+  .waveStacked { display: inline; }
+  .waveGlass { --bleed: 7px; }
+  .travelHeroContent .travelMobileIntro { top: 6px; }
+}
+@media (min-width: 1081px) and (max-width: 1339px) {
+  .waveWide { display: none; }
+  .waveCompact { display: inline; }
+}
+@media (min-width: 1081px) {
+  .travelHeroContent:has(.hotelCatalogResults, #service-tab-hotels[aria-selected="false"]) .waveWide { display: none; }
+  .travelHeroContent:has(.hotelCatalogResults, #service-tab-hotels[aria-selected="false"]) .waveCompact { display: inline; }
+}
+.travelHeroContent .travelServiceTabs button:not(.active):not(:hover) {
+  color: white;
+  background-color: #133b502e;
+}
+.travelHeroContent :is(.travelField input, .travelField select, .hotelCatalogInput input, .heroPreference input) {
+  text-shadow: 0 1px 4px #00182a, 0 0 8px #00182a;
+}

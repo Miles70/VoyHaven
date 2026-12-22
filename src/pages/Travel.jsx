@@ -1,5 +1,5 @@
 import HotelDeals from "../components/HotelDeals.jsx";
-import { dealCandidates, showcaseDeals } from "../services/hotelDeals.js";
+import { dealPool, rememberDeals, showcaseDeals } from "../services/hotelDeals.js";
 import SmartStaySearch, { HeroPreference } from "../components/SmartStaySearch.jsx";
 import { FIRST_PAGE, MORE, countryCode, dailyCities, rankShowcase, recentCity } from "../services/showcase.js";
 import { findAvailableHotelPage } from "../services/availableHotelPage.js";
@@ -316,6 +316,8 @@ function ShowcaseHotelMedia({ hotel, to, ariaLabel, starLabel, language }) {
 
 function Travel({ hotelsOnly = false }) {
   const [homeSearchParams] = useSearchParams();
+  const dealsOnly = hotelsOnly && homeSearchParams.get("deals") === "1";
+  const [dealState, setDealState] = useState("idle");
   const navigate = useNavigate();
   const autoSearchStarted = useRef(false);
   const searchRequestId = useRef(0);
@@ -429,7 +431,7 @@ function Travel({ hotelsOnly = false }) {
 
   const runInitialSearch = useEffectEvent(() => {
     if (
-      homeSearchParams.get("auto") !== "1" ||
+      dealsOnly || homeSearchParams.get("auto") !== "1" ||
       autoSearchStarted.current
     ) {
       return;
@@ -463,7 +465,36 @@ function Travel({ hotelsOnly = false }) {
       window.clearInterval(refreshTimer);
       document.removeEventListener("visibilitychange", refreshShowcase);
     };
-  }, [checkin, checkout, adults]);
+  }, [checkin, checkout, adults, dealsOnly]);
+
+  async function loadDeals(request, excluded) {
+    dealRequest.current = request;
+    setDealState("loading");
+    try {
+      const pool = await dealPool(listHotels, excluded, Date.now());
+      if (dealRequest.current !== request) return;
+      const hotelIds = [...pool.keys()];
+      const response = hotelIds.length
+        ? await searchHotelRates({ hotelIds, checkin, checkout, adults, maxRatesPerHotel: 5 })
+        : null;
+      if (dealRequest.current !== request) return;
+      const matches = buildResults(response).filter(h => pool.has(h.hotelId)).map(h => {
+        const meta = pool.get(h.hotelId);
+        return { ...h, name: h.name || meta.name, main_photo: h.main_photo || meta.mainPhoto,
+          showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
+          showcaseCountryCode: countryCode(h.country_code, h.countryCode, h.country, meta.countryCode),
+          showcaseCity: h.city_name || h.cityName || meta.cityName };
+      }).filter(h => h.name && h.showcaseCountryCode && h.showcaseCity);
+      const deals = showcaseDeals(matches);
+      rememberDeals(deals);
+      setQuotedDeals(deals);
+      setDealState("success");
+    } catch {
+      if (dealRequest.current !== request) return;
+      setQuotedDeals([]);
+      setDealState("error");
+    }
+  }
 
   async function loadShowcase({ silent = false, more = false } = {}) {
     if (showcaseRefreshingRef.current) return;
@@ -493,24 +524,10 @@ function Travel({ hotelsOnly = false }) {
         candidates: new Map(previous.candidates), ranked: [...previous.ranked],
       };
       if (!pool) {
-        const index = await listIndexedShowcaseHotels(80);
+        const index = await listIndexedShowcaseHotels(80).catch(() => ({ hotels: [] }));
         if (!active()) return;
         const excluded = new Set([SHOWCASE_REPLACED_HOTEL_ID, ...(index.excludedHotelIds || [])]);
-        if (!hotelsOnly) {
-          dealRequest.current = request;
-          const hotelIds = dealCandidates.filter(id => !excluded.has(id));
-          const allowed = new Set(hotelIds);
-          if (!hotelIds.length) setQuotedDeals([]);
-          else searchHotelRates({ hotelIds, checkin, checkout, adults }).then(response => {
-            if (dealRequest.current !== request) return;
-            const matched = buildResults(response).filter(h => allowed.has(h.hotelId) && h.name)
-              .map(h => ({ ...h, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
-                showcaseCountryCode: countryCode(h.country_code, h.countryCode, h.country),
-                showcaseCity: h.city_name || h.cityName }))
-              .filter(h => h.showcaseCountryCode && h.showcaseCity);
-            setQuotedDeals(showcaseDeals(matched));
-          }).catch(() => { if (dealRequest.current === request) setQuotedDeals([]); });
-        }
+        if (!hotelsOnly || dealsOnly) void loadDeals(request, excluded);
         const candidates = new Map();
         for (const item of index.hotels || []) {
           if (item.hotelId && !excluded.has(item.hotelId)) candidates.set(item.hotelId, item);
@@ -579,6 +596,7 @@ function Travel({ hotelsOnly = false }) {
             showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
           });
         }
+        if (!hotelsOnly || dealsOnly) rememberDeals(showcaseDeals(batch));
         pool.ranked.push(...rankShowcase(batch, pool.now, pool.preference, pool.popular));
         if (!silent && !more && pool.ranked.length && pool.ranked.length < target) setShowcaseHotels([...pool.ranked]);
       }
@@ -838,6 +856,21 @@ function Travel({ hotelsOnly = false }) {
   const showcaseCards = currentShowcase.length ? currentShowcase.slice(0, showcaseLimit) : indexedShowcase.slice(0, FIRST_PAGE).map(hotel => ({
     ...hotel, showcaseCheckin: checkin, showcaseCheckout: checkout, showcaseAdults: adults,
   }));
+
+  const deals = (!hotelsOnly || dealsOnly) && <HotelDeals
+        expanded={dealsOnly} language={language}
+        allUrl={`/hotels?${new URLSearchParams({ deals: "1", checkin, checkout, adults: String(adults), lang: language })}`}
+        homeUrl={`/?${new URLSearchParams({ checkin, checkout, adults: String(adults), lang: language })}`}
+        statusText={t(dealState === "loading" || showcaseState === "loading" ? "travelPage.runtime.searching"
+          : dealState === "error" || showcaseState === "error" ? "travelPage.runtime.serviceUnavailable" : "travelPage.runtime.noAvailability")}
+        hotels={[...quotedDeals.filter(h => h.showcaseCheckin === checkin &&
+        h.showcaseCheckout === checkout && h.showcaseAdults === adults), ...currentShowcase]} detailsUrl={hotelDetailsUrl}
+        locationText={h => <>
+          <img alt="" width="20" height="15" loading="lazy" src={countryFlagImage(h.showcaseCountryCode)} /> {h.showcaseCity} · {countryName(h.showcaseCountryCode, language)}
+        </>}
+        stayText={h => stayPriceLabel({ ...hotelStay(h), t })} />;
+
+  if (dealsOnly) return <main className="travelPage">{deals}</main>;
 
   return (
     <main className="travelPage">
@@ -1345,12 +1378,7 @@ function Travel({ hotelsOnly = false }) {
 
       {!hotelsOnly && <DestinationDiscovery hotels={indexedShowcase.length ? indexedShowcase : showcaseHotels} checkin={checkin} checkout={checkout} adults={adults} />}
 
-      {!hotelsOnly && <HotelDeals hotels={[...quotedDeals.filter(h => h.showcaseCheckin === checkin &&
-        h.showcaseCheckout === checkout && h.showcaseAdults === adults), ...currentShowcase]} language={language} detailsUrl={hotelDetailsUrl}
-        locationText={h => <>
-          <img alt="" width="20" height="15" loading="lazy" src={countryFlagImage(h.showcaseCountryCode)} /> {h.showcaseCity} · {countryName(h.showcaseCountryCode, language)}
-        </>}
-        stayText={h => stayPriceLabel({ ...hotelStay(h), t })} />}
+      {deals}
 
       <section className="travelRoutesSection" aria-live="polite">
         <div className="travelContainer">

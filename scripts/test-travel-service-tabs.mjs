@@ -17,7 +17,8 @@ try {
     catalogRequests++;
     payload = {hotelIds:['service-tabs-fixture'],total:1};
    } else if(url.pathname === '/api/hotels/rates') {
-    payload = {data:[{hotelId:'service-tabs-fixture',roomTypes:[{offerId:'tabs-offer',suggestedSellingPrice:{amount:100,currency:'USD'},rates:[]}]}],hotels:[{id:'service-tabs-fixture',name:'Service tabs fixture hotel',stars:5}]};
+    const body = r.request().postDataJSON();
+    payload = {smartSearch:body.aiSearch === 'Antalya' && body.naturalLanguage && !body.searchDestination, data:[{hotelId:'service-tabs-fixture',roomTypes:[{offerId:'tabs-offer',suggestedSellingPrice:{amount:100,currency:'USD'},rates:[]}]}],hotels:[{id:'service-tabs-fixture',name:'Service tabs fixture hotel',stars:5}]};
    }
    return r.fulfill({json:payload});
   });
@@ -26,6 +27,12 @@ try {
    await page.goto(server.base+path);
    const tabs=page.locator('.travelServiceTabs');await tabs.waitFor();
    assert.equal(await tabs.getByRole('tab').count(),4);
+   if (path.startsWith('/hotels')) {
+    await page.locator('.travelSearchCard input[type=text]').fill('Antalya');
+   } else {
+    assert.equal(await page.locator('.travelSearchCard input[type=text]').count(),0);
+    await page.locator('#heroPreference').fill('Antalya');
+   }
    await page.locator('.travelSearchCard button[type=submit]').click();
    await page.locator('.travelHotelResults').waitFor({state:'visible'});
    assert.equal(await page.locator('.travelHotelResults .travelHotelCard').count(),1);

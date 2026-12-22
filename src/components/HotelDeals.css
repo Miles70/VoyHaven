@@ -1,18 +1,72 @@
-.vhDeals { background:linear-gradient(110deg,#071c35,#0b3646); color:white; padding:clamp(24px,4vw,46px) 0; }
-.vhDealHead,.vhDealButtons,.vhDealHead h2,.vhDealInfo div { display:flex; align-items:center; gap:10px }
-.vhDealHead { justify-content:space-between; margin-bottom:20px; flex-wrap:wrap }
-.vhDealHead h2 { font-size:clamp(1.35rem,2.4vw,2rem); letter-spacing:-.035em; margin:0; color:white }
-.vhDealHead h2 svg { color:#6ff4df }
-.vhDealHead p { color:#d4e6ed; margin:7px 0 0; font-size:.86rem; line-height:1.5 }
-.vhDealButtons button { width:44px; height:44px; border:1px solid #ffffff55; color:white; background:#ffffff10; border-radius:50%; cursor:pointer; display:grid; place-items:center }
-.vhDealButtons button:hover { background:#ffffff30 }
-.vhDealButtons svg { width:19px }
-.vhDeals:dir(rtl) .vhDealButtons svg { transform:scaleX(-1) }
-.vhDealTrack { display:flex; gap:18px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none }
-.vhDealTrack::-webkit-scrollbar { display:none }
-.vhDeal { position:relative; isolation:isolate; display:flex; align-items:flex-end; flex:0 0 calc((100% - 36px)/3); min-width:0; min-height:295px; background:#163b57; border-radius:22px; overflow:hidden; text-decoration:none; color:white; scroll-snap-align:start }
-.vhDealTrack:is([data-count="2"],[data-count="3"]) .vhDeal { flex-basis:46% }
-.vhDealTrack[data-count="2"] .vhDeal { flex-basis:70% }
+.vhDeals {
+  background: radial-gradient(ellipse at 70% 35%, #15516b 0%, transparent 55%),
+    radial-gradient(ellipse at 12% 105%, #143f51, transparent 48%), #071931;
+  color: white;
+  padding-block: clamp(32px,4vw,60px);
+}
+.vhDeals > .travelContainer {
+  display: grid;
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  align-items: center;
+  gap: 18px;
+}
+.vhDealHead :is(h1,h2) {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem,3.6vw,3.45rem);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  background: linear-gradient(115deg, white 18%, #74f6e2 65%, #b5dfff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.vhDealHead p { color:#d4e6ed; margin:18px 0 0; font-size:.96rem; line-height:1.65; text-wrap:balance; }
+.vhDealsLink {
+  display:inline-flex; align-items:center; gap:9px; margin-top:24px; padding:13px 21px;
+  border:1px solid #a4ffef; border-radius:999px; background:linear-gradient(115deg,#a2ffdf,#74deff);
+  color:#04273e; text-decoration:none; font-weight:750; font-size:.93rem;
+}
+.vhDealsLink:hover { filter:brightness(1.09); }
+.vhDealProgress { margin-top:27px; display:flex; align-items:center; gap:14px; font-size:.83rem; color:#daeeff; font-variant-numeric:tabular-nums; }
+.vhDealProgress > i { width:130px; height:3px; background:#ffffff33; }
+.vhDealProgress i i { display:block; height:100%; background:#74f6e2; }
+.vhDealTrack {
+  position:relative; display:grid; place-items:center; isolation:isolate;
+  height:clamp(350px,32vw,420px); overflow:clip; touch-action:pan-y pinch-zoom;
+}
+.vhDeal {
+  position:relative; isolation:isolate; display:flex; align-items:flex-end;
+  min-width:0; background:#163b57; border-radius:24px; overflow:hidden;
+  text-decoration:none; color:white; border:1px solid #ffffff4d;
+}
+.vhDealTrack .vhDeal {
+  position:absolute; width:47%; height:95%; z-index:3;
+  transform:perspective(1100px) translateX(0) rotateY(0) scale(1);
+  box-shadow:0 9px 26px #020b1c66; border-color:#bcfffbc2;
+}
+.vhDealTrack .vhDeal[data-position="1"],.vhDealTrack .vhDeal[data-position="-1"] {
+  transform:perspective(1100px) translateX(var(--shift, 38%)) rotateY(var(--angle, -16deg)) scale(.83);
+  z-index:2; filter:brightness(.68);
+}
+.vhDealTrack .vhDeal[data-position="-1"] { --shift:-38%; --angle:16deg; }
+.vhDealTrack .vhDeal[data-position="2"],.vhDealTrack .vhDeal[data-position="-2"] {
+  transform:perspective(1100px) translateX(var(--shift, 68%)) rotateY(var(--angle, -21deg)) scale(.66);
+  z-index:1; filter:brightness(.42);
+}
+.vhDealTrack .vhDeal[data-position="-2"] { --shift:-68%; --angle:21deg; }
+.vhDealTrack[data-count="1"] .vhDeal { width:96%; }
+.vhDealTrack[data-count="2"] .vhDeal { width:65%; }
+.vhDealTrack[data-count="2"] .vhDeal[data-position="0"] { transform:translateX(-19%); }
+.vhDealTrack[data-count="2"]:dir(rtl) .vhDeal[data-position="0"] { transform:translateX(19%); }
+.vhDealInfo div { display:flex; align-items:center; gap:10px; }
+.vhDealInfo span img { width:20px; height:15px; vertical-align:middle; }
+.vhAllDeals { min-height:70vh; }
+.vhAllDeals > .travelContainer { display:block; }
+.vhAllDeals .vhDealHead { margin-bottom:30px; }
+.vhDealGrid { display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); }
+.vhDealGrid .vhDeal { min-height:340px; }
 .vhDealImage,.vhDeal::after { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover }
 .vhDeal::after { content:""; z-index:-1; background:linear-gradient(0deg,#051326fa,#06172cd9 30%,transparent 85%); box-shadow:inset 0 0 0 1px #ffffff30; border-radius:inherit }
 .vhDeal b { position:absolute; top:18px; inset-inline-start:18px; background:#89ffdf; color:#032a38; border-radius:30px; padding:7px 13px; font-size:1rem; box-shadow:0 3px 16px #04192d40 }
@@ -22,36 +76,34 @@
 .vhDealInfo div { flex-wrap:wrap }
 .vhDealInfo strong { color:#89ffdf; font-size:1.4rem }
 .vhDealInfo del { color:#d5e0ed; font-size:.9rem }
-.vhDealInfo svg { margin-inline-start:auto }
 .vhDeals :focus-visible { outline:3px solid #ffcd76; outline-offset:-4px }
 .travelFilterPanel .vhDealOnly { display:inline-flex; gap:8px; align-items:center; margin-top:14px; font-size:.9rem; font-weight:650; cursor:pointer; color:var(--color-navy) }
 .travelFilterPanel .vhDealOnly input { width:18px; height:18px; min-height:0; margin:0; accent-color:#06756c; appearance:auto }
 .travelHotelPrice .vhSavings { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; justify-content:flex-end; color:#096659; font-size:.84rem }
 .vhSavings del { color:#59687b; font-weight:500 }
-@media(max-width:960px) { .vhDeal { flex-basis:46% } }
-@media(max-width:640px) {
-  .vhDealTrack { gap:12px }
-  .vhDeals .vhDealTrack[data-count] .vhDeal { flex-basis:89%; min-height:275px }
-  .vhDealHead { gap:14px }
-  .vhDealButtons { margin-inline-start:auto }
-  .vhDealInfo { padding:80px 15px 16px }
-}
-.vhDeals .vhDealTrack[data-count="1"] .vhDeal { flex-basis:100% }
-@media(prefers-reduced-motion:no-preference) {
-  .vhDealImage { transition:transform .6s ease }
-  .vhDeal:hover .vhDealImage { transform:scale(1.055) }
-}
-
 .vhPhotoCount { position:absolute; inset-inline-end:18px; top:18px; padding:6px 12px; color:white; background:#071c35cb; border-radius:32px; font-weight:700 }
 @media (prefers-reduced-motion:no-preference) {
-  .vhDeal .vhDealFrame { animation:vhPhotoIn .7s ease-out both }
-  @keyframes vhPhotoIn { from { opacity:0; transform:scale(1.04) } to { opacity:1; transform:scale(1) } }
+  .vhDealTrack .vhDeal { transition:transform .72s cubic-bezier(.2,.7,.25,1),filter .55s, z-index .62s; }
+  .vhDealProgress i i { transition:width .5s; }
+  .vhDealFrame { animation:vhPhotoIn .65s ease-out; }
+  @keyframes vhPhotoIn { from { opacity:0; } }
 }
-@media (min-width:800px) {
-  .vhDeals .vhDealTrack[data-count="1"] .vhDeal { min-height:320px; align-items:center; background:#112d46 }
-  .vhDealTrack[data-count="1"] .vhDealImage { width:62%; inset-inline-start:auto; inset-inline-end:0 }
-  .vhDealTrack[data-count="1"] .vhDeal::after { background:linear-gradient(90deg,#112d46 38%,transparent 65%) }
-  .vhDealTrack[data-count="1"]:dir(rtl) .vhDeal::after { background:linear-gradient(270deg,#112d46 38%,transparent 65%) }
-  .vhDealTrack[data-count="1"] .vhDealInfo { width:40%; padding:66px 26px 24px }
-  .vhDealTrack[data-count="1"] h3 { -webkit-line-clamp:4; font-size:1.5rem }
+@media(max-width:960px) {
+  .vhDeals > .travelContainer { grid-template-columns:minmax(0,1fr); }
+  .vhDealHead { text-align:center; }
+  .vhDealHead p { margin-top:10px; }
+  .vhDealsLink { margin-top:15px; }
+  .vhDealProgress { display:none; }
+}
+@media(max-width:640px) {
+  .vhDealTrack { height:340px; }
+  .vhDealTrack .vhDeal { width:78%; }
+  .vhDealTrack[data-count="2"] .vhDeal { width:76%; }
+  .vhDealTrack[data-count="2"] .vhDeal[data-position="0"] { transform:translateX(-10%); }
+  .vhDealTrack[data-count="2"]:dir(rtl) .vhDeal[data-position="0"] { transform:translateX(10%); }
+  .vhDealInfo { padding:72px 14px 16px; }
+  .vhDealInfo h3 { font-size:1.07rem; }
+  .vhDealInfo strong { font-size:1.16rem; }
+  .vhDealInfo div { gap:6px; }
+  .vhDealHead p { font-size:.85rem; }
 }

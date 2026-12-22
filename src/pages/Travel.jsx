@@ -670,7 +670,7 @@ function Travel({ hotelsOnly = false }) {
         if (!hotels.length) throw new Error(t("stayDiscovery.empty"));
         completedSearch.current = selection;
         setResultSelection(selection);
-        setSmart({ hotels, query: smartQuery });
+        setSmart({ hotels, query: smartQuery, budgetReference: rates.budgetReference });
         setSearchState("success");
         return;
       }
@@ -766,7 +766,7 @@ function Travel({ hotelsOnly = false }) {
       const rates = await searchSmartRates(selection, query);
       if (completedSearch.current !== selection) return;
       const hotels = smartMatches(rates);
-      setSmart(hotels.length ? { hotels, query } : { error: "empty", query });
+      setSmart(hotels.length ? { hotels, query, budgetReference: rates.budgetReference } : { error: "empty", query, budgetReference: rates.budgetReference });
     } catch {
       if (completedSearch.current === selection) setSmart({ error: "failed", query });
     }
@@ -1195,6 +1195,9 @@ function Travel({ hotelsOnly = false }) {
                   }
                 }} />
             )}
+            {smart?.budgetReference && <p role="status" className="travelFilterEmpty">
+              {money(smart.budgetReference.amount, smart.budgetReference.currency)} ≈ {money(smart.budgetReference.approximateAmount, smart.budgetReference.approximateCurrency)} · ECB {smart.budgetReference.date}
+            </p>}
             {!visibleResults.length && <p className="travelFilterEmpty" role="status">{searchState === "choosing" ? t("stayDiscovery.description") : searchState === "error" ? searchError : t("discovery.empty")}</p>}
             <div className="travelHotelGrid">
               {visibleResults.map((hotel) => (

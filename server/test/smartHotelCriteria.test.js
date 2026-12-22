@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { smartHotelCriteria, smartProviderFilters, verifySmartRates } from '../src/services/smartHotelCriteria.js';
+import { smartHotelCriteria, smartProviderFilters, smartSearchScope, verifySmartRates } from '../src/services/smartHotelCriteria.js';
 
 const stay = { checkin: '2027-06-10', checkout: '2027-06-12' };
 function offer(id, amount, boardType, currency = 'USD') {
@@ -36,4 +36,36 @@ test('star class, pool, beach, meal and stay budgets are independently enforced'
   }
   const mixed = { hotels, data: [{ hotelId: 'five', roomTypes: [{ ...offers[1], rates: [{ boardType: 'AI' }, { boardType: 'RO' }] }] }] };
   assert.equal((await verifySmartRates(mixed, smartHotelCriteria('all inclusive'), stay, catalog)).data.length, 0);
+});
+
+test('minimum star qualifiers preserve better classifications; exact five still excludes everything else', async () => {
+  for (const query of ['Antalya en az 4 yıldızlı oteller', 'at least 4 stars in Barcelona', 'Paris 4 stars or more']) {
+    const criteria = smartHotelCriteria(query);
+    assert.deepEqual(smartProviderFilters(criteria).starRating, [4, 4.5, 5]);
+    assert.deepEqual((await verifySmartRates(result, criteria, stay, catalog)).hotels.map(h => h.id), ['five', 'four']);
+  }
+  assert.deepEqual(smartProviderFilters(smartHotelCriteria('5 yıldızlı oteller')).starRating, [5]);
+});
+test('grouped, decimal, and inflected Turkish budgets are not mistaken for partial amounts', () => {
+  for (const [query, amount, currency] of [
+    ['under 1,000 USD', 1000, 'USD'], ['EUR 1.000,50', 1000.5, 'EUR'],
+    ['GBP 1,000.50', 1000.5, 'GBP'], ['1.000 EUR', 1000, 'EUR'],
+    ['Antalya 150 doların altına 5 yıldızlı otel', 150, 'USD'],
+    ['en fazla 12.500 TL', 12500, 'TRY'],
+  ]) {
+    const b = smartHotelCriteria(query).budget;
+    assert.equal(b.amount, amount, query);
+    assert.equal(b.currency, currency, query);
+  }
+  assert.equal(smartHotelCriteria('150 doların altına').budget.exclusive, true);
+  assert.throws(() => smartHotelCriteria('USD 1,23,45'), /Invalid hotel budget/);
+});
+test('country-only five star searches use verified destination code; no unrelated countries leak', async () => {
+  for (const [query, code] of [['İspanya’da 5 yıldızlı oteller', 'ES'], ['Thailand 5 star hotels', 'TH'], ['Fransa 5 yıldızlı otel', 'FR']]) {
+    const c = smartHotelCriteria(query);
+    const scope = await smartSearchScope({ aiSearch: c.prompt }, c, async () => ({ countryCode: code }));
+    assert.equal(scope.countryCode, code);
+    const data = { hotels: [{ ...hotels[0], country_code: code }, { ...hotels[1], stars: 5, country_code: 'US' }], data: result.data };
+    assert.deepEqual((await verifySmartRates(data, c, { ...stay, ...scope }, catalog)).hotels.map(h => h.id), ['five']);
+  }
 });

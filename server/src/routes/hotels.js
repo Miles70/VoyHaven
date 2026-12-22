@@ -1,4 +1,5 @@
 import { smartHotelCriteria, smartProviderFilters, smartSearchScope, verifySmartRates } from "../services/smartHotelCriteria.js";
+import { convertSmartBudget } from "../services/smartBudgetExchange.js";
 import { hotelPromotion } from "../services/hotelPromotion.js";
 import { normalizeAccommodationType } from "../../../shared/accommodationTypes.js";
 import { supportedLanguages } from "../../../shared/languages.js";
@@ -528,12 +529,16 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
           cityName: requiredText(request.body?.cityName, "cityName", 100),
         };
 
+    const currency = isoCode(request.body?.currency || "USD", "currency", 3);
+    const { criteria: verifiedCriteria, budgetReference } = smart
+      ? await convertSmartBudget(criteria, currency)
+      : {};
     const result = await searchNuiteeRates({
       ...location,
       ...(smart && smartProviderFilters(criteria)),
       checkin,
       checkout,
-      currency: isoCode(request.body?.currency || "USD", "currency", 3),
+      currency,
       guestNationality: isoCode(
         request.body?.guestNationality || "TR",
         "guestNationality",
@@ -543,7 +548,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
       margin: await readTravelMargin(),
       includeHotelData: true,
       roomMapping: true,
-      maxRatesPerHotel: boundedInteger(request.body?.maxRatesPerHotel, 3, 1, 10),
+      maxRatesPerHotel: smart && criteria.boardType ? 1 : boundedInteger(request.body?.maxRatesPerHotel, 3, 1, 10),
       limit: smart ? 40 : boundedInteger(request.body?.limit, 100, 1, 200),
       timeout: boundedInteger(request.body?.timeout, 8, 4, 12),
       sessionId: optionalText(request.body?.sessionId, 100) || undefined,
@@ -552,8 +557,8 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
     });
 
     response.set("Cache-Control", "no-store");
-    const verified = smart ? await verifySmartRates(result, criteria, { checkin, checkout, ...location }, listNuiteeHotels) : result;
-    response.json({ ...normalizeRatesResult(verified), ...(smart ? { smartSearch: true } : {}) });
+    const verified = smart ? await verifySmartRates(result, verifiedCriteria, { checkin, checkout, ...location }, listNuiteeHotels) : result;
+    response.json({ ...normalizeRatesResult(verified), ...(smart ? { smartSearch: true, ...(budgetReference ? { budgetReference } : {}) } : {}) });
   } catch (error) {
     next(error);
   }

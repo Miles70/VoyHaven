@@ -9,6 +9,19 @@ const boards = [
   ['RO', /\b(?:room[ -]only|sadece oda)\b/iu],
 ];
 
+// Accept both 1,000.50 and 1.000,50 without treating a tail as a new amount.
+const amountPattern = String.raw`\d+(?:[.,]\d+)*`;
+const currencyPattern = String.raw`(?:usd|eur|try|gbp|dolar(?:in)?|dollars?|euro(?:nun|s)?|tl|[$€£₺])`;
+const budgetPattern = new RegExp(String.raw`(?<![\p{L}\d.,])(${currencyPattern})\s*(${amountPattern})(?![\d.,])|(?<![\d.,])(${amountPattern})\s*(${currencyPattern})(?![\p{L}])`, 'u');
+
+function parseAmount(raw) {
+  if (/^\d+$/u.test(raw)) return Number(raw);
+  if (/^\d+[.,]\d{1,2}$/u.test(raw)) return Number(raw.replace(',', '.'));
+  if (/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/u.test(raw)) return Number(raw.replaceAll(',', ''));
+  if (/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/u.test(raw)) return Number(raw.replaceAll('.', '').replace(',', '.'));
+  return NaN;
+}
+
 const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
 
 export function smartHotelCriteria(query) {
@@ -16,12 +29,20 @@ export function smartHotelCriteria(query) {
   const star = text.match(/(?:\b([1-5](?:[.,]5)?|five|bes)[\s-]*(?:stars?\b|yildiz(?:li)?)|([1-5])\s*★)/u);
   const starValue = star?.[1] || star?.[2];
   const stars = starValue ? Number(['five', 'bes'].includes(starValue) ? 5 : starValue.replace(',', '.')) : null;
+  const minimumStars = Boolean(star && (
+    /(?:\bat least|\bminimum|\bmin|\ben az|\basgari)\s*$/u.test(text.slice(0, star.index)) ||
+    /^\s*(?:or more|and above|and up|ve uzeri|ve ustu|veya daha fazla|\+)/u.test(text.slice(star.index + star[0].length))
+  ));
   const board = boards.find(([, pattern]) => pattern.test(text));
   const boardMatch = board && text.match(board[1]);
   // The displayed offer is a stay total. Only an explicit nightly budget is multiplied by nights.
-  const money = text.match(/(?:\b(usd|eur|try|gbp)|([$€£₺]))\s*(\d+(?:[.,]\d{1,2})?)(?![\d.,])|\b(\d+(?:[.,]\d{1,2})?)\s*(usd|eur|try|gbp|dolar|dollars?|euros?|tl|[$€£₺])/u);
-  const unit = money?.[1] || money?.[2] || money?.[5];
-  const currencies = { '$': 'USD', dolar: 'USD', dollar: 'USD', dollars: 'USD', '€': 'EUR', euro: 'EUR', euros: 'EUR', '₺': 'TRY', tl: 'TRY', '£': 'GBP' };
+  const money = text.match(budgetPattern);
+  const unit = money?.[1] || money?.[4];
+  const amount = money ? parseAmount(money[2] || money[3]) : null;
+  if (money && (!Number.isFinite(amount) || amount <= 0)) {
+    throw Object.assign(new Error('Invalid hotel budget amount.'), { statusCode: 400 });
+  }
+  const currencies = { '$': 'USD', dolar: 'USD', dolarin: 'USD', dollar: 'USD', dollars: 'USD', '€': 'EUR', euro: 'EUR', euronun: 'EUR', euros: 'EUR', '₺': 'TRY', tl: 'TRY', '£': 'GBP' };
   // For a plain destination plus exact criteria, the structured city search covers the city's inventory.
   // Any residual style, brand or other preference stays with semantic search.
   let destination = text;
@@ -30,25 +51,25 @@ export function smartHotelCriteria(query) {
   }
   destination = destination
     .replace(/['’](?:da|de|ta|te)\b/g, ' ')
-    .replace(/\b(?:on the beach|denize sifir|sahile sifir|per night|a night|gece basi|up to|less than|en fazla)\b/g, ' ')
-    .replace(/\b(?:hotels?|otelleri?|otel|in|with|a|and|ve|beach[ -]?front|pools?|havuzlu|havuz|under|below|maximum|max|gecelik|nightly|toplam|total|altinda)\b/g, ' ')
+    .replace(/\b(?:on the beach|denize sifir|sahile sifir|per night|a night|gece basi|up to|less than|en fazla|at least|en az|or more|and above|and up|ve uzeri|ve ustu|veya daha fazla)\b/g, ' ')
+    .replace(/\b(?:hotels?|otelleri?|otel|in|with|a|and|ve|beach[ -]?front|pools?|havuzlu|havuz|under|below|maximum|max|minimum|min|asgari|gecelik|nightly|toplam|total|altinda|altina|alti)\b/g, ' ')
     .replace(/[,;]+/g, ' ').trim().replace(/\s+/g, ' ');
   return {
     destination: (stars || board) && /^[\p{L}][\p{L} -]{1,55}$/u.test(destination) ? destination : '',
-    stars, boardType: board?.[0],
+    stars, minimumStars, boardType: board?.[0],
     pool: /\b(?:pool\b|pools\b|havuz(?:lu|u)?\b)/u.test(text),
     beachfront: /\b(?:beach[ -]?front|on the beach|denize sifir|sahile sifir)\b/u.test(text),
-    budget: money ? { amount: Number((money[3] || money[4]).replace(',', '.')), currency: currencies[unit] || unit.toUpperCase(),
+    budget: money ? { amount, currency: currencies[unit] || unit.toUpperCase(),
       nightly: /\b(?:gecelik|gece basi|per night|a night|nightly)|\/night/u.test(text),
-      exclusive: /\b(?:under|below|less than|altinda|alti)\b/u.test(text) } : null,
+      exclusive: /\b(?:under|below|less than|altinda|altina|alti)\b/u.test(text) } : null,
     // Meal availability belongs to individual rates. Let semantic search retrieve the hotel/location.
     prompt: board ? (query.slice(0, boardMatch.index) + ' ' + query.slice(boardMatch.index + boardMatch[0].length)).replace(/\s+/g, ' ').trim() || 'hotels' : query,
   };
 }
 
-export function smartProviderFilters({ stars, boardType, pool, beachfront }) {
+export function smartProviderFilters({ stars, minimumStars, boardType, pool, beachfront }) {
   return {
-    ...(stars && { starRating: [stars] }),
+    ...(stars && { starRating: minimumStars ? Array.from({ length: Math.round((5 - stars) * 2) + 1 }, (_, i) => stars + i / 2) : [stars] }),
     ...(boardType && { boardType }),
     // Pool IDs are alternatives. For both criteria use beachfront upstream, then check both locally.
     ...(beachfront ? { facilities: [beachfrontId] } : pool ? { facilities: poolIds } : {}),
@@ -56,12 +77,14 @@ export function smartProviderFilters({ stars, boardType, pool, beachfront }) {
 }
 
 export async function verifySmartRates(result, criteria, stay, readCatalog) {
-  const { stars, boardType, pool, beachfront, budget } = criteria;
+  const { stars, minimumStars, boardType, pool, beachfront, budget } = criteria;
   const hotels = new Map((result.hotels || []).map(h => [h.id, h]));
   const nights = (Date.parse(stay.checkout) - Date.parse(stay.checkin)) / 86400000;
   const candidates = (result.data || []).flatMap(row => {
     const hotel = hotels.get(row.hotelId);
-    if (!hotel || (stars && Number(hotel.stars) !== stars)) return [];
+    const starClass = Number(hotel?.stars);
+    if (!hotel || (stars && (!Number.isFinite(starClass) || starClass < 1 || starClass > 5 ||
+      (minimumStars ? starClass < stars : starClass !== stars)))) return [];
     if (stay.cityName && fold(hotel.city_name || '') !== fold(stay.cityName)) return [];
     if (stay.countryCode && hotel.country_code?.toUpperCase() !== stay.countryCode) return [];
     const roomTypes = (row.roomTypes || []).filter(room => {
@@ -98,6 +121,13 @@ export async function smartSearchScope(scope, criteria, resolveDestination) {
   // A fuzzy Places match must never discard words in the original prompt.
   if (place.cityName && fold(place.cityName) === criteria.destination && place.countryCode) {
     return { countryCode: place.countryCode, cityName: place.cityName };
+  }
+  // Country-only results are exact matches from the resolver's country index.
+  if (place.countryCode && !place.cityName && !place.placeId && place.latitude === undefined) {
+    return { ...scope, countryCode: place.countryCode };
+  }
+  if (place.latitude !== undefined && place.longitude !== undefined && place.radius) {
+    return { ...scope, latitude: place.latitude, longitude: place.longitude, radius: place.radius };
   }
   return scope;
 }

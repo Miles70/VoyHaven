@@ -22,13 +22,34 @@ const copy = {
   pl: ["Szukaj z AI", "Spokojny hotel z basenem przy plaży", "Wszystkie wyniki", "Brak dopasowań. Pierwotne wyniki.", "AI niedostępna. Pierwotne wyniki."],
 };
 
+const destinationPrompt = {
+  en: "Enter your destination",
+  tr: "Gitmek istediğin yeri yaz",
+  de: "Reiseziel eingeben",
+  fr: "Saisissez votre destination",
+  ru: "Введите направление",
+  es: "Introduce tu destino",
+  ar: "أدخل وجهتك",
+  pt: "Digite seu destino",
+  it: "Inserisci la destinazione",
+  zh: "输入目的地",
+  nl: "Vul je bestemming in",
+  nb: "Skriv inn reisemålet ditt",
+  sv: "Ange ditt resmål",
+  da: "Indtast dit rejsemål",
+  fi: "Kirjoita matkakohde",
+  ja: "目的地を入力",
+  ko: "여행지를 입력하세요",
+  pl: "Wpisz cel podróży",
+};
+
 export function HeroPreference({ language, value, onChange, disabled, busy }) {
-  const [label, example] = copy[language] || copy.en;
+  const [label] = copy[language] || copy.en;
   return (
     <div className="heroPreference">
       <label htmlFor="heroPreference"><Sparkles size={16} aria-hidden="true" />{label}</label>
       <input id="heroPreference" type="search" autoComplete="off" maxLength={180}
-        placeholder={language === "tr" ? "Antalya’da denize sıfır havuzlu otel" : language === "en" ? "Beach hotel with a pool in Antalya" : example}
+        placeholder={destinationPrompt[language] || destinationPrompt.en}
         value={value} onChange={event => onChange(event.target.value)} disabled={disabled} />
       <button type="button" aria-label={label} disabled={disabled}
         onClick={event => {

@@ -75,14 +75,14 @@ try {
     await page.goto(`${server.base}/?lang=tr`);
     const field=page.getByLabel(copy.tr.label,{exact:true});
     const destination=page.locator('.travelSearchCard input[type=text]');
-    assert.equal(await destination.inputValue(),'');
+    assert.equal(await destination.count(),0);
     const savedCheckout=await page.locator('.travelSearchCard input[type=date]').nth(1).inputValue();
     await page.locator('.travelSearchCard input[type=date]').nth(1).fill('');
 
     await page.locator('.travelStayCategories').getByRole('button',{name:copy.tr.types[219],exact:true}).click();
     await page.locator('.travelResultDestination input[type=search]').waitFor();
     assert.equal(new URL(page.url()).pathname,'/');
-    assert.equal(await destination.inputValue(),'');
+    assert.equal(await destination.count(),0);
     assert.equal(await page.locator('.travelHotelResults .travelHotelCard').count(),0);
     const initialSort=page.locator('.travelFilterSort select');
     const toggle = page.locator('.travelFilterToggle');
@@ -274,6 +274,7 @@ try {
     await page.waitForFunction(()=>globalThis.document.querySelector('.vhPhotoCount')?.textContent==='2 / 2',null,{timeout:13000});
     assert.equal(await rail.locator('b').first().innerText(),'−20%');
     const preference=page.locator('.travelSearchCard .heroPreference input');
+    await page.goto(`${server.base}/hotels?lang=tr`);
     await destination.fill('Lisbon');
     await preference.fill('pool');
     await page.locator('.travelSearchCard .travelSearchButton').click();
@@ -282,7 +283,8 @@ try {
     await results.locator('.smartStay button').click();
     assert.equal(await preference.inputValue(),'');
     await results.locator('.travelHotelCard').nth(2).waitFor({timeout:5000});
-    await destination.fill('');
+    await page.goto(`${server.base}/?lang=tr`);
+    assert.equal(await destination.count(),0);
     await preference.fill('Lisbon pool');
     await page.locator('.heroPreference button').click();
     await results.getByText('Pool Hotel',{exact:true}).first().waitFor({timeout:7000});

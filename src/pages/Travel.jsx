@@ -524,7 +524,7 @@ function Travel({ hotelsOnly = false }) {
         candidates: new Map(previous.candidates), ranked: [...previous.ranked],
       };
       if (!pool) {
-        const index = await listIndexedShowcaseHotels(80).catch(() => ({ hotels: [] }));
+        const index = await listIndexedShowcaseHotels(80);
         if (!active()) return;
         const excluded = new Set([SHOWCASE_REPLACED_HOTEL_ID, ...(index.excludedHotelIds || [])]);
         if (!hotelsOnly || dealsOnly) void loadDeals(request, excluded);

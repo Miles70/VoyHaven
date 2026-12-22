@@ -241,7 +241,13 @@ try {
         await results.getByRole('button',{name:'All results',exact:true}).click();
       } else {
         await page.locator('.smartStay span').filter({hasText:q==='offline'?/unavailable/:/No matches/}).waitFor({timeout:5000});
+        // An explicit AI filter with an error or no matching offers must not show
+        // unfiltered catalog cards as if their criteria were verified.
+        assert.equal(await results.locator('.travelHotelCard').count(),0);
+        assert.equal(await results.locator('.travelLoadMoreButton').count(),0);
+        await results.getByRole('button',{name:'All results',exact:true}).click();
       }
+      await page.waitForFunction(() => globalThis.document.querySelectorAll('.travelHotelResults .travelHotelCard').length === 3);
       assert.equal(await results.locator('.travelHotelCard').count(),3);
       assert.equal(await results.locator('.travelLoadMoreButton').count(),1);
       assert.equal(await page.evaluate(()=>globalThis.document.documentElement.scrollWidth<=globalThis.innerWidth),true);

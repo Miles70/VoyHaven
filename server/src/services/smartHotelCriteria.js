@@ -37,6 +37,9 @@ export function smartHotelCriteria(query) {
   const boardMatch = board && text.match(board[1]);
   // The displayed offer is a stay total. Only an explicit nightly budget is multiplied by nights.
   const money = text.match(budgetPattern);
+  const pool = /\b(?:pool\b|pools\b|havuz(?:lu|u)?\b)/u.test(text);
+  const beachfront = /\b(?:beach[ -]?front|on the beach|denize sifir|sahile sifir)\b/u.test(text);
+  const hard = Boolean(stars || board || money || pool || beachfront);
   const unit = money?.[1] || money?.[4];
   const amount = money ? parseAmount(money[2] || money[3]) : null;
   if (money && (!Number.isFinite(amount) || amount <= 0)) {
@@ -55,10 +58,9 @@ export function smartHotelCriteria(query) {
     .replace(/\b(?:hotels?|otelleri?|otel|in|with|a|and|ve|beach[ -]?front|pools?|havuzlu|havuz|under|below|maximum|max|minimum|min|asgari|gecelik|nightly|toplam|total|altinda|altina|alti)\b/g, ' ')
     .replace(/[,;]+/g, ' ').trim().replace(/\s+/g, ' ');
   return {
-    destination: (stars || board) && /^[\p{L}][\p{L} -]{1,55}$/u.test(destination) ? destination : '',
-    stars, minimumStars, boardType: board?.[0],
-    pool: /\b(?:pool\b|pools\b|havuz(?:lu|u)?\b)/u.test(text),
-    beachfront: /\b(?:beach[ -]?front|on the beach|denize sifir|sahile sifir)\b/u.test(text),
+    destination: hard && /^[\p{L}][\p{L} -]{1,55}$/u.test(destination) ? destination : '',
+    plain: hard && !destination,
+    stars, minimumStars, boardType: board?.[0], pool, beachfront,
     budget: money ? { amount, currency: currencies[unit] || unit.toUpperCase(),
       nightly: /\b(?:gecelik|gece basi|per night|a night|nightly)|\/night/u.test(text),
       exclusive: /\b(?:under|below|less than|altinda|altina|alti)\b/u.test(text) } : null,
@@ -111,6 +113,11 @@ export async function verifySmartRates(result, criteria, stay, readCatalog) {
 
 
 export async function smartSearchScope(scope, criteria, resolveDestination) {
+  // A selected location and hard-only query do not need semantic narrowing.
+  if (criteria.plain && (scope.countryCode || scope.latitude !== undefined)) {
+    const structured = { ...scope }; delete structured.aiSearch;
+    return structured;
+  }
   if (!criteria.destination || Object.keys(scope).length !== 1) return scope;
   let place;
   try {
@@ -124,10 +131,10 @@ export async function smartSearchScope(scope, criteria, resolveDestination) {
   }
   // Country-only results are exact matches from the resolver's country index.
   if (place.countryCode && !place.cityName && !place.placeId && place.latitude === undefined) {
-    return { ...scope, countryCode: place.countryCode };
+    return { countryCode: place.countryCode };
   }
   if (place.latitude !== undefined && place.longitude !== undefined && place.radius) {
-    return { ...scope, latitude: place.latitude, longitude: place.longitude, radius: place.radius };
+    return { latitude: place.latitude, longitude: place.longitude, radius: place.radius };
   }
   return scope;
 }

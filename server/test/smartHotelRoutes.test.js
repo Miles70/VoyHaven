@@ -43,11 +43,15 @@ test('actual hotel rates route sends hard filters and verifies provider offers i
       for (const aiSearch of ['5 yıldızlı otel', '5 star hotels']) {
         const r = await search({ countryCode, cityName, aiSearch });
         assert.deepEqual(sent.at(-1).starRating, [5]);
+        assert.equal(sent.at(-1).aiSearch, undefined);
+        assert.equal(sent.at(-1).limit, 80);
         assert.deepEqual(r.hotels.map(h => h.id), ['five']);
       }
     }
     const r = await search({ naturalLanguage: true, aiSearch: 'İspanya’da 5 yıldızlı oteller her şey dahil en fazla 100 EUR' });
     assert.equal(sent.at(-1).countryCode, 'ES');
+    assert.equal(sent.at(-1).aiSearch, undefined);
+    assert.equal(sent.at(-1).limit, 80);
     assert.equal(sent.at(-1).currency, 'USD');
     assert.equal(sent.at(-1).boardType, 'AI');
     assert.equal(sent.at(-1).maxRatesPerHotel, 1);

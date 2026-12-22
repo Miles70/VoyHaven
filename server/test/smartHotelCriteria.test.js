@@ -64,8 +64,15 @@ test('country-only five star searches use verified destination code; no unrelate
   for (const [query, code] of [['İspanya’da 5 yıldızlı oteller', 'ES'], ['Thailand 5 star hotels', 'TH'], ['Fransa 5 yıldızlı otel', 'FR']]) {
     const c = smartHotelCriteria(query);
     const scope = await smartSearchScope({ aiSearch: c.prompt }, c, async () => ({ countryCode: code }));
-    assert.equal(scope.countryCode, code);
+    assert.deepEqual(scope, { countryCode: code });
     const data = { hotels: [{ ...hotels[0], country_code: code }, { ...hotels[1], stars: 5, country_code: 'US' }], data: result.data };
     assert.deepEqual((await verifySmartRates(data, c, { ...stay, ...scope }, catalog)).hotels.map(h => h.id), ['five']);
   }
+});
+
+test('hard-only filters use a selected city; genuine semantic preferences remain intact', async () => {
+  const city = { countryCode: 'ES', cityName: 'Madrid', aiSearch: '5 star hotels' };
+  assert.deepEqual(await smartSearchScope(city, smartHotelCriteria(city.aiSearch), assert.fail), { countryCode: 'ES', cityName: 'Madrid' });
+  const query = 'romantic boutique 5 star hotel';
+  assert.deepEqual(await smartSearchScope({ ...city, aiSearch: query }, smartHotelCriteria(query), assert.fail), { ...city, aiSearch: query });
 });

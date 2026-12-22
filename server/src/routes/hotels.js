@@ -549,7 +549,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
       includeHotelData: true,
       roomMapping: true,
       maxRatesPerHotel: smart && criteria.boardType ? 1 : boundedInteger(request.body?.maxRatesPerHotel, 3, 1, 10),
-      limit: smart ? 40 : boundedInteger(request.body?.limit, 100, 1, 200),
+      limit: smart ? (location.aiSearch ? 40 : 80) : boundedInteger(request.body?.limit, 100, 1, 200),
       timeout: boundedInteger(request.body?.timeout, 8, 4, 12),
       sessionId: optionalText(request.body?.sessionId, 100) || undefined,
       refundableRatesOnly:

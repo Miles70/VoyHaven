@@ -13,7 +13,7 @@ export default function HotelDeals({ hotels, language, detailsUrl, locationText,
   const start = useRef(null);
   const swiped = useRef(false);
   const [title] = dealLabels(language);
-  const soloId = !expanded && deals.length === 1 ? deals[0].hotelId : null;
+  const soloId = deals.length === 1 ? deals[0].hotelId : null;
   const [gallery, setGallery] = useState(null);
 
   useEffect(() => {
@@ -40,30 +40,30 @@ export default function HotelDeals({ hotels, language, detailsUrl, locationText,
   const count = soloId ? pictures.length : deals.length;
   const index = active % Math.max(count, 1);
   useEffect(() => {
-    if (expanded || count < 2 || focus) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (count < 2 || focus) return;
+    // Reduced motion disables the CSS transition, not the five-second content update.
     const timer = window.setInterval(() => {
       const rect = track.current?.getBoundingClientRect();
-      if (!reduced.matches && !document.hidden && rect && rect.bottom > 0 && rect.top < window.innerHeight) {
+      if (!document.hidden && rect && rect.bottom > 0 && rect.top < window.innerHeight) {
         setActive(i => (i + 1) % count);
       }
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [expanded, count, focus]);
+  }, [count, focus]);
 
   if (!expanded && !deals.length) return null;
   const date = new Intl.DateTimeFormat(language, { month: "short", day: "numeric", timeZone: "UTC" });
   const first = deals[0];
   const Heading = expanded ? "h1" : "h2";
   const rtl = language === "ar";
-  function card(h, position) {
+  function card(h, position, grid = false) {
     const { promotion, suggestedSellingPrice: price } = h.offer;
     const fmt = new Intl.NumberFormat(language, { style: "currency", currency: price.currency || "USD" });
     return <Link key={h.hotelId} to={detailsUrl(h)} state={{ hotel: h }} className="vhDeal"
       data-position={position} tabIndex={position === 0 ? 0 : -1}
       aria-hidden={position !== 0 || undefined}
       onClick={event => {
-        if (swiped.current && event.detail) event.preventDefault();
+        if (!grid && swiped.current && event.detail) event.preventDefault();
       }}>
       <img className="vhDealImage" src={h.main_photo} alt="" loading="lazy" />
       {pictures.length > 1 && <>
@@ -80,7 +80,7 @@ export default function HotelDeals({ hotels, language, detailsUrl, locationText,
     </Link>;
   }
 
-  const visible = expanded ? deals.map(h => card(h, 0)) : deals.map((h, i) => {
+  const visible = deals.map((h, i) => {
     const delta = (i - (soloId ? 0 : index) + deals.length) % deals.length;
     const position = delta > deals.length / 2 ? delta - deals.length : delta;
     if (Math.abs(position) > 2) return null;
@@ -96,13 +96,12 @@ export default function HotelDeals({ hotels, language, detailsUrl, locationText,
           <Link className="vhDealsLink" to={expanded ? homeUrl : allUrl}>
             {expanded ? <><Home size={17} aria-hidden="true" /> VoyHaven</> : <><Tags size={18} aria-hidden="true" />{allDealsLabel(language)}</>}
           </Link>
-          {!expanded && !soloId && <div className="vhDealProgress" aria-hidden="true">
+          {deals.length > 1 && <div className="vhDealProgress" aria-hidden="true">
             <span dir="ltr">{index + 1} / {count}</span>
             <i><i style={{ width: ((index + 1) / count * 100) + "%" }} /></i>
           </div>}
         </div>
-        {!first ? <p role="status">{statusText}</p> : expanded ?
-          <div className="vhDealGrid">{visible}</div> :
+        {!first ? <p role="status">{statusText}</p> :
           <div ref={track} className="vhDealTrack" data-count={deals.length} data-slide={index}
             onFocus={event => setFocus(event.target.matches(":focus-visible"))}
             onBlur={() => setFocus(false)}
@@ -119,6 +118,9 @@ export default function HotelDeals({ hotels, language, detailsUrl, locationText,
             }}>
             {visible}
           </div>}
+        {expanded && deals.length > 1 && (
+          <div className="vhDealGrid">{deals.map(h => card(h, 0, true))}</div>
+        )}
       </div>
     </section>
   );

@@ -41,9 +41,10 @@ export default function HotelDeals({ hotels, language, detailsUrl, locationText,
   const index = active % Math.max(count, 1);
   useEffect(() => {
     if (expanded || count < 2 || focus) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setInterval(() => {
       const rect = track.current?.getBoundingClientRect();
-      if (!document.hidden && rect && rect.bottom > 0 && rect.top < window.innerHeight) {
+      if (!reduced.matches && !document.hidden && rect && rect.bottom > 0 && rect.top < window.innerHeight) {
         setActive(i => (i + 1) % count);
       }
     }, 5000);

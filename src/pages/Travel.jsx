@@ -382,6 +382,10 @@ function Travel({ hotelsOnly = false }) {
   const accommodationCopy = accommodationTranslations[language];
   const activeServiceKey = "travelPage.services.hotels";
   const [preference, setPreference] = useState("");
+  // Reserve space for the translated type in the provider's 180-character limit.
+  const typeSuffix = !hotelsOnly && accommodationType ? `, ${accommodationCopy.types[accommodationType]}` : "";
+  const preferenceLimit = 180 - typeSuffix.length;
+  const preferenceTooLong = preference.trim().length > preferenceLimit;
   const results = smart?.hotels ?? catalogResults;
   const hasMoreHotels = catalogHasMore && !smart?.hotels;
   const visibleResults = useMemo(() => filterHotelResults(results, resultFilters), [results, resultFilters]);
@@ -597,8 +601,7 @@ function Travel({ hotelsOnly = false }) {
   // The AI endpoint accepts a natural-language type, not a hotelTypeIds filter.
   function heroQuery() {
     const query = preference.trim();
-    if (hotelsOnly || !query || !accommodationType) return query;
-    return [query, accommodationCopy.types[accommodationType]].join(", ");
+    return query ? query + typeSuffix : "";
   }
 
   async function runSearch(locationOverride, { hotelType = accommodationType, fromCategory = false, smartQuery = "" } = {}) {
@@ -643,7 +646,6 @@ function Travel({ hotelsOnly = false }) {
         // A natural-language search must not depend on the first catalog page.
         const selection = { ...location, checkin, checkout, adults, directAI: true };
         setResultFilters({ ...defaultHotelFilters, sort: searchSort });
-        if (smartQuery.length > 180) throw new Error(t("travelPage.runtime.invalidSearch"));
         const rates = await searchSmartRates(selection, smartQuery);
         if (requestId !== searchRequestId.current) return;
         const hotels = smartMatches(rates);
@@ -678,6 +680,10 @@ function Travel({ hotelsOnly = false }) {
   }
 
   async function handleNearbySearch() {
+    if (preferenceTooLong) {
+      document.getElementById("heroPreference")?.focus();
+      return;
+    }
     if (searchState === "loading" || locating) return;
     if (!checkin || !checkout || checkout <= checkin) {
       setSearchError(t("travelPage.runtime.invalidSearch"));
@@ -707,12 +713,12 @@ function Travel({ hotelsOnly = false }) {
 
   function handleSearch(event) {
     event.preventDefault();
-    if (!hotelsOnly && !preference.trim() && !nearbyCoordinates) {
+    if (preferenceTooLong || (!hotelsOnly && !preference.trim() && !nearbyCoordinates)) {
       document.getElementById("heroPreference")?.focus();
       return;
     }
     if (preference.trim()) {
-      runSearch(hotelsOnly ? undefined : {}, { smartQuery: heroQuery(), hotelType: "" });
+      runSearch(hotelsOnly || nearbyCoordinates ? undefined : {}, { smartQuery: heroQuery(), hotelType: "" });
       return;
     }
     runSearch();
@@ -967,7 +973,7 @@ function Travel({ hotelsOnly = false }) {
                   </label>
                 )}
 
-                <HeroPreference language={language} value={preference} busy={searchState === "loading" && !!preference.trim()}
+                <HeroPreference language={language} maxLength={preferenceLimit} value={preference} busy={searchState === "loading" && !!preference.trim()}
                   disabled={searchState === "loading" || locating}
                   onChange={value => {
                     setPreference(value);

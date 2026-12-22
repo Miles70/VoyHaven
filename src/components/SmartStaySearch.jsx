@@ -43,12 +43,35 @@ const destinationPrompt = {
   pl: "Wpisz cel podróży",
 };
 
-export function HeroPreference({ language, value, onChange, disabled, busy }) {
+const limitMessage = {
+  en: "Shorten your search to {n} characters or fewer.",
+  tr: "Arama metnini en fazla {n} karakter olacak şekilde kısalt.",
+  de: "Kürze die Suche auf höchstens {n} Zeichen.",
+  fr: "Limitez votre recherche à {n} caractères.",
+  ru: "Сократите запрос до {n} символов.",
+  es: "Acorta la búsqueda a un máximo de {n} caracteres.",
+  ar: "اختصر البحث إلى {n} حرفًا كحد أقصى.",
+  pt: "Reduza a busca para até {n} caracteres.",
+  it: "Riduci la ricerca a un massimo di {n} caratteri.",
+  zh: "请将搜索内容缩短至 {n} 个字符以内。",
+  nl: "Kort je zoekopdracht in tot maximaal {n} tekens.",
+  nb: "Forkort søket til maks {n} tegn.",
+  sv: "Korta sökningen till högst {n} tecken.",
+  da: "Forkort søgningen til højst {n} tegn.",
+  fi: "Lyhennä haku enintään {n} merkkiin.",
+  ja: "検索内容を{n}文字以内に短くしてください。",
+  ko: "검색어를 {n}자 이내로 줄여 주세요.",
+  pl: "Skróć wyszukiwanie do {n} znaków.",
+};
+
+export function HeroPreference({ language, value, onChange, disabled, busy, maxLength = 180 }) {
+  const tooLong = value.trim().length > maxLength;
   const [label] = copy[language] || copy.en;
   return (
     <div className="heroPreference">
       <label htmlFor="heroPreference"><Sparkles size={16} aria-hidden="true" />{label}</label>
-      <input id="heroPreference" type="search" autoComplete="off" maxLength={180}
+      <input id="heroPreference" type="search" autoComplete="off" maxLength={maxLength}
+        aria-invalid={tooLong} aria-describedby={tooLong ? "heroPreferenceLimit" : undefined}
         placeholder={destinationPrompt[language] || destinationPrompt.en}
         value={value} onChange={event => onChange(event.target.value)} disabled={disabled} />
       <button type="button" aria-label={label} disabled={disabled}
@@ -60,6 +83,11 @@ export function HeroPreference({ language, value, onChange, disabled, busy }) {
         }}>
         {busy ? <LoaderCircle className="travelSpin" size={17} /> : <Search size={17} />} AI
       </button>
+      {tooLong && (
+        <p id="heroPreferenceLimit" role="alert" className="travelSearchMessage travelSearchMessage--error" style={{ gridColumn: "1 / -1" }}>
+          {(limitMessage[language] || limitMessage.en).replace("{n}", maxLength)}
+        </p>
+      )}
     </div>
   );
 }

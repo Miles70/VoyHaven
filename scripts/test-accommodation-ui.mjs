@@ -253,6 +253,7 @@ try {
     await results.locator('.travelFilterActions button').click();
     assert.equal(await results.locator('.travelHotelCard').count(),3);
     await page.goto(`${server.base}/?lang=tr`);
+    await page.emulateMedia({reducedMotion:width === 390 ? 'reduce' : 'no-preference'});
     const rail=page.locator('.vhDealTrack');
     await rail.waitFor({timeout:8000});
     await rail.scrollIntoViewIfNeeded();
@@ -268,6 +269,11 @@ try {
     await page.waitForURL(url=>url.pathname === '/hotels' && url.searchParams.get('deals') === '1');
     await page.locator('.vhDealGrid a').nth(4).waitFor();
     assert.equal(await page.locator('.vhDealGrid a').count(),5);
+    await rail.scrollIntoViewIfNeeded();
+    const gridFirst = await page.locator('.vhDealGrid a').first().getAttribute('href');
+    const previous = await featured.getAttribute('href');
+    await page.waitForFunction(href => globalThis.document.querySelector('.vhDealTrack [data-position="0"]')?.getAttribute('href') !== href, previous, {timeout: 12000});
+    assert.equal(await page.locator('.vhDealGrid a').first().getAttribute('href'),gridFirst);
     assert.equal(await page.locator('.travelHero').count(),0);
     assert.equal(await page.evaluate(()=>globalThis.document.documentElement.scrollWidth<=globalThis.innerWidth),true);
     singleDeal=true;

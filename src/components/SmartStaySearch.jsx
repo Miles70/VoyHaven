@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/LanguageContext";
 import { Sparkles, Search, X, LoaderCircle } from "lucide-react";
 import "./SmartStaySearch.css";
 
@@ -93,7 +94,8 @@ export function HeroPreference({ language, value, onChange, disabled, busy, maxL
 }
 
 export default function SmartStaySearch({ language, state, disabled, onSearch, onClear }) {
-  const [label, example, reset, empty, failed] = copy[language] || copy.en;
+  const { t } = useLanguage();
+  const [label, example, reset] = copy[language] || copy.en;
   return (
     <form className="smartStay" aria-label={label} aria-busy={!!state?.pending}
       onSubmit={event => {
@@ -114,7 +116,7 @@ export default function SmartStaySearch({ language, state, disabled, onSearch, o
               {state?.pending ? <LoaderCircle className="travelSpin" size={18} /> : <Search size={18} />}
             </button>}
       </div>
-      {state?.error && <span role="status">{state.error === "empty" ? empty : failed}</span>}
+      {state?.error && <span role="status">{t(state.error === "empty" ? "stayDiscovery.empty" : "travelPage.runtime.serviceUnavailable")}</span>}
     </form>
   );
 }

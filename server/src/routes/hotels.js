@@ -1,3 +1,4 @@
+import { smartHotelCriteria, smartProviderFilters, smartSearchScope, verifySmartRates } from "../services/smartHotelCriteria.js";
 import { hotelPromotion } from "../services/hotelPromotion.js";
 import { normalizeAccommodationType } from "../../../shared/accommodationTypes.js";
 import { supportedLanguages } from "../../../shared/languages.js";
@@ -488,6 +489,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
     const smart = request.body?.aiSearch !== undefined;
     const query = request.body || {};
     let scope;
+    let criteria;
     if (smart) {
       if (typeof query.aiSearch !== "string" ||
           ["hotelIds", "hotelTypeIds", "placeId", "iataCode", "zip", "destination"].some(key => key in query)) {
@@ -495,7 +497,8 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
       }
       const area = ["latitude", "longitude", "radius"].some(key => key in query);
       if (area && ("cityName" in query || "countryCode" in query)) throw requestError("Use one search area.");
-      const aiSearch = requiredText(query.aiSearch, "aiSearch", 180);
+      criteria = smartHotelCriteria(requiredText(query.aiSearch, "aiSearch", 180));
+      const aiSearch = criteria.prompt;
       if (query.naturalLanguage === true) {
         if (area || "countryCode" in query || "cityName" in query) throw requestError("Use one search area.");
         const text = optionalText(query.searchDestination, 100);
@@ -518,7 +521,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
         scope.aiSearch = aiSearch;
       }
     }
-    const location = smart ? scope : hotelIds.length
+    const location = smart ? await smartSearchScope(scope, criteria, resolveHotelDestination) : hotelIds.length
       ? { hotelIds }
       : {
           countryCode: isoCode(request.body?.countryCode, "countryCode", 2),
@@ -527,6 +530,7 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
 
     const result = await searchNuiteeRates({
       ...location,
+      ...(smart && smartProviderFilters(criteria)),
       checkin,
       checkout,
       currency: isoCode(request.body?.currency || "USD", "currency", 3),
@@ -548,7 +552,8 @@ hotelsRouter.post("/rates", searchLimiter, async (request, response, next) => {
     });
 
     response.set("Cache-Control", "no-store");
-    response.json({ ...normalizeRatesResult(result), ...(smart ? { smartSearch: true } : {}) });
+    const verified = smart ? await verifySmartRates(result, criteria, { checkin, checkout, ...location }, listNuiteeHotels) : result;
+    response.json({ ...normalizeRatesResult(verified), ...(smart ? { smartSearch: true } : {}) });
   } catch (error) {
     next(error);
   }

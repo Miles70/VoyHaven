@@ -388,8 +388,8 @@ function Travel({ hotelsOnly = false }) {
   const typeSuffix = !hotelsOnly && accommodationType ? `, ${accommodationCopy.types[accommodationType]}` : "";
   const preferenceLimit = 180 - typeSuffix.length;
   const preferenceTooLong = preference.trim().length > preferenceLimit;
-  const results = smart?.hotels ?? catalogResults;
-  const hasMoreHotels = catalogHasMore && !smart?.hotels;
+  const results = smart ? smart.hotels || [] : catalogResults;
+  const hasMoreHotels = catalogHasMore && !smart;
   const visibleResults = useMemo(() => filterHotelResults(results, resultFilters), [results, resultFilters]);
   const resultCurrencies = hotelCurrencies(results);
   const filterCurrency = resultCurrencies.length === 1 ? resultCurrencies[0] : null;

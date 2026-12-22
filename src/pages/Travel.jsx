@@ -594,6 +594,13 @@ function Travel({ hotelsOnly = false }) {
     }
   }
 
+  // The AI endpoint accepts a natural-language type, not a hotelTypeIds filter.
+  function heroQuery() {
+    const query = preference.trim();
+    if (hotelsOnly || !query || !accommodationType) return query;
+    return [query, accommodationCopy.types[accommodationType]].join(", ");
+  }
+
   async function runSearch(locationOverride, { hotelType = accommodationType, fromCategory = false, smartQuery = "" } = {}) {
     let location = { ...(locationOverride || (nearbyCoordinates
       ? { ...nearbyCoordinates, radius: nearbyRadius }
@@ -636,6 +643,7 @@ function Travel({ hotelsOnly = false }) {
         // A natural-language search must not depend on the first catalog page.
         const selection = { ...location, checkin, checkout, adults, directAI: true };
         setResultFilters({ ...defaultHotelFilters, sort: searchSort });
+        if (smartQuery.length > 180) throw new Error(t("travelPage.runtime.invalidSearch"));
         const rates = await searchSmartRates(selection, smartQuery);
         if (requestId !== searchRequestId.current) return;
         const hotels = smartMatches(rates);
@@ -688,7 +696,7 @@ function Travel({ hotelsOnly = false }) {
     try {
       const coordinates = await getCurrentCoordinates();
       setNearbyCoordinates(coordinates);
-      await runSearch({ ...coordinates, radius: nearbyRadius }, { smartQuery: preference.trim() });
+      await runSearch({ ...coordinates, radius: nearbyRadius }, { smartQuery: heroQuery() });
     } catch (error) {
       const key = error.code === 1 ? "denied" : error.code === 3 ? "timeout" : "unavailable";
       setSearchError(t(`travelPage.nearby.${key}`));
@@ -699,13 +707,12 @@ function Travel({ hotelsOnly = false }) {
 
   function handleSearch(event) {
     event.preventDefault();
-    if (preference.trim()) {
-      runSearch(undefined, { smartQuery: preference.trim(), hotelType: "" });
+    if (!hotelsOnly && !preference.trim() && !nearbyCoordinates) {
+      document.getElementById("heroPreference")?.focus();
       return;
     }
-    if (!hotelsOnly && !nearbyCoordinates) {
-      if (!cityName.trim() || !checkin || !checkout || checkout <= checkin) { runSearch(); return; }
-      navigate(`/hotels?${new URLSearchParams({ cityName: cityName.trim(), checkin, checkout, adults: String(adults), ...(accommodationType ? { hotelTypeIds: accommodationType } : {}), sort: searchSort, auto: "1" })}`);
+    if (preference.trim()) {
+      runSearch(hotelsOnly ? undefined : {}, { smartQuery: heroQuery(), hotelType: "" });
       return;
     }
     runSearch();
@@ -943,30 +950,38 @@ function Travel({ hotelsOnly = false }) {
                   </label>
                 </div>
               )}
-              <div className="travelSearchGrid">
-                <label className="travelField travelField--wide">
-                  <span>{t(`${activeServiceKey}.locationLabel`)}</span>
-                  <div>
-                    <MapPin size={18} />
-                    <input
-                      type="text"
-                      value={nearbyCoordinates ? t("travelPage.nearby.title") : cityName}
-                      onChange={(event) => { setNearbyCoordinates(null); setCityName(event.target.value); }}
-                      placeholder={t(`${activeServiceKey}.locationPlaceholder`)}
-                      disabled={searchState === "loading" || locating}
-                    />
-                  </div>
-                </label>
+              <div className={hotelsOnly ? "travelSearchGrid" : "travelSearchGrid homeAiGrid"}>
+                {hotelsOnly && (
+                  <label className="travelField travelField--wide">
+                    <span>{t(`${activeServiceKey}.locationLabel`)}</span>
+                    <div>
+                      <MapPin size={18} />
+                      <input
+                        type="text"
+                        value={nearbyCoordinates ? t("travelPage.nearby.title") : cityName}
+                        onChange={(event) => { setNearbyCoordinates(null); setCityName(event.target.value); }}
+                        placeholder={t(`${activeServiceKey}.locationPlaceholder`)}
+                        disabled={searchState === "loading" || locating}
+                      />
+                    </div>
+                  </label>
+                )}
 
                 <HeroPreference language={language} value={preference} busy={searchState === "loading" && !!preference.trim()}
                   disabled={searchState === "loading" || locating}
-                  onChange={value => { setPreference(value); if (value.trim()) setAccommodationType(""); }} />
+                  onChange={value => {
+                    setPreference(value);
+                    if (!hotelsOnly) {
+                      setNearbyCoordinates(null);
+                      setCityName("");
+                    } else if (value.trim()) setAccommodationType("");
+                  }} />
 
                 <label className="travelField travelField--wide">
                   <span id="travel-accommodation-label">{accommodationCopy.label}</span>
                   <div>
                     <Hotel size={18} aria-hidden="true" />
-                    <select aria-labelledby="travel-accommodation-label" value={accommodationType} onChange={event => { setAccommodationType(event.target.value); if (event.target.value) setPreference(""); }} disabled={searchState === "loading" || locating}>
+                    <select aria-labelledby="travel-accommodation-label" value={accommodationType} onChange={event => { setAccommodationType(event.target.value); if (hotelsOnly && event.target.value) setPreference(""); }} disabled={searchState === "loading" || locating}>
                       <option value="">{accommodationCopy.all}</option>
                       {accommodationTypeIds.map(id => <option key={id} value={id}>{accommodationCopy.types[id]}</option>)}
                     </select>

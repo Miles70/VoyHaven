@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hotelPromotion } from '../src/services/hotelPromotion.js';
-import { showcaseDeals, dealLabels } from '../../src/services/hotelDeals.js';
+import { showcaseDeals, dealLabels, allDealsLabel, dealPool, rememberDeals } from '../../src/services/hotelDeals.js';
 import { defaultHotelFilters, filterHotelResults } from '../../src/services/hotelDiscovery.js';
 import { supportedLanguages } from '../../shared/languages.js';
 
@@ -44,4 +44,34 @@ test('select the cheapest eligible deal without mutating the ordinary showcase',
   assert.equal(hotel.offer,regular);
   assert.equal(hotel.offers.length,2);
   for(const lang of supportedLanguages) assert.equal(dealLabels(lang).length,6);
+});
+
+test('rotate worldwide catalogs, respect exclusions and cap an individual quote at 200 IDs', async () => {
+  const cities = new Set();
+  const catalog = async ({cityName}) => {
+    cities.add(cityName);
+    return {hotelIds:Array.from({length:100}, (_,i)=>cityName+i)};
+  };
+  const excluded = new Set(['lp397a8']);
+  const first = await dealPool(catalog,excluded,0);
+  assert.equal(first.size,161);
+  assert.equal(first.has('lp397a8'),false);
+  rememberDeals(Array.from({length:54},(_,i)=>({hotelId:'observed-'+i})));
+  for(let slot=1;slot<8;slot++) {
+    const next = await dealPool(catalog,new Set(),slot*600000);
+    assert.equal(next.size,200);
+    assert.ok(next.has('observed-53'));
+  }
+  assert.equal(cities.size,48);
+  const partial = await dealPool(async () => { throw new Error('unavailable'); },excluded,7200000);
+  assert.ok(partial.has('lp2ef23'));
+  assert.ok(partial.has('observed-53'));
+  assert.equal(partial.has('lp397a8'),false);
+});
+
+test('the full deals grid keeps more than 15 verified properties without duplicates',()=>{
+  const discounted = {suggestedSellingPrice:usd(80), promotion:expected};
+  const list = Array.from({length:27},(_,i)=>({hotelId:'h'+i,main_photo:'photo',offer:discounted}));
+  assert.equal(showcaseDeals([...list,...list]).length,27);
+  for(const lang of supportedLanguages) assert.ok(allDealsLabel(lang));
 });

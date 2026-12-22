@@ -115,6 +115,10 @@ export default function SmartStaySearch({ language, state, disabled, onSearch, o
           : <button type="submit" aria-label={label} disabled={disabled || state?.pending}>
               {state?.pending ? <LoaderCircle className="travelSpin" size={18} /> : <Search size={18} />}
             </button>}
+        {state?.error && <button type="button" aria-label={reset} title={reset} onClick={event => {
+          event.currentTarget.form.elements.preference.value = "";
+          onClear();
+        }}><X size={18} aria-hidden="true" /></button>}
       </div>
       {state?.error && <span role="status">{t(state.error === "empty" ? "stayDiscovery.empty" : "travelPage.runtime.serviceUnavailable")}</span>}
     </form>

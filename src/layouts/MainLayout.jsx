@@ -26,9 +26,11 @@ function MainLayout() {
     <div className="app">
       <TravelTracker />
       {!/^\/travel\/hotels\/[^/]+$/.test(pathname) && <Seo
-        jsonLd={pathname === "/" || pathname === "/travel" || pathname === "/hotels"
+        image={policy.image}
+        type={policy.type}
+        jsonLd={policy.jsonLd || (pathname === "/" || pathname === "/travel" || pathname === "/hotels"
           ? { "@context": "https://schema.org", ...organization }
-          : null}
+          : null)}
         title={policy.title}
         description={policy.description}
         path={policy.canonical?.replace(SITE_URL, "") || pathname}

@@ -1,3 +1,4 @@
+import { articlePath, blogPaths, stories, cover, published } from '../shared/blog.js';
 import { homeBookingCopy } from "../shared/home-booking-copy.js";
 import { requestedLanguage } from "../shared/languages.js";
 import baseline from "../src/i18n/baselineSupplement.js";
@@ -33,6 +34,23 @@ export function appPolicy(pathname, search = '', catalog = []) {
  const known = general.includes(pathname) || privatePage || liveHotel || ['/hotels', '/flights'].includes(pathname);
  const userSearch = searchKeys.some(key => params.has(key));
  const noIndex = privatePage || liveHotel || ['/hotels', '/flights', '/cars', '/activities'].includes(pathname) || userSearch || !known;
+ if (blogPaths.includes(pathname)) {
+  const t = stories[lang];
+  const article = pathname === articlePath;
+  const canonical = SITE_URL + informationPath(pathname, lang);
+  const image = SITE_URL + cover;
+  const headline = article ? t.title : t.journal;
+  const description = article ? t.intro : t.title + ' ' + t.intro.split(/[.。]/)[0] + (lang === 'zh' || lang === 'ja' ? '。' : '.');
+  const author = { '@type': 'Organization', name: 'VoyHaven', url: SITE_URL };
+  const jsonLd = {
+   '@context': 'https://schema.org', '@type': article ? 'BlogPosting' : 'Blog',
+   name: headline, description, inLanguage: lang, url: canonical, image, publisher: author,
+   ...(article ? { headline, author, datePublished: published, mainEntityOfPage: canonical }
+    : { blogPost: [{ '@type': 'BlogPosting', headline: t.title, url: SITE_URL + informationPath(articlePath, lang) }] }),
+  };
+  return { lang, status: 200, noIndex, title: headline + ' | VoyHaven', description, canonical,
+   alternates: informationAlternates(pathname), image, type: article ? 'article' : 'website', jsonLd };
+ }
  const c = copy[lang];
  const about = aboutTranslations[lang] || aboutTranslations.en;
  const legal = ['/privacy', '/terms', '/refund', '/cookies', '/booking-conditions', '/payment-information'].includes(pathname) ? legalTranslations[lang]?.[pathname.slice(1)] : null;

@@ -638,6 +638,7 @@ hotelsRouter.post("/:clientReference/verify-payment", bookingLimiter, optionalCu
     if (!booking) return response.status(404).json({ message: "Travel booking not found." });
     requireBookingAccess(request, booking);
     const paidBooking = await verifyTravelCryptoPayment({ booking, transactionHash: request.body?.transactionHash, payerAddress: request.body?.payerAddress });
+    if (paidBooking.paymentStatus !== 'paid') return response.status(202).set('Cache-Control','no-store').json({booking:bookingPayload(paidBooking)});
     if (paidBooking.status === "confirmed") return response.json({ booking: travelBookingPayload(paidBooking) });
     const current = await finalizeBooking(paidBooking);
     response.set('Cache-Control', 'no-store');

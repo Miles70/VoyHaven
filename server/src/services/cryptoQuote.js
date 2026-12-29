@@ -24,7 +24,7 @@ async function fetchUsdPrice(asset) {
     return { price: 1, source: "usd-parity" };
   }
 
-  const pair = asset === "BNB" ? "BNBUSDT" : asset === "ETH" ? "ETHUSDT" : "";
+  const pair = ["BNB","ETH","BTC","SOL","TRX"].includes(asset) ? asset + "USDT" : "";
   if (!pair) {
     throw httpError("Unsupported crypto payment asset.", 400);
   }
@@ -89,10 +89,11 @@ export async function createCryptoPaymentQuote({ asset, usdAmount }) {
   }
 
   const { price, source } = await fetchUsdPrice(token);
+  const precision = token === 'TRX' ? 6 : token === 'SOL' ? 9 : 8;
   const expectedAmount =
     token === "USDT" || token === "USDC"
       ? total.toFixed(2)
-      : roundUp(total / price, 8).toFixed(8);
+      : roundUp(total / price, precision).toFixed(precision);
 
   return {
     token,

@@ -9,6 +9,8 @@ import { startHotelConfirmationEmails } from "./services/hotelConfirmationEmail.
 
 const port = Number(process.env.PORT) || 5000;
 const app = createApp();
+import { startDirectMonitor } from './services/directMonitor.js';
+let stopDirectMonitor;
 let server;
 let stopReconciliation;
 let stopConfirmationEmails;
@@ -17,6 +19,7 @@ let stopConfirmationCodeSync;
 async function startServer() {
   await connectDatabase();
 
+  stopDirectMonitor = startDirectMonitor();
   stopReconciliation = startBookingReconciliation();
   stopConfirmationEmails = startHotelConfirmationEmails();
   stopConfirmationCodeSync = startHotelConfirmationCodeSync();
@@ -28,6 +31,7 @@ async function startServer() {
 async function shutdown(signal) {
   console.log(`${signal} received. Shutting down...`);
 
+  stopDirectMonitor?.();
   stopReconciliation?.();
   stopConfirmationEmails?.();
   stopConfirmationCodeSync?.();

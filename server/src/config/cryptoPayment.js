@@ -1,3 +1,4 @@
+import { directAssets, directConfig } from './directNetworks.js';
 const DEFAULT_PAYMENT_WALLET =
   "0x7Cd14DD705F5e05D8B1B9853245Cc60Bd8251Ff4";
 const DEFAULT_BSC_RPC_URL = "https://bsc-dataseed.binance.org";
@@ -104,7 +105,7 @@ export function normalizeTransactionHash(value) {
 
 export function normalizeCryptoAsset(value) {
   const token = String(value || "USDT").trim().toUpperCase();
-  return CRYPTO_ASSETS[token] ? token : "";
+  return CRYPTO_ASSETS[token] || directAssets[token] ? token : "";
 }
 
 export function normalizeCryptoNetwork(value, asset = "USDT") {
@@ -112,6 +113,9 @@ export function normalizeCryptoNetwork(value, asset = "USDT") {
   if (!token) return "";
 
   const raw = String(value ?? "").trim().toUpperCase();
+  const key = ({ TRC20:'TRON', TRX:'TRON', SOLANA:'SOL', BITCOIN:'BTC' })[raw] || raw ||
+    (CRYPTO_ASSETS[token] ? '' : Object.keys(directAssets[token])[0]);
+  if (directAssets[token]?.[key]) return key;
   let networkKey = "";
 
   if (["56", "BSC", "BNB", "BNB CHAIN", "BNB SMART CHAIN"].includes(raw)) {
@@ -126,7 +130,7 @@ export function normalizeCryptoNetwork(value, asset = "USDT") {
 }
 
 export function getSupportedCryptoAssets() {
-  return Object.entries(CRYPTO_ASSETS).flatMap(([token, networks]) =>
+  return [...Object.entries(CRYPTO_ASSETS), ...Object.entries(directAssets)].flatMap(([token, networks]) =>
     Object.keys(networks).map((networkKey) => ({ token, networkKey }))
   );
 }
@@ -134,6 +138,8 @@ export function getSupportedCryptoAssets() {
 export function getCryptoPaymentConfig(asset = "USDT", network = "") {
   const token = normalizeCryptoAsset(asset);
   const networkKey = normalizeCryptoNetwork(network, token);
+  const direct = directConfig(token, networkKey);
+  if (direct) return direct;
   const assetDefinition = CRYPTO_ASSETS[token]?.[networkKey];
   const networkDefinition = NETWORKS[networkKey];
 

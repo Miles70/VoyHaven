@@ -1,3 +1,5 @@
+import { availableNetworks, reserveAmount } from '../services/directCheckout.js';
+import { directConfig } from '../config/directNetworks.js';
 import { requireAcceptedTerms } from "../services/hotelRateConditions.js";
 import { createBookingAccess } from "../services/bookingAccess.js";
 import { optionalCustomer } from "../middleware/customerAuth.js";
@@ -117,6 +119,11 @@ function travelBookingPayload(booking) {
   };
 }
 
+cryptoCheckoutRouter.get('/crypto-networks', async (_request,response)=>{
+  response.set('Cache-Control','no-store');
+  response.json({pairs:await availableNetworks()});
+});
+
 cryptoCheckoutRouter.post(
   "/crypto-checkout",
   bookingLimiter,
@@ -149,7 +156,7 @@ cryptoCheckoutRouter.post(
 
       if (!cryptoAsset) {
         throw requestError(
-          "cryptoAsset must be one of USDT, USDC, BNB or ETH."
+          "Unsupported crypto asset."
         );
       }
 
@@ -164,6 +171,10 @@ cryptoCheckoutRouter.post(
         );
       }
 
+      const direct = directConfig(cryptoAsset,cryptoNetwork);
+      if (direct && !(await availableNetworks()).some(p=>p.networkKey===cryptoNetwork && p.token===cryptoAsset)) {
+        throw requestError("Network unavailable. Choose another payment method.");
+      }
       const prebook = await prebookNuiteeRate({
         offerId,
         usePaymentSdk: false,
@@ -206,6 +217,7 @@ cryptoCheckoutRouter.post(
         asset: cryptoAsset,
         usdAmount: customerTotal,
       });
+      if (direct) quote.expectedAmount = await reserveAmount(direct,quote);
       const paymentExpiresAt = new Date(Date.now() + 20 * 60 * 1000);
 
       const access = createBookingAccess();

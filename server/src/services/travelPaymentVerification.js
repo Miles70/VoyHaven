@@ -4,6 +4,8 @@ import {
   normalizeTransactionHash,
 } from "../config/cryptoPayment.js";
 import { TravelBooking } from "../models/TravelBooking.js";
+import { directHash, inspectDirect } from './directTransfers.js';
+import { directConfig } from '../config/directNetworks.js';
 import { randomUUID } from 'node:crypto';
 
 const TRANSFER_SELECTOR = "0xa9059cbb";
@@ -105,7 +107,8 @@ export async function verifyTravelCryptoPayment({
   transactionHash,
   payerAddress,
 }) {
-  const hash = normalizeTransactionHash(transactionHash);
+  const direct = directConfig(booking.payment?.token,booking.payment?.networkKey);
+  const hash = direct ? directHash(direct.networkKey,transactionHash) : normalizeTransactionHash(transactionHash);
   const requestedPayer = payerAddress
     ? normalizeEvmAddress(payerAddress)
     : "";
@@ -113,7 +116,7 @@ export async function verifyTravelCryptoPayment({
   if (!hash) {
     throw httpError("A valid transaction hash is required.", 400);
   }
-  if (payerAddress && !requestedPayer) {
+  if (!direct && payerAddress && !requestedPayer) {
     throw httpError("Payer wallet address is invalid.", 400);
   }
 
@@ -155,7 +158,7 @@ export async function verifyTravelCryptoPayment({
   }
 
   if (
-    Number(booking.payment?.chainId || config.chainId) !==
+    !direct && Number(booking.payment?.chainId || config.chainId) !==
     config.chainId
   ) {
     throw httpError(
@@ -172,6 +175,30 @@ export async function verifyTravelCryptoPayment({
   if (!claimed) throw httpError('Payment verification is already running or this reservation changed. Please refresh.', 409);
 
   try {
+  if (direct) {
+    const result = await inspectDirect(direct,claimed,hash);
+    const filter = {_id:claimed._id,'cryptoVerification.token':verificationToken,
+      status:{$in:['awaiting_payment','expired']},paymentStatus:{$ne:'paid'}};
+    const payment = {...claimed.payment};
+    if (result.waiting) {
+      if (payment.pendingHash !== hash) payment.seenAt = new Date();
+      payment.pendingHash = hash;
+    } else {
+      delete payment.pendingHash;
+      Object.assign(payment,{transactionHash:hash,amount:payment.expectedAmount,
+        blockNumber:result.blockNumber, confirmations:result.confirmations, confirmedAt:new Date()});
+    }
+    const updated = await TravelBooking.findOneAndUpdate(filter, {
+      $set: result.waiting ? {payment, paymentStatus:'pending'} :
+        {status:'processing',paymentStatus:'paid',payment,paymentExpiresAt:null},
+      $unset:{cryptoVerification:''},
+    },{new:true}).catch(e=>{
+      if (e.code===11000) throw httpError('Transaction already used.',409);
+      throw e;
+    });
+    if (!updated) throw httpError('Reservation changed. Please refresh.',409);
+    return updated;
+  }
   const [transaction, receipt, chainId] = await Promise.all([
     rpc(config.rpcUrl, "eth_getTransactionByHash", [hash]),
     rpc(config.rpcUrl, "eth_getTransactionReceipt", [hash]),

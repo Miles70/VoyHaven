@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
-import { articlePath, cover, published, stories } from '../../shared/blog.js';
+import policies from '../i18n/supplementalPolicies.js';
+import legal from '../i18n/legalTranslations.js';
+import { guides } from '../../shared/crypto-guide.js';
+import { cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
 import { informationPath } from '../../seo/information-locales.js';
 import './Blog.css';
 
@@ -20,13 +23,49 @@ function BreakfastCost({ t, language }) {
   </div>;
 }
 
-export default function Blog({ article = false }) {
+function CryptoGuide({ language, g }) {
+  const payment = policies[language]['payment-information'];
+  const link = path => informationPath(path, language);
+  const networks = [['USDT','BNB Smart Chain (BSC) · Ethereum'],['USDC','BNB Smart Chain (BSC) · Ethereum'],['BNB','BNB Smart Chain (BSC)'],['ETH','Ethereum']];
+  return <section>
+    <h2>1. {g.choose}</h2>
+    <p>{g.room}</p>
+    <h2>2. {payment.sections[1][0]}</h2>
+    <p>{payment.sections[1][1]}</p>
+    <h2>3. {g.network}</h2>
+    <table className="vhNetworks" aria-label={g.network} dir="ltr">
+      <tbody>{networks.map(([asset, chain]) => <tr key={asset}><th scope="row">{asset}</th><td>{chain}</td></tr>)}</tbody>
+    </table>
+    <p>{g.match}</p><p>{g.send}</p>
+    <h2>4. {g.paid}</h2>
+    <p>{g.status}</p>
+    <img loading="lazy" src="/images/lobby.webp" width="1440" height="810" alt={g.desk} />
+    <h2>{g.cancel}</h2>
+    <p>{g.refund}</p>
+    <nav className="vhReferences">
+      <Link to={link('/payment-information')}>{payment.title}</Link>
+      <Link to={link('/refund')}>{legal[language].refund.title}</Link>
+      <Link to={link('/support')}>{legal[language].helpTitle || payment.sections[2][0]}</Link>
+    </nav>
+    <Link className="vhRead" to={link('/hotels')}>{stories[language].search}</Link>
+  </section>;
+}
+
+export default function Blog({ article = false, cryptoGuide = false }) {
   const { language } = useLanguage();
   const t = stories[language];
+  const g = guides[language];
   const photo = <img src={cover} width="1440" height="810" alt={t.alt} />;
   const date = <time dateTime={published}>{new Date(published).toLocaleDateString(language, {dateStyle:'long',timeZone:'UTC'})}</time>;
   return <main className="vhJournal" lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-    {article ? <article>
+    {cryptoGuide ? <article>
+      <Link className="vhKicker" to={informationPath('/blog',language)}>VoyHaven / {t.journal}</Link>
+      <h1>{g.title}</h1>
+      {date}
+      <p className="vhLead">{g.intro}</p>
+      <img src={cryptoCover} width="1440" height="810" alt={g.alt} />
+      <CryptoGuide language={language} g={g} />
+    </article> : article ? <article>
       <Link className="vhKicker" to={informationPath('/blog',language)}>VoyHaven / {t.journal}</Link>
       <h1>{t.title}</h1>
       {date}
@@ -42,6 +81,10 @@ export default function Blog({ article = false }) {
     </article> : <>
       <span className="vhKicker">VoyHaven / Blog</span>
       <h1>{t.journal}</h1>
+      <Link className="vhFeature vhFeaturedGuide" to={informationPath(cryptoPath,language)}>
+        <img src={cryptoCover} width="1440" height="810" alt={g.alt} />
+        <div>{date}<h2>{g.title}</h2><p>{g.intro}</p><span className="vhRead">{t.read}</span></div>
+      </Link>
       <Link className="vhFeature" to={informationPath(articlePath,language)}>
         {photo}
         <div>{date}<h2>{t.title}</h2><p>{t.intro}</p><span className="vhRead">{t.read}</span></div>

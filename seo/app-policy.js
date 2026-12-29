@@ -1,4 +1,5 @@
-import { articlePath, blogPaths, stories, cover, published } from '../shared/blog.js';
+import { guides } from '../shared/crypto-guide.js';
+import { cryptoPath, cryptoCover, articlePath, blogPaths, stories, cover, published } from '../shared/blog.js';
 import { homeBookingCopy } from "../shared/home-booking-copy.js";
 import { requestedLanguage } from "../shared/languages.js";
 import baseline from "../src/i18n/baselineSupplement.js";
@@ -35,18 +36,18 @@ export function appPolicy(pathname, search = '', catalog = []) {
  const userSearch = searchKeys.some(key => params.has(key));
  const noIndex = privatePage || liveHotel || ['/hotels', '/flights', '/cars', '/activities'].includes(pathname) || userSearch || !known;
  if (blogPaths.includes(pathname)) {
-  const t = stories[lang];
-  const article = pathname === articlePath;
+  const t = pathname === articlePath ? stories[lang] : guides[lang];
+  const article = pathname !== '/blog';
   const canonical = SITE_URL + informationPath(pathname, lang);
-  const image = SITE_URL + cover;
-  const headline = article ? t.title : t.journal;
-  const description = article ? t.intro : t.title + ' ' + t.intro.split(/[.。]/)[0] + (lang === 'zh' || lang === 'ja' ? '。' : '.');
+  const image = SITE_URL + (pathname === articlePath ? cover : cryptoCover);
+  const headline = article ? t.title : stories[lang].journal;
+  const description = article ? t.intro : t.title + ' · ' + stories[lang].title;
   const author = { '@type': 'Organization', name: 'VoyHaven', url: SITE_URL };
   const jsonLd = {
    '@context': 'https://schema.org', '@type': article ? 'BlogPosting' : 'Blog',
    name: headline, description, inLanguage: lang, url: canonical, image, publisher: author,
    ...(article ? { headline, author, datePublished: published, mainEntityOfPage: canonical }
-    : { blogPost: [{ '@type': 'BlogPosting', headline: t.title, url: SITE_URL + informationPath(articlePath, lang) }] }),
+    : { blogPost: [cryptoPath, articlePath].map(path => ({ '@type': 'BlogPosting', headline: path === cryptoPath ? guides[lang].title : stories[lang].title, url: SITE_URL + informationPath(path, lang) })) }),
   };
   return { lang, status: 200, noIndex, title: headline + ' | VoyHaven', description, canonical,
    alternates: informationAlternates(pathname), image, type: article ? 'article' : 'website', jsonLd };

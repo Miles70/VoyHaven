@@ -1,7 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Blog from "./pages/Blog";
-import { articlePath } from "../shared/blog";
+import { articlePath, cryptoPath } from "../shared/blog";
 import AboutPage from "./pages/AboutPage";
 import MainLayout from "./layouts/MainLayout";
 import AuthModal from "./components/AuthModal/AuthModal";
@@ -44,6 +44,7 @@ function App() {
             <Route path="/travel/checkout" element={<TravelCheckout />} />
             <Route path="/account" element={<TravelAccount />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path={cryptoPath} element={<Blog cryptoGuide />} />
             <Route path={articlePath} element={<Blog article />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<InformationPage page="contact" />} />

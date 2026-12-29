@@ -26,3 +26,12 @@
 .vhCost input{width:100%;accent-color:#524294;cursor:pointer;min-height:28px}
 .vhCost>div:last-child{border:none;color:#524294;font-size:19px;font-weight:750}
 @media(max-width:800px){.vhJournal .vhFeature{grid-template-columns:1fr}.vhFeature img{min-height:0;height:auto}.vhJournal article{text-align:start}.vhJournal article img{border-radius:16px}}
+
+.vhJournal .vhFeaturedGuide{display:block;margin-bottom:40px}
+.vhFeaturedGuide img{height:auto;min-height:0}
+.vhFeaturedGuide>div{max-width:940px}
+.vhNetworks{width:100%;background:white;border-radius:18px;border-spacing:0;text-align:left;box-shadow:0 8px 32px #132a5910}
+.vhNetworks :is(th,td){padding:16px;border-bottom:1px solid #edf0fa}
+.vhNetworks th{color:#524294}
+.vhReferences{display:flex;flex-wrap:wrap;gap:14px 22px;margin:24px 0}
+.vhReferences a{color:#40328a;text-decoration:underline;text-underline-offset:4px}

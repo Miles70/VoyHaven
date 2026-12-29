@@ -74,7 +74,8 @@ export default function DirectPayment({ booking, onBookingUpdated }) {
     {!(remaining>0) && !p.pendingHash && <p role="alert">{t('travelPayment.paymentMethod')} · ⏱ 00:00</p>}
     {p.pendingHash && <p role="status">{t('travelPayment.waitingForConfirmation')} · BTC (2)</p>}
     {(!active && !busy) && <p>{guides[language].status} <Link to="/support">{ui('Destek')}</Link></p>}
-    {notice && <p role="alert" className="cryptoPaymentError">{t('travelPayment.'+notice)}</p>}
+    {notice && <p role="alert" className="cryptoPaymentError">{notice === 'transactionNotConfirmed' ? t('travelPayment.transactionNotConfirmed') :
+      notice === 'invalidTransaction' ? t('travelPayment.invalidTransaction') : t('travelPayment.blockchainUnavailable')}</p>}
     <form className="cryptoPaymentManual" onSubmit={verify}>
       <label>{ui("İşlem hash'i (TxID)")}
         <input dir="ltr" required value={hash} maxLength={88} autoComplete="off" spellCheck={false}

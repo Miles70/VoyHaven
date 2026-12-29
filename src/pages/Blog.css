@@ -39,3 +39,9 @@
 .vhNetworks th{color:#524294}
 .vhReferences{display:flex;flex-wrap:wrap;gap:14px 22px;margin:24px 0}
 .vhReferences a{color:#40328a;text-decoration:underline;text-underline-offset:4px}
+
+.vhCompare aside{padding:20px 22px;margin:24px 0;border-inline-start:4px solid #6055ac;background:white;border-radius:8px;color:#354965;font-size:15px;line-height:1.65}
+.vhCitations{display:inline-flex;gap:4px;font-size:14px;white-space:nowrap}
+.vhCitations a,.vhGuideLink{color:#483691;text-decoration:underline;text-underline-offset:3px}
+.vhCitations a{padding:3px}
+.vhCompare img{margin-top:36px}

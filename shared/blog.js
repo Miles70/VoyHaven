@@ -1,7 +1,9 @@
 export const articlePath = '/blog/is-hotel-breakfast-worth-it';
 export const cryptoPath = '/blog/how-to-book-hotels-with-crypto';
 export const cryptoCover = '/images/couple.webp';
-export const blogPaths = ['/blog', cryptoPath, articlePath];
+export const comparisonPath = '/blog/crypto-travel-booking-platforms';
+export const comparisonCover = '/images/airport.webp';
+export const blogPaths = ['/blog', comparisonPath, cryptoPath, articlePath];
 export const cover = '/images/breakfast-bay.webp';
 export const published = '2026-12-30';
 export const stories = {

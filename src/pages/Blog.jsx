@@ -4,7 +4,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 import policies from '../i18n/supplementalPolicies.js';
 import legal from '../i18n/legalTranslations.js';
 import { guides } from '../../shared/crypto-guide.js';
-import { cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
+import { comparison, sources } from '../../shared/comparison.js';
+import { comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
 import { informationPath } from '../../seo/information-locales.js';
 import './Blog.css';
 
@@ -63,14 +64,49 @@ function StoryCard({ to, story, date, read, src }) {
   </Link>;
 }
 
-export default function Blog({ article = false, cryptoGuide = false }) {
+function References({ group, name }) {
+  return <span className="vhCitations" dir="ltr">{sources[group].map((url,i)=>
+    <a key={url} href={url} title={url} aria-label={name+' · '+(i+1)}>[{i+1}]</a>
+  )}</span>;
+}
+
+function Compare({ language, date }) {
+  const c = comparison[language];
+  const t = stories[language];
+  const link = path=>informationPath(path,language);
+  return <article>
+    <Link className="vhKicker" to={link('/blog')}>VoyHaven / {t.journal}</Link>
+    <h1>{c.title}</h1>
+    {date}
+    <p className="vhLead">{c.intro}</p>
+    <img src={comparisonCover} width="1440" height="810" alt={c.alt} />
+    <section className="vhCompare">
+      <h2>VoyHaven</h2>
+      <p>{c.voy}</p>
+      <Link className="vhGuideLink" to={link(cryptoPath)}>{guides[language].title}</Link>
+      {Object.entries({travala:'Travala',air:'Alternative Airlines',destinia:'Destinia'}).map(([group,name])=>
+        <div key={group}>
+          <h2>{name}</h2>
+          <p>{c[group]} <References group={group} name={name} /></p>
+        </div>
+      )}
+      <img src="/images/island.webp" loading="lazy" width="1440" height="810" alt={c.beach} />
+      <h2>{c.question}</h2>
+      <p>{c.example}</p>
+      <aside>{c.note} <References group="cheap" name="CheapAir" /></aside>
+      <Link className="vhRead" to={link('/hotels')}>{t.search}</Link>
+    </section>
+  </article>;
+}
+
+export default function Blog({ compare = false, article = false, cryptoGuide = false }) {
   const { language } = useLanguage();
   const t = stories[language];
   const g = guides[language];
   const photo = <img src={cover} width="1440" height="810" alt={t.alt} />;
   const date = <time dateTime={published}>{new Date(published).toLocaleDateString(language, {dateStyle:'long',timeZone:'UTC'})}</time>;
   return <main className="vhJournal" lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-    {cryptoGuide ? <article>
+    {compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
       <Link className="vhKicker" to={informationPath('/blog',language)}>VoyHaven / {t.journal}</Link>
       <h1>{g.title}</h1>
       {date}
@@ -94,6 +130,7 @@ export default function Blog({ article = false, cryptoGuide = false }) {
       <span className="vhKicker">VoyHaven / Blog</span>
       <h1>{t.journal}</h1>
       <div className="vhGrid">
+        <StoryCard to={informationPath(comparisonPath,language)} story={comparison[language]} date={date} read={t.read} src={comparisonCover} />
         <StoryCard to={informationPath(cryptoPath,language)} story={g} date={date} read={t.read}
           src={cryptoCover} />
         <StoryCard to={informationPath(articlePath,language)} story={t} date={date} read={t.read} src={cover} />

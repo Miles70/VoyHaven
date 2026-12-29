@@ -51,6 +51,13 @@ function CryptoGuide({ language, g }) {
   </section>;
 }
 
+function StoryCard({ to, story, date, read, src }) {
+  return <Link className="vhFeature" to={to}>
+    <img src={src} width="1440" height="810" alt={story.alt} />
+    <div>{date}<h2>{story.title}</h2><p>{story.intro}</p><span className="vhRead">{read}</span></div>
+  </Link>;
+}
+
 export default function Blog({ article = false, cryptoGuide = false }) {
   const { language } = useLanguage();
   const t = stories[language];
@@ -81,14 +88,11 @@ export default function Blog({ article = false, cryptoGuide = false }) {
     </article> : <>
       <span className="vhKicker">VoyHaven / Blog</span>
       <h1>{t.journal}</h1>
-      <Link className="vhFeature vhFeaturedGuide" to={informationPath(cryptoPath,language)}>
-        <img src={cryptoCover} width="1440" height="810" alt={g.alt} />
-        <div>{date}<h2>{g.title}</h2><p>{g.intro}</p><span className="vhRead">{t.read}</span></div>
-      </Link>
-      <Link className="vhFeature" to={informationPath(articlePath,language)}>
-        {photo}
-        <div>{date}<h2>{t.title}</h2><p>{t.intro}</p><span className="vhRead">{t.read}</span></div>
-      </Link>
+      <div className="vhGrid">
+        <StoryCard to={informationPath(cryptoPath,language)} story={g} date={date} read={t.read}
+          src={cryptoCover} />
+        <StoryCard to={informationPath(articlePath,language)} story={t} date={date} read={t.read} src={cover} />
+      </div>
     </>}
   </main>;
 }

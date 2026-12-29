@@ -26,7 +26,12 @@ function BreakfastCost({ t, language }) {
 function CryptoGuide({ language, g }) {
   const payment = policies[language]['payment-information'];
   const link = path => informationPath(path, language);
-  const networks = [['USDT','BNB Smart Chain (BSC) · Ethereum'],['USDC','BNB Smart Chain (BSC) · Ethereum'],['BNB','BNB Smart Chain (BSC)'],['ETH','Ethereum']];
+  const networks = [
+    ['USDT','BNB Smart Chain (BSC) · Ethereum · TRON (TRC20) · Solana (SPL)'],
+    ['USDC','BNB Smart Chain (BSC) · Ethereum · Solana (SPL)'],
+    ['BTC','Bitcoin · QR / TxID'],['SOL','Solana · QR / TxID'],['TRX','TRON · QR / TxID'],
+    ['BNB','BNB Smart Chain (BSC)'],['ETH','Ethereum']
+  ];
   return <section>
     <h2>1. {g.choose}</h2>
     <p>{g.room}</p>
@@ -36,7 +41,7 @@ function CryptoGuide({ language, g }) {
     <table className="vhNetworks" aria-label={g.network} dir="ltr">
       <tbody>{networks.map(([asset, chain]) => <tr key={asset}><th scope="row">{asset}</th><td>{chain}</td></tr>)}</tbody>
     </table>
-    <p>{g.match}</p><p>{g.send}</p>
+    <p>{g.match}</p><p>{g.send}</p><p>{g.direct}</p>
     <h2>4. {g.paid}</h2>
     <p>{g.status}</p>
     <img loading="lazy" src="/images/lobby.webp" width="1440" height="810" alt={g.desk} />

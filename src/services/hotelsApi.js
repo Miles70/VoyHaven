@@ -26,7 +26,7 @@ async function hotelRequest(path, options = {}) {
       payload?.message ||
         payload?.error?.message ||
         "Otel servisine şu anda ulaşılamıyor.",
-    ), { code: payload.code, prebook: payload.prebook });
+    ), { code: payload.code, prebook: payload.prebook, status: response.status });
   }
 
   const reference = payload.booking?.clientReference;
@@ -169,6 +169,10 @@ export function createTravelCheckout({
       cryptoNetwork,
     }),
   }).then((payload) => payload.booking);
+}
+
+export function getDirectNetworks(signal) {
+  return hotelRequest('/crypto-networks',{signal}).then(payload=>payload.pairs || []);
 }
 
 export function verifyTravelPayment(clientReference, { transactionHash, payerAddress }) {

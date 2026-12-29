@@ -66,7 +66,6 @@ test('Tron only accepts solid transfers and genuine USDT events',async t=>{
   assert.equal((await inspectDirect(trx,booking(trx),id)).confirmations,1);
 });
 test('SOL and SPL require successful transaction and exact net balance',async t=>{
-  const c=fixture('SOL','SOL');
   const result={slot:1,blockTime:Math.floor(Date.now()/1000),transaction:{signatures:[sig],message:{
     accountKeys:[{pubkey:'merchant'}],instructions:[{programId:'1'.repeat(32),parsed:{type:'transfer',info:{destination:'merchant',lamports:1e9}}}]}},
     meta:{err:null,preBalances:[0],postBalances:[1e9]}};

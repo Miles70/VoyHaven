@@ -18,9 +18,11 @@ import {
 } from "lucide-react";
 
 import ReservationResult from "../components/ReservationResult";
+import DirectPayment from "../components/CryptoPayment/DirectPayment";
 import CryptoPayment from "../components/CryptoPayment/CryptoPayment";
 import NuiteeCardPayment from "../components/NuiteeCardPayment/NuiteeCardPayment";
 import {
+  getDirectNetworks,
   createCardPaymentSession,
   createTravelCheckout,
   finalizeCardPayment,
@@ -31,10 +33,10 @@ import "./TravelCheckout.css";
 
 const NETWORK_LABELS = {
   BSC: "BNB Chain",
-  ETH: "Ethereum",
+  ETH: "Ethereum", BTC: "Bitcoin", TRON: "TRON", SOL: "Solana",
 };
 
-const CRYPTO_ASSETS = [
+const EVM_ASSETS = [
   { symbol: "USDT", networks: ["BSC", "ETH"] },
   { symbol: "USDC", networks: ["BSC", "ETH"] },
   { symbol: "BNB", networks: ["BSC"] },
@@ -111,6 +113,17 @@ function TravelCheckout() {
     guests: [{ firstName: "", lastName: "" }],
   }));
   const [paymentMethod, setPaymentMethod] = useState("card");
+  const [pairs, setPairs] = useState([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (!isCardReturn) getDirectNetworks(controller.signal).then(result => {
+      if (!controller.signal.aborted && Array.isArray(result)) setPairs(result);
+    }).catch(()=>{ /* Existing EVM methods remain available. */ });
+    return () => controller.abort();
+  }, [isCardReturn]);
+  const assets = [...EVM_ASSETS, ...['BTC','SOL','TRX'].map(symbol=>({symbol,networks:[]}))]
+    .map(a=>({...a,networks:[...a.networks,...pairs.filter(p=>p.token===a.symbol).map(p=>p.networkKey)]}))
+    .filter(a=>a.networks.length);
   const [cryptoAsset, setCryptoAsset] = useState("USDT");
   const [cryptoNetwork, setCryptoNetwork] = useState("BSC");
   const [networkPickerOpen, setNetworkPickerOpen] = useState(null);
@@ -120,8 +133,8 @@ function TravelCheckout() {
   const [cardSession, setCardSession] = useState(null);
 
   const selectedCryptoAsset =
-    CRYPTO_ASSETS.find((asset) => asset.symbol === cryptoAsset) ||
-    CRYPTO_ASSETS[0];
+    assets.find((asset) => asset.symbol === cryptoAsset) ||
+    assets[0];
   const selectedNetworkKey = selectedCryptoAsset.networks.includes(cryptoNetwork)
     ? cryptoNetwork
     : selectedCryptoAsset.networks[0];
@@ -254,6 +267,10 @@ function TravelCheckout() {
     }
   }
 
+  if (isCardReturn && returnBooking?.paymentStatus !== 'paid' && ['awaiting_payment','expired'].includes(returnBooking?.status) &&
+      ['BTC','TRON','SOL'].includes(returnBooking.payment?.networkKey)) {
+    return <main className="travelCheckoutState"><DirectPayment booking={returnBooking} onBookingUpdated={setReturnBooking} /></main>;
+  }
   if (isCardReturn) return <main className="travelCheckoutState">{returnError && <p role="alert">{ui(returnError)}</p>}{returnBooking ? <ReservationResult booking={returnBooking} onRefresh={() => setReturnAttempt(v => v + 1)} /> : <><h1>{returnState === "error" ? ui("Rezervasyon kontrol edilemedi") : ui("Rezervasyon kontrol ediliyor")}</h1><strong>{ui("Referans: ")}{cardReturnReference}</strong><button onClick={() => setReturnAttempt(v => v + 1)}>{ui("Durumu kontrol et")}</button></>}</main>;
 
   if (!hotel || !prebook || !offer?.offerId) {
@@ -295,6 +312,8 @@ function TravelCheckout() {
                 session={cardSession}
                 returnUrl={cardReturnUrl}
               />
+            ) : cryptoBooking && ['BTC','SOL','TRON'].includes(cryptoBooking.payment?.networkKey) ? (
+              <DirectPayment booking={cryptoBooking} onBookingUpdated={setCryptoBooking} />
             ) : cryptoBooking ? (
               <CryptoPayment
                 booking={cryptoBooking}
@@ -408,7 +427,7 @@ function TravelCheckout() {
                     <WalletCards size={21} />
                     <span>
                       <strong>{ui("Kripto")}</strong>
-                      <small>{ui("USDT · USDC · BNB · ETH")}</small>
+                      <small>{assets.map(a=>a.symbol).join(" · ")}</small>
                     </span>
                   </button>
                 </div>
@@ -420,7 +439,7 @@ function TravelCheckout() {
                       role="group"
                       aria-label={ui("Kripto ödeme birimi")}
                     >
-                      {CRYPTO_ASSETS.map((asset) => {
+                      {assets.map((asset) => {
                         const isSelected = cryptoAsset === asset.symbol;
                         const hasNetworkChoice = asset.networks.length > 1;
                         const assetNetworkKey = isSelected
@@ -445,7 +464,7 @@ function TravelCheckout() {
                           >
                             <span className="travelCryptoAssetText">
                               <strong>{asset.symbol}</strong>
-                              <small>{NETWORK_LABELS[assetNetworkKey]}</small>
+                              <small>{assetNetworkKey === "TRON" && asset.symbol === "USDT" ? "TRC20" : NETWORK_LABELS[assetNetworkKey]}</small>
                             </span>
                             {hasNetworkChoice && (
                               <ChevronDown
@@ -471,7 +490,7 @@ function TravelCheckout() {
                             role="group"
                             aria-label={`${networkPickerOpen} · ${t("travelPayment.network")}`}
                           >
-                            {["BSC", "ETH"].map((networkKey) => (
+                            {selectedCryptoAsset.networks.map((networkKey) => (
                               <button
                                 key={networkKey}
                                 type="button"
@@ -488,7 +507,7 @@ function TravelCheckout() {
                               >
                                 <strong>{NETWORK_LABELS[networkKey]}</strong>
                                 <small>
-                                  {networkKey === "BSC"
+                                  {networkKey === "TRON" ? "TRC20 · TRX" : networkKey === "SOL" ? "SPL · SOL" : networkKey === "BSC"
                                     ? ui("BNB ile gas")
                                     : ui("ETH ile gas")}
                                 </small>

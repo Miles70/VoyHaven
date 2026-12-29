@@ -413,3 +413,8 @@
     box-sizing: border-box;
   }
 }
+
+.footerPaymentCard--btc b{color:#a95800}
+.footerPaymentCard--sol b{color:#00725c}
+.footerPaymentCard--trx b{color:#bb2334}
+.footerCryptoPaymentCards .footerPaymentCard small{white-space:normal;text-align:center}

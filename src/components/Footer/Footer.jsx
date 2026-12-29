@@ -23,8 +23,11 @@ const cardPaymentMethods = [
 ];
 
 const cryptoPaymentMethods = [
-  { id: "usdt", label: "USDT on BNB Chain or Ethereum", display: "₮ USDT", network: "BSC · ETH" },
-  { id: "usdc", label: "USDC on BNB Chain or Ethereum", display: "◎ USDC", network: "BSC · ETH" },
+  { id: "btc", label: "Bitcoin", display: "₿ BTC", network: "Bitcoin" },
+  { id: "sol", label: "Solana", display: "SOL", network: "Solana" },
+  { id: "trx", label: "TRON", display: "TRX", network: "TRON" },
+  { id: "usdt", label: "USDT on BNB Chain, Ethereum, TRON or Solana", display: "₮ USDT", network: "BSC · ETH · TRC20 · SOL" },
+  { id: "usdc", label: "USDC on BNB Chain, Ethereum or Solana", display: "◎ USDC", network: "BSC · ETH · SOL" },
   { id: "bnb", label: "BNB on BNB Chain", display: "BNB", network: "BNB Chain" },
   { id: "eth", label: "ETH on Ethereum", display: "◆ ETH", network: "Ethereum" },
 ];

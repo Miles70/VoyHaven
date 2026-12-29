@@ -252,3 +252,10 @@
 .cryptoPaymentManualToggle { border-color: var(--color-primary-border); color: var(--color-blue); }
 .cryptoPaymentManual { border-color: var(--color-border); background: #fff; }
 .cryptoPaymentAddress button { background: #eaf2ff; color: var(--color-blue); }
+
+.vhDirect{width:100%;max-width:680px;min-width:0;overflow-wrap:anywhere}
+.vhDirect .cryptoPaymentManual{grid-template-columns:minmax(0,1fr);margin-bottom:16px;text-align:start}
+.vhDirect img{justify-self:center;max-width:100%;height:auto}
+.vhDirect .cryptoPaymentAddress code{font-size:14px;user-select:all}
+.vhDirect a{color:var(--color-blue);text-decoration:underline}
+.vhDirect p{font-size:14px;line-height:1.6}

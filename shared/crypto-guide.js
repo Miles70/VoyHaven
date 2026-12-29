@@ -12,7 +12,8 @@ export const guides = {
     "refund": "The room rate determines eligibility. An approved crypto refund is a separate transfer. Verify the address, asset and network with support. Timing and exchange rates can vary.",
     "alt": "Couple checking a phone beside a seaside pool",
     "desk": "Room key and luggage at the hotel desk",
-    "send": "Connect your wallet to approve payment, or choose manual transfer. For a manual payment, send the exact amount before the deadline, paste the transaction hash (TxID) into VoyHaven and request verification."
+    "send": "Connect your wallet to approve payment, or choose manual transfer. For a manual payment, send the exact amount before the deadline, paste the transaction hash (TxID) into VoyHaven and request verification.",
+    "direct": "Bitcoin, TRON and Solana use manual transfer and a transaction ID. For BTC, submit the ID before the timer ends. Booking starts after two confirmations."
   },
   "tr": {
     "title": "2027’de kripto para ile otel rezervasyonu nasıl yapılır?",
@@ -27,7 +28,8 @@ export const guides = {
     "refund": "İade hakkını seçtiğin odanın koşulları belirler. Onaylanan kripto iadesi ayrı bir transferle yapılır. Adresi, para birimini ve ağı destek ekibiyle doğrula. İşlem süresi ve kur değişebilir.",
     "alt": "Deniz manzaralı havuz başında telefona bakan çift",
     "desk": "Otel resepsiyonunda oda anahtarı ve seyahat çantası",
-    "send": "Cüzdanını bağlayıp ödemeyi onayla veya manuel gönderimi seç. Manuel ödemede süre dolmadan tam tutarı gönder. İşlem kimliğini (TxID) VoyHaven’a yapıştırıp “Gönderimi doğrula ve devam et” düğmesine bas."
+    "send": "Cüzdanını bağlayıp ödemeyi onayla veya manuel gönderimi seç. Manuel ödemede süre dolmadan tam tutarı gönder. İşlem kimliğini (TxID) VoyHaven’a yapıştırıp “Gönderimi doğrula ve devam et” düğmesine bas.",
+    "direct": "Bitcoin, TRON ve Solana’da manuel gönderim yapıp işlem kimliğini gir. BTC için süre dolmadan işlem kimliğini ilet. İki ağ onayından sonra rezervasyon işleme alınır."
   },
   "de": {
     "title": "2027 ein Hotel mit Krypto buchen",
@@ -42,7 +44,8 @@ export const guides = {
     "refund": "Der Tarif entscheidet. Für eine genehmigte Kryptoerstattung per separater Überweisung bestätige Adresse, Währung und Netzwerk mit dem Support. Dauer und Kurs können schwanken.",
     "alt": "Paar mit Smartphone am Pool am Meer",
     "desk": "Schlüssel und Gepäck an der Rezeption",
-    "send": "Verbinde die Wallet und bestätige die Zahlung oder überweise manuell. Sende dazu fristgerecht den genauen Betrag, füge die TxID bei VoyHaven ein und starte die Prüfung."
+    "send": "Verbinde die Wallet und bestätige die Zahlung oder überweise manuell. Sende dazu fristgerecht den genauen Betrag, füge die TxID bei VoyHaven ein und starte die Prüfung.",
+    "direct": "Bitcoin, TRON und Solana nutzen manuelle Überweisungen mit Transaktions-ID. Bei BTC die ID vor Ablauf eingeben. Die Buchung beginnt nach zwei Bestätigungen."
   },
   "fr": {
     "title": "Réserver un hôtel en cryptomonnaie en 2027",
@@ -57,7 +60,8 @@ export const guides = {
     "refund": "Le tarif détermine vos droits. Pour un remboursement crypto accepté, le virement est distinct. Vérifiez adresse, devise et réseau avec le support. Délai et taux peuvent varier.",
     "alt": "Couple avec un téléphone au bord de la piscine face à la mer",
     "desk": "Clé et bagage à la réception",
-    "send": "Connectez votre portefeuille et validez ou choisissez le virement manuel. Dans ce cas, envoyez le montant exact à temps, collez le TxID sur VoyHaven et lancez la vérification."
+    "send": "Connectez votre portefeuille et validez ou choisissez le virement manuel. Dans ce cas, envoyez le montant exact à temps, collez le TxID sur VoyHaven et lancez la vérification.",
+    "direct": "Bitcoin, TRON et Solana nécessitent un transfert manuel et un identifiant. Pour BTC, saisissez-le avant la fin du délai. La réservation démarre après deux confirmations."
   },
   "es": {
     "title": "Cómo reservar un hotel con criptomonedas en 2027",
@@ -72,7 +76,8 @@ export const guides = {
     "refund": "Depende de la tarifa. Un reembolso aprobado en cripto requiere otra transferencia. Verifica dirección, moneda y red con soporte. El plazo y el cambio pueden variar.",
     "alt": "Pareja con un móvil junto a una piscina frente al mar",
     "desk": "Llave y equipaje en recepción",
-    "send": "Conecta tu cartera y confirma o elige la transferencia manual. En ese caso, envía el importe exacto a tiempo, pega el TxID en VoyHaven y solicita la verificación."
+    "send": "Conecta tu cartera y confirma o elige la transferencia manual. En ese caso, envía el importe exacto a tiempo, pega el TxID en VoyHaven y solicita la verificación.",
+    "direct": "Bitcoin, TRON y Solana requieren transferencia manual e ID. Para BTC, introduce el ID antes de que termine el plazo. La reserva se procesa tras dos confirmaciones."
   },
   "it": {
     "title": "Come prenotare un hotel con criptovalute nel 2027",
@@ -87,7 +92,8 @@ export const guides = {
     "refund": "Dipende dalla tariffa. Un rimborso cripto approvato richiede un trasferimento separato. Verifica indirizzo, valuta e rete con l’assistenza. Tempi e cambio possono variare.",
     "alt": "Coppia al telefono a bordo piscina sul mare",
     "desk": "Chiave e bagaglio alla reception",
-    "send": "Collega il portafoglio e conferma o scegli il trasferimento manuale. In questo caso invia la cifra esatta entro il termine, incolla il TxID su VoyHaven e avvia la verifica."
+    "send": "Collega il portafoglio e conferma o scegli il trasferimento manuale. In questo caso invia la cifra esatta entro il termine, incolla il TxID su VoyHaven e avvia la verifica.",
+    "direct": "Bitcoin, TRON e Solana richiedono invio manuale e ID. Per BTC inserisci l’ID entro il termine. La prenotazione parte dopo due conferme."
   },
   "pt": {
     "title": "Como reservar um hotel com criptomoedas em 2027",
@@ -102,7 +108,8 @@ export const guides = {
     "refund": "Depende da tarifa. Um reembolso aprovado em cripto exige outra transferência. Confirme endereço, moeda e rede com o suporte. Prazo e câmbio podem variar.",
     "alt": "Casal com celular na piscina de frente para o mar",
     "desk": "Chave e bagagem na recepção",
-    "send": "Conecte a carteira e confirme ou escolha a transferência manual. Nesse caso envie o valor exato no prazo, cole o TxID na VoyHaven e solicite a verificação."
+    "send": "Conecte a carteira e confirme ou escolha a transferência manual. Nesse caso envie o valor exato no prazo, cole o TxID na VoyHaven e solicite a verificação.",
+    "direct": "Bitcoin, TRON e Solana usam transferência manual e ID. Para BTC, envie o ID antes do prazo. A reserva é processada após duas confirmações."
   },
   "ru": {
     "title": "Как забронировать отель за криптовалюту в 2027 году",
@@ -117,7 +124,8 @@ export const guides = {
     "refund": "Всё зависит от тарифа. Одобренный возврат криптовалюты идёт отдельным переводом. Сверьте адрес, валюту и сеть с поддержкой. Срок и курс могут меняться.",
     "alt": "Пара со смартфоном у бассейна с видом на море",
     "desk": "Ключ и багаж на стойке отеля",
-    "send": "Подключите кошелёк и подтвердите платёж или выберите ручной перевод. Во втором случае отправьте точную сумму до истечения срока, вставьте TxID в VoyHaven и запустите проверку."
+    "send": "Подключите кошелёк и подтвердите платёж или выберите ручной перевод. Во втором случае отправьте точную сумму до истечения срока, вставьте TxID в VoyHaven и запустите проверку.",
+    "direct": "Для Bitcoin, TRON и Solana нужен ручной перевод и ID. Для BTC введите ID до истечения срока. Бронь обрабатывается после двух подтверждений."
   },
   "ar": {
     "title": "كيف تحجز فندقًا بالعملات الرقمية في 2027؟",
@@ -132,7 +140,8 @@ export const guides = {
     "refund": "يعتمد الاسترداد على شروط الغرفة. عند الموافقة يتم تحويل منفصل. تحقق من العنوان والعملة والشبكة مع الدعم. قد تختلف المدة وسعر الصرف.",
     "alt": "زوجان يتصفحان هاتفًا بجانب مسبح يطل على البحر",
     "desk": "مفتاح غرفة وحقيبة عند الاستقبال",
-    "send": "اربط المحفظة وأكّد الدفع أو اختر التحويل اليدوي. عند التحويل اليدوي أرسل المبلغ المحدد قبل انتهاء المهلة ثم الصق معرّف المعاملة (TxID) في VoyHaven واطلب التحقق."
+    "send": "اربط المحفظة وأكّد الدفع أو اختر التحويل اليدوي. عند التحويل اليدوي أرسل المبلغ المحدد قبل انتهاء المهلة ثم الصق معرّف المعاملة (TxID) في VoyHaven واطلب التحقق.",
+    "direct": "تتطلب Bitcoin وTRON وSolana تحويلاً يدويًا ومعرّف المعاملة. أدخل معرّف BTC قبل انتهاء المهلة. تبدأ معالجة الحجز بعد تأكيدين."
   },
   "zh": {
     "title": "2027 年如何用加密货币预订酒店",
@@ -147,7 +156,8 @@ export const guides = {
     "refund": "取决于房价条款。已批准的加密货币退款需单独转账，请与客服核实地址、币种和网络。处理时间和汇率可能变化。",
     "alt": "情侣在海景泳池边看手机",
     "desk": "酒店前台的钥匙和行李",
-    "send": "连接钱包确认支付，或选择手动转账。手动转账时请在截止前发送准确金额，再将交易哈希（TxID）粘贴到 VoyHaven 并提交验证。"
+    "send": "连接钱包确认支付，或选择手动转账。手动转账时请在截止前发送准确金额，再将交易哈希（TxID）粘贴到 VoyHaven 并提交验证。",
+    "direct": "Bitcoin、TRON 和 Solana 需手动转账并提交交易 ID。BTC 请在倒计时结束前提交，收到两次网络确认后开始处理预订。"
   },
   "ja": {
     "title": "2027年版 暗号資産でホテルを予約する方法",
@@ -162,7 +172,8 @@ export const guides = {
     "refund": "返金の可否は料金条件によります。承認後は別途送金されるため、アドレス、銘柄、ネットワークをサポートと確認します。所要時間やレートは変動します。",
     "alt": "海を望むプールサイドでスマホを見る二人",
     "desk": "フロントの鍵と荷物",
-    "send": "ウォレットを接続して承認するか、手動送金を選びます。手動の場合は期限内に指定額を送り、VoyHavenに取引ID（TxID）を貼り付けて検証を依頼します。"
+    "send": "ウォレットを接続して承認するか、手動送金を選びます。手動の場合は期限内に指定額を送り、VoyHavenに取引ID（TxID）を貼り付けて検証を依頼します。",
+    "direct": "Bitcoin、TRON、Solanaは手動送金と取引IDの入力が必要です。BTCは期限内にIDを送信し、2回の承認後に予約処理が始まります。"
   },
   "ko": {
     "title": "2027년 암호화폐로 호텔을 예약하는 방법",
@@ -177,7 +188,8 @@ export const guides = {
     "refund": "환불은 객실 조건에 따라 결정됩니다. 승인 후 별도 송금되므로 주소, 통화와 네트워크를 고객센터와 확인하세요. 기간과 환율은 달라질 수 있습니다.",
     "alt": "바다 전망 수영장에서 휴대폰을 보는 커플",
     "desk": "프런트의 객실 열쇠와 가방",
-    "send": "지갑을 연결하고 승인하거나 수동 송금을 선택하세요. 수동 송금 시 기한 내에 정확한 금액을 보내고 VoyHaven에 거래 ID(TxID)를 붙여 넣어 확인을 요청하세요."
+    "send": "지갑을 연결하고 승인하거나 수동 송금을 선택하세요. 수동 송금 시 기한 내에 정확한 금액을 보내고 VoyHaven에 거래 ID(TxID)를 붙여 넣어 확인을 요청하세요.",
+    "direct": "Bitcoin, TRON, Solana는 수동 송금 후 거래 ID를 입력하세요. BTC는 기한 내에 ID를 제출하고 두 번의 승인 후 예약이 처리됩니다."
   },
   "pl": {
     "title": "Jak zarezerwować hotel za kryptowaluty w 2027 roku",
@@ -192,7 +204,8 @@ export const guides = {
     "refund": "Decyduje taryfa. Zatwierdzony zwrot w krypto to osobny przelew. Uzgodnij adres, walutę i sieć z obsługą. Czas i kurs mogą się różnić.",
     "alt": "Para z telefonem przy basenie nad morzem",
     "desk": "Klucz i bagaż w recepcji",
-    "send": "Połącz portfel i zatwierdź lub wybierz przelew ręczny. W drugim przypadku wyślij dokładną kwotę w terminie, wklej TxID w VoyHaven i zleć weryfikację."
+    "send": "Połącz portfel i zatwierdź lub wybierz przelew ręczny. W drugim przypadku wyślij dokładną kwotę w terminie, wklej TxID w VoyHaven i zleć weryfikację.",
+    "direct": "Bitcoin, TRON i Solana wymagają ręcznego przelewu i ID. Dla BTC podaj ID przed upływem czasu. Rezerwacja ruszy po dwóch potwierdzeniach."
   },
   "nl": {
     "title": "Een hotel boeken met crypto in 2027",
@@ -207,7 +220,8 @@ export const guides = {
     "refund": "Het tarief bepaalt je recht op terugbetaling. Bij goedkeuring volgt een aparte overboeking. Controleer adres, munt en netwerk met support. Termijn en koers kunnen variëren.",
     "alt": "Stel met telefoon aan het zwembad bij zee",
     "desk": "Kamersleutel en bagage bij de receptie",
-    "send": "Koppel je wallet en bevestig of kies handmatig overboeken. Maak dan op tijd het exacte bedrag over, plak de TxID in VoyHaven en start de controle."
+    "send": "Koppel je wallet en bevestig of kies handmatig overboeken. Maak dan op tijd het exacte bedrag over, plak de TxID in VoyHaven en start de controle.",
+    "direct": "Bitcoin, TRON en Solana werken via handmatige overboeking en transactie-ID. Voer voor BTC de ID op tijd in. Na twee bevestigingen start de boeking."
   },
   "nb": {
     "title": "Slik bestiller du hotell med krypto i 2027",
@@ -222,7 +236,8 @@ export const guides = {
     "refund": "Prisvilkårene avgjør. Godkjent refusjon i krypto skjer separat. Bekreft adresse, valuta og nettverk med kundestøtte. Tid og kurs kan variere.",
     "alt": "Par med mobil ved bassenget med havutsikt",
     "desk": "Nøkkel og bagasje i resepsjonen",
-    "send": "Koble til lommeboken og godkjenn, eller velg manuell overføring. Send da nøyaktig beløp innen fristen, lim inn TxID i VoyHaven og be om kontroll."
+    "send": "Koble til lommeboken og godkjenn, eller velg manuell overføring. Send da nøyaktig beløp innen fristen, lim inn TxID i VoyHaven og be om kontroll.",
+    "direct": "Bitcoin, TRON og Solana krever manuell overføring og transaksjons-ID. For BTC må ID sendes før fristen. Bestillingen behandles etter to bekreftelser."
   },
   "sv": {
     "title": "Så bokar du hotell med krypto 2027",
@@ -237,7 +252,8 @@ export const guides = {
     "refund": "Prisvillkoren avgör. Godkänd återbetalning i krypto sker separat. Bekräfta adress, valuta och nätverk med supporten. Tid och kurs kan variera.",
     "alt": "Par med mobil vid poolen med havsutsikt",
     "desk": "Nyckel och bagage vid receptionen",
-    "send": "Anslut plånboken och godkänn eller välj manuell överföring. Skicka då exakt belopp i tid, klistra in TxID i VoyHaven och begär verifiering."
+    "send": "Anslut plånboken och godkänn eller välj manuell överföring. Skicka då exakt belopp i tid, klistra in TxID i VoyHaven och begär verifiering.",
+    "direct": "Bitcoin, TRON och Solana kräver manuell överföring och transaktions-ID. Ange ID för BTC före tidsfristen. Bokningen behandlas efter två bekräftelser."
   },
   "da": {
     "title": "Sådan booker du hotel med krypto i 2027",
@@ -252,7 +268,8 @@ export const guides = {
     "refund": "Prisvilkårene afgør det. Godkendt tilbagebetaling i krypto sker separat. Bekræft adresse, valuta og netværk med support. Tid og kurs kan variere.",
     "alt": "Par med mobil ved poolen med havudsigt",
     "desk": "Nøgle og bagage i receptionen",
-    "send": "Tilslut din wallet og godkend, eller vælg manuel overførsel. Send i så fald det præcise beløb inden fristen, indsæt TxID i VoyHaven og bed om bekræftelse."
+    "send": "Tilslut din wallet og godkend, eller vælg manuel overførsel. Send i så fald det præcise beløb inden fristen, indsæt TxID i VoyHaven og bed om bekræftelse.",
+    "direct": "Bitcoin, TRON og Solana kræver manuel overførsel og transaktions-ID. Indsend BTC-ID inden fristen. Bookingen behandles efter to bekræftelser."
   },
   "fi": {
     "title": "Näin varaat hotellin kryptovaluutalla vuonna 2027",
@@ -267,6 +284,7 @@ export const guides = {
     "refund": "Hyvitys riippuu hintaehdoista. Hyväksytty kryptopalautus tehdään erillisenä siirtona. Vahvista osoite, valuutta ja verkko tuen kanssa. Aika ja kurssi voivat vaihdella.",
     "alt": "Pari katsoo puhelinta altaalla meren äärellä",
     "desk": "Huoneavain ja laukku vastaanotossa",
-    "send": "Yhdistä lompakko ja hyväksy maksu tai valitse manuaalinen siirto. Lähetä silloin tarkka summa ajoissa, liitä TxID VoyHaveniin ja pyydä tarkistusta."
+    "send": "Yhdistä lompakko ja hyväksy maksu tai valitse manuaalinen siirto. Lähetä silloin tarkka summa ajoissa, liitä TxID VoyHaveniin ja pyydä tarkistusta.",
+    "direct": "Bitcoin, TRON ja Solana vaativat manuaalisen siirron ja tapahtumatunnuksen. Anna BTC-tunnus ajoissa. Varaus käsitellään kahden vahvistuksen jälkeen."
   }
 };

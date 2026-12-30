@@ -1,3 +1,4 @@
+import { bookingCopy } from "../../../shared/home-booking-copy.js";
 import { useEffect } from "react";
 import { SITE_URL } from "../../../seo/model.js";
 function absoluteUrl(value) {
@@ -16,8 +17,8 @@ function safeJson(data) {
 }
 
 export default function Seo({
-  title = "VoyHaven Travel | Hotels & Global Stays",
-  description = "Search hotels, compare live room offers and book global stays with VoyHaven Travel.",
+  title = bookingCopy.en.title + " | VoyHaven",
+  description = bookingCopy.en.intro,
   path = "/",
   image = "",
   type = "website",

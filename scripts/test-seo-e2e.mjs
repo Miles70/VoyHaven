@@ -49,7 +49,17 @@ try {
    const intro = page.locator(mobile ? '.travelMobileIntro' : '.travelIntro');
    const expected = mobile ? mobileBookingCopy[lang] : homeBookingCopy[lang];
    await intro.getByText(expected, { exact: true }).waitFor({ state: 'visible' });
+   assert.equal(await page.title(), copy[lang].homeTitle + ' | VoyHaven');
+   assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), homeBookingCopy[lang]);
+   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://voyhaven.com/' + lang);
    assert.equal(await page.evaluate(() => globalThis.document.documentElement.scrollWidth > globalThis.innerWidth), false, `Homepage overflow at ${width}px in ${lang}`);
+  }
+  if (width === 1280) {
+   await page.goto(server.base + '/?lang=tr');
+   const dubai = page.locator('nav[aria-labelledby="travel-destinations-title"] a[href*="cityName=Dubai"]');
+   await dubai.click();
+   await page.waitForURL(url => url.pathname === '/hotels' && url.searchParams.get('countryCode') === 'AE');
+   await page.locator('.travelSearchGrid input[value="Dubai"]').first().waitFor({ state: 'visible' });
   }
   await page.goto(`${server.base}/tr/travel/hotels/lp55de7`);
   await page.getByRole('button', { name: copy.tr.theme }).click();

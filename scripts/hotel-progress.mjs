@@ -18,7 +18,7 @@ for (const file of await list('seo/hotels')) {
   assert.equal(file, h.id + '.json');
   assert(!catalog.has(h.id));
   catalog.set(h.id, h);
-  rows.set(h.id, {id:h.id, name:h.name, slug:h.destination, batch:'Katalog', stars:h.stars});
+  rows.set(h.id, {id:h.id, name:h.name, slug:h.destination, batch:h.source?.reviewBatch || 'Katalog', stars:h.stars});
 }
 const batches = [];
 for (const file of await list(dir + 'batches')) {

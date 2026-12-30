@@ -1,6 +1,6 @@
 # VoyHaven · Otel SEO takibi
 
-**3 / 400 katalogda** · 397 eksik · 54 uygun dil sayfası · 1000 farklı tesis kimliği
+**8 / 400 katalogda** · 392 eksik · 144 uygun dil sayfası · 1000 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
@@ -10,17 +10,17 @@ Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. 
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| antalya | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | İncelemede |
-| antalya | lp1dbc5 | Akra Antalya | İncelemede |
-| antalya | lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | İncelemede |
-| antalya | lp51fe5 | Crowne Plaza Antalya by IHG | İncelemede |
-| antalya | lp3f251 | Rixos Premium Belek - The Land of Legends Access | İncelemede |
+| antalya | lp33bb3 | Hotel SU & Aqualand | Sırada |
+| antalya | lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | Sırada |
+| antalya | lp927f8 | Holiday Inn Antalya - Lara by IHG | Sırada |
+| antalya | lp4fd71 | Ramada Plaza by Wyndham Antalya | Sırada |
+| antalya | lp1ea052 | Doubletree By Hilton Antalya City Centre | Sırada |
 
 ## İlk etap
 
 | Bölge | Hedef | Katalog | Kalan | İş listesi | Bekleyen | Okunan | Sonraki offset | Şehir sayfası |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| antalya | 50 | 3 | 47 | 47 | 0 | 100 | 100 | Hazır |
+| antalya | 50 | 8 | 42 | 42 | 0 | 100 | 100 | Hazır |
 | istanbul | 50 | 0 | 50 | 50 | 0 | 100 | 100 | Tanım gerekli |
 | dubai | 50 | 0 | 50 | 50 | 0 | 100 | 100 | Tanım gerekli |
 | paris | 40 | 0 | 40 | 40 | 0 | 100 | 100 | Tanım gerekli |
@@ -39,14 +39,14 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
+| lp1dbc5 | Akra Antalya | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp22e91 | Rixos Downtown Antalya - The Land Of Legends Access | 5 | Katalog | 18 | Katalog | 2026-10-08 |
+| lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
+| lp3f251 | Rixos Premium Belek - The Land of Legends Access | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp4f7bd | Sealife Family Resort Hotel | 5 | Katalog | 18 | Katalog | 2026-10-08 |
+| lp51fe5 | Crowne Plaza Antalya by IHG | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp55de7 | Megasaray Westbeach Antalya | 5 | Katalog | 18 | Katalog | 2026-10-08 |
-| lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
-| lp1dbc5 | Akra Antalya | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
-| lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
-| lp51fe5 | Crowne Plaza Antalya by IHG | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
-| lp3f251 | Rixos Premium Belek - The Land of Legends Access | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
+| lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp33bb3 | Hotel SU & Aqualand | 5 | Sırada | — | VH-002 | — |
 | lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | 5 | Sırada | — | VH-002 | — |
 | lp927f8 | Holiday Inn Antalya - Lara by IHG | 5 | Sırada | — | VH-002 | — |

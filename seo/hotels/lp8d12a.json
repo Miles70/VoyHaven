@@ -1,0 +1,40 @@
+{
+  "id": "lp8d12a",
+  "name": "The Land Of Legends Kingdom Hotel - All Inclusive",
+  "address": "Kadriye Mahallesi, Atatürk Caddesi No:515/1, Serik, Antalya",
+  "city": "ANTALYA",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/152325621.jpg",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T10:31:15.892Z",
+    "description": "Featuring a 5D Cinema which offers guests a unique experience, crazy river, wave pool and water coaster, 4265 feet-long Hyper Coaster with 71 mi/h, The Land of Legends Theme Park offers a multi-sensory experience concept in Antalya. Semi-Olympic indoor pool and Kids Pool are also available. Guests are offered free entrance ticket to the Theme Park. Custom-designed guest rooms and suites at The Land of Legends Theme Park have touches of fantasy that reflect the tales and offer dual-screen LED TV and Play Station. Private bathrooms come with a bath and shower. For your comfort, you will find slippers, free toiletries and hairdryer. Master chefs offer an exquisite cuisines from Italy, South America, Europe and beyond. Brazilian Churrascaria, Italian Bistro, patisserie, smoothie bar and vitamin bar is also offered at The Land of Legends Theme Park. Hotel's spa provides holistic therapies and massages, Turkish Bath and fitness facilities. Aqua park offers a complimentary access to adrenaline-pumping rides and relaxed explorations including 55 water slides. There is a 24-hour front desk, valet parking service and gift shop at the property. The nearest airport is Antalya Airport, 16 mi from The Land of Legends Theme Park.",
+    "descriptionHash": "4c5b08ceae80403a2da2a023f3566f4ef43897b76102ea5b733394cb2fc52735",
+    "reviewBatch": "VH-003"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "The Land of Legends Kingdom Hotel, Antalya’nın Serik ilçesine bağlı Kadriye’de, tema parkının yanında yer alıyor. Masal temalı odalar, kapalı yüzme havuzu ve çocuk havuzu ailelere hitap ediyor. Parka giriş kapsamını seçtiğin oda teklifinden kontrol et.",
+    "en": "The Land of Legends Kingdom Hotel sits beside the theme park in Kadriye, in Antalya’s Serik district. Storybook rooms, an indoor swimming pool and a separate children’s pool suit family stays. Check which park entries your rate covers.",
+    "de": "Das Kingdom Hotel liegt am Freizeitpark The Land of Legends in Kadriye im Bezirk Serik. Märchenzimmer, Hallenbad und Kinderbecken eignen sich für Familien. Prüfe, welche Parkeintritte im Tarif enthalten sind.",
+    "fr": "Le Kingdom Hotel borde le parc The Land of Legends à Kadriye, dans le district de Serik. Chambres féeriques, piscine couverte et bassin pour enfants accueillent les familles. Vérifiez les entrées au parc comprises dans le tarif.",
+    "es": "El Kingdom Hotel está junto al parque The Land of Legends en Kadriye, distrito de Serik. Ofrece habitaciones de fantasía, piscina cubierta y piscina infantil. Consulta qué entradas al parque incluye la tarifa.",
+    "it": "Il Kingdom Hotel si trova accanto al parco The Land of Legends a Kadriye, nel distretto di Serik. Camere da fiaba, piscina coperta e vasca per bambini sono ideali per le famiglie. Verifica gli ingressi inclusi.",
+    "pt": "O Kingdom Hotel fica junto ao parque The Land of Legends em Kadriye, distrito de Serik. Os quartos temáticos, a piscina coberta e a piscina infantil atraem famílias. Confira os ingressos incluídos na tarifa.",
+    "ru": "Отель Kingdom находится рядом с парком The Land of Legends в Кадрие, район Серик. Для семей есть сказочные номера, крытый бассейн и отдельный детский бассейн. Уточните, какие билеты входят в тариф.",
+    "ar": "يقع فندق كينغدوم بجوار منتزه ذا لاند أوف ليجندز في كادريه بمنطقة سيريك. تناسب الغرف المستوحاة من القصص والمسبح الداخلي ومسبح الأطفال العائلات. تحقق من تذاكر الدخول المشمولة في السعر.",
+    "zh": "王国酒店位于安塔利亚塞里克区的卡德里耶，紧邻传奇之地主题乐园。童话主题客房、室内泳池和独立儿童泳池适合家庭度假。预订前请核对房价中包含的乐园门票。",
+    "ja": "キングダムホテルはセリク地区カドリエのテーマパーク「ザ・ランド・オブ・レジェンズ」に隣接。物語をテーマにした客室や屋内プール、子ども用プールがあります。入園券の条件はプランで確認しましょう。",
+    "ko": "킹덤 호텔은 세리크 지역 카드리예의 랜드 오브 레전드 테마파크 옆에 있습니다. 동화 테마 객실과 실내 수영장, 어린이 수영장이 있어 가족 여행에 좋습니다. 요금에 포함된 입장권을 확인하세요.",
+    "nl": "Het Kingdom Hotel ligt naast The Land of Legends in Kadriye, in het district Serik. Sprookjeskamers, een binnenbad en een kinderbad maken het geschikt voor gezinnen. Controleer welke parktoegang is inbegrepen.",
+    "nb": "Kingdom Hotel ligger ved fornøyelsesparken The Land of Legends i Kadriye i Serik. Eventyrrom, innendørsbasseng og eget barnebasseng passer for familier. Sjekk hvilke billetter som følger med.",
+    "sv": "Kingdom Hotel ligger intill nöjesparken The Land of Legends i Kadriye i Serik. Sagorum, inomhuspool och separat barnpool passar familjer. Kontrollera vilka parkbiljetter som ingår.",
+    "da": "Kingdom Hotel ligger ved forlystelsesparken The Land of Legends i Kadriye i Serik. Eventyrlige værelser, indendørs pool og børnepool passer til familier. Tjek hvilke billetter der er inkluderet.",
+    "fi": "Kingdom Hotel sijaitsee The Land of Legends -teemapuiston vieressä Serikin Kadriyessä. Satuteemaiset huoneet, sisäallas ja lastenallas sopivat perheille. Tarkista hintaan sisältyvät pääsyliput.",
+    "pl": "Kingdom Hotel sąsiaduje z parkiem The Land of Legends w Kadriye w dystrykcie Serik. Bajkowe pokoje, kryty basen i brodzik sprzyjają rodzinnym pobytom. Sprawdź, jakie bilety obejmuje cena."
+  },
+  "reviewedAt": "2026-12-30"
+}

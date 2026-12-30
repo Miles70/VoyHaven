@@ -17,3 +17,7 @@
 - Salt okunur iş önce üretim durumunu kontrol eder, en fazla on bölgeyi sırayla sorgular. GitHub Actions içinde hotel-candidates çıktısındaki inventory-result.json dosyasını kontrol et. Başarılı sayfaları `seo/inventory/batches/VH-003.json` biçiminde yeni dosyaya kaydet. Hatalı veya eksik sayfayı aktarma. Sonraki istekte o bölgeyi aynı offset ile yeniden dene. Eski partilerin üstüne yazma.
 - Satırlar sırasıyla kimlik, ad, şehir, yıldız, görsel ve adresin birlikte bulunması, ülke kodu içerir. Rapor kimlikleri tekilleştirir. Değişken katalogda offset tam kapsam garantisi vermez. Eksik ve çakışan kayıtları ayrıca incele. Sorgu başına limit 100, mevcut uç noktanın en yüksek offset değeri 5000.
 - Rapor ilk etap için tasarlandı. Milyonlarca kaydı Git'e ekleme. Büyük ölçekte benzersiz sağlayıcı kimliği, kalıcı imleç ve değişiklik geçmişi tutan veri tabanına geç. Mevcut statik üretim varsayılan 15.000 sayfa sınırına yaklaşmadan kademeli üretimi planla. Sınırı sessizce yükseltme.
+
+## Tesis ayrıntı kontrolü
+
+Aday taramasından bağımsız olarak aynı istek dosyasında `offsets` yerine `review` alanına en fazla beş farklı otel kimliği yazılabilir. VH-003 bu yöntemle Antalya'daki ilk beş tesisi kontrol etti. Bu işlem tarama imlecini değiştirmez. Çıktılar yayıma kapalı gelir. İncelenen profilde `source.reviewBatch` ile parti numarasını koru. Bir sonraki yeni istek için VH-004 kullan. Ayrıntı isteğiyle aday taramasını aynı isteğe koyma.

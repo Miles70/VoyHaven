@@ -15,7 +15,10 @@ export const languagePath = (lang, suffix = '') => `/${lang}${suffix ? `/${suffi
 export const routeSlug = route => `${route.from.toLowerCase()}-${route.to.toLowerCase()}`;
 export const eligibleHotel = h => h.published === true && h.source?.provider === 'Nuitee/LiteAPI' && h.source?.environment === 'production' && /^lp[a-z0-9]+$/.test(h.id) && h.name && h.address && h.image && h.source.descriptionHash && !h.deletedAt && languages.every(lang => typeof h.descriptions?.[lang] === 'string' && h.descriptions[lang].trim().length >= 60);
 export function buildPages(hotels) {
- const catalog = hotels.filter(eligibleHotel);
+ // Keep the initial three home links stable when new filenames sort ahead of them.
+ const featured = new Map(['lp22e91','lp4f7bd','lp55de7'].map((id,i) => [id,i]));
+ const catalog = hotels.filter(eligibleHotel).sort((a,b) =>
+   (featured.get(a.id) ?? featured.size) - (featured.get(b.id) ?? featured.size) || a.id.localeCompare(b.id));
  const activeDestinations = destinations.filter(d => catalog.filter(h => h.destination === d.slug).length >= 3);
  const pages = [];
  for (const lang of languages) {

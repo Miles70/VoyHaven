@@ -1,0 +1,40 @@
+{
+  "id": "lp51fe5",
+  "name": "Crowne Plaza Antalya by IHG",
+  "address": "Akdeniz Bulvari Gursu Mah 306. Sk. Konyaalti",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/242976733.jpg",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T10:31:21.413Z",
+    "description": "Set along the famous Konyaalti Beach, Crowne Plaza Antalya offers luxurious 5-star accommodations and open views of the Mediterranean Sea. Renovated in 2020, the hotel has indoor and outdoor pools, an extensive spa and free WiFi. Crowne Plaza Antalya has 3 restaurants that serve a buffet breakfast and Turkish and international cuisine. Meals can be savored inside or on the terrace. Crowne Plaza Antalya meets legal obligations with respect to hygiene standards. Friendly staff of the guest relations will support guests during their stay. The front desk is operating 24 hours a day to provide a seamless service. The Hotel does not accept any non-password payments by any credit card for any type of payment. Every transaction by your credit card must contain your pin code. The Hotel Policy to guarantee your booking, paying for the deposit, or paying for your future booking will require completion via a 3d secure payment link or bank transfer. Due to the health &amp; safety regulations of the Hotel, It is prohibited to consume any food &amp; beverage items not purchased from the hotel outlets. The Beach in front of the hotel is a Public Beach, Free Chaise Longs &amp; Parasols are available in the pool area. Using the facilities of the public beach is the guest's own responsibility. Internet has a minimum port speed (available bandwidth) of 100 Mbps and each connected guest device is provided with bandwidth burstable to at least 5 Mbps Lunch and dinner are served as A la Carte in a designated hotel restaurant. Soft and alcoholic beverages will be served on demand with additional charge except for water which is free of charge during meals.",
+    "descriptionHash": "8ac923314a91fb03654b694243f6e5316978ad4dddf3f49e7734bfd77daeb00b",
+    "reviewBatch": "VH-003"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "Crowne Plaza Antalya, Gürsu’da Konyaaltı sahili boyunca uzanan Akdeniz Bulvarı üzerinde. Sahil yürüyüşünün ardından kapalı havuz veya spada dinlenebilirsin. Otelde açık havuz ve terasta yemek seçeneği de bulunuyor.",
+    "en": "Crowne Plaza Antalya sits on Akdeniz Boulevard in Gürsu, along the Konyaaltı waterfront. After a seaside walk, choose between the indoor pool and the spa. The hotel also has an outdoor pool and terrace dining.",
+    "de": "Das Crowne Plaza Antalya liegt in Gürsu an der Küste von Konyaaltı. Nach einem Spaziergang am Meer laden Hallenbad und Spa zur Erholung ein. Dazu gibt es einen Außenpool und eine Restaurantterrasse.",
+    "fr": "Le Crowne Plaza Antalya se situe à Gürsu, sur le front de mer de Konyaaltı. Après la promenade, profitez de la piscine intérieure ou du spa. Une piscine extérieure et une terrasse complètent le séjour.",
+    "es": "El Crowne Plaza Antalya se encuentra en Gürsu, en el paseo marítimo de Konyaaltı. Tras caminar junto al mar, puedes elegir entre piscina cubierta y spa. También hay piscina exterior y terraza para comer.",
+    "it": "Il Crowne Plaza Antalya si trova a Gürsu, sul lungomare di Konyaaltı. Dopo una passeggiata puoi rilassarti nella piscina coperta o nella spa. Ci sono anche una piscina esterna e una terrazza per cenare.",
+    "pt": "O Crowne Plaza Antalya fica em Gürsu, na orla de Konyaaltı. Depois de caminhar à beira-mar, aproveite a piscina coberta ou o spa. Há também piscina externa e refeições no terraço.",
+    "ru": "Crowne Plaza Antalya расположен в Гюрсу у набережной Коньяалты. После прогулки можно отдохнуть в крытом бассейне или спа. Есть также открытый бассейн и терраса ресторана.",
+    "ar": "يقع كراون بلازا أنطاليا في غورسو على ساحل كونيالتي. بعد التنزه على الشاطئ يمكنك الاسترخاء في المسبح الداخلي أو السبا. يتوفر أيضًا مسبح خارجي وتناول الطعام على التراس.",
+    "zh": "安塔利亚皇冠假日酒店位于格尔苏的科尼亚阿尔特海滨。沿海散步后，可以去室内泳池游泳或到水疗中心休息。酒店还设有室外泳池，并提供露台用餐选择。",
+    "ja": "クラウンプラザ・アンタルヤはギュルスのコンヤアルトゥ海岸沿いにあります。散歩の後は屋内プールやスパで過ごせます。屋外プールや食事を楽しめるテラスもあります。",
+    "ko": "크라운 플라자 안탈리아는 귀르수의 콘야알트 해안에 있습니다. 해변 산책 후 실내 수영장이나 스파에서 쉴 수 있습니다. 야외 수영장과 테라스 식사 공간도 있습니다.",
+    "nl": "Crowne Plaza Antalya ligt in Gürsu aan de kust van Konyaaltı. Na een wandeling kun je terecht in het binnenbad of de spa. Er is ook een buitenbad en je kunt op het terras eten.",
+    "nb": "Crowne Plaza Antalya ligger i Gürsu ved Konyaaltı-stranden. Etter en tur langs sjøen kan du bruke innendørsbassenget eller spaet. Hotellet har også utebasseng og servering på terrassen.",
+    "sv": "Crowne Plaza Antalya ligger i Gürsu vid Konyaaltıs strandpromenad. Efter promenaden kan du koppla av i inomhuspoolen eller på spaet. Här finns även utomhuspool och servering på terrassen.",
+    "da": "Crowne Plaza Antalya ligger i Gürsu ved Konyaaltıs strandpromenade. Efter en gåtur kan du slappe af i den indendørs pool eller i spaen. Der er også udendørs pool og servering på terrassen.",
+    "fi": "Crowne Plaza Antalya sijaitsee Gürsussa Konyaaltın rannikolla. Rantakävelyn jälkeen voit rentoutua sisäaltaassa tai kylpylässä. Hotellissa on myös ulkoallas ja ravintolaterassi.",
+    "pl": "Crowne Plaza Antalya leży w Gürsu przy wybrzeżu Konyaaltı. Po spacerze można odpocząć na krytym basenie lub w spa. Do dyspozycji gości jest też odkryty basen i taras restauracyjny."
+  },
+  "reviewedAt": "2026-12-30"
+}

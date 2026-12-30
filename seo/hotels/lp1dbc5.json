@@ -1,0 +1,40 @@
+{
+  "id": "lp1dbc5",
+  "name": "Akra Antalya",
+  "address": "Lara Yolu Muratpaşa",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/ex_7f63e765_z.jpg",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T10:31:17.695Z",
+    "description": "Akra Antalya is located on the seafront, this 5-star hotel is set in the city center where you can enjoy the lively streets of the city accompanied by the calm and warm atmosphere of the Mediterranean landscape. Balconies with views of the Mediterranean or the Taurus Mountains are featured in all Akra’s rooms. The contemporary-style rooms include flat-screen TVs with satellite channels and free WiFi. Akra Antalya features multiple restaurants and bars. Pablito Bistro serves selective dishes from Turkish and international cuisines. It serves variety of dishes to indulge yourself including seafood, freshly-made breads, pizzas, grilled dishes and pastas. Organic food and a range of snacks are available. Featuring views of stupendous Bey Mountains, the Mediterranean Sea and the city, Asmani Restaurant is located on the 10th floor of the hotel. The wellness center includes sauna, Turkish bath and a range of massages. , Akra Antalya is located 1.9 mi from Terracity Mall and the old town area with many cafés and bars. Antalya International Airport is about 9.3 mi away. Akra Antalya, nestled in the heart of Antalya with stunning views of the Mediterranean Sea and the majestic Bey Mountains, is preparing to unveil a completely transformed experience following a comprehensive renovation. This renovation promises to offer guests a fresh, modern, and unforgettable stay.",
+    "descriptionHash": "3f1dce9169ecc253f4e1aa216f7e4a0bac8cbde9101c8d10b8247a6e60295c6a",
+    "reviewBatch": "VH-003"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "Akra Antalya, Muratpaşa’da Lara Yolu üzerindeki falezlerde yer alıyor. Platformdan denize girebilir, günü şehir merkezinde sürdürebilirsin. Balkonlu odalarda Akdeniz ve Toros manzarası oda tipine göre değişiyor.",
+    "en": "Akra Antalya stands on the cliffs along Lara Road in Muratpaşa. Its swimming platform makes a dip in the Mediterranean easy to combine with a day in the city. Balcony views vary between the sea and the Taurus Mountains.",
+    "de": "Das Akra Antalya liegt an der Steilküste von Muratpaşa an der Lara-Straße. Eine Badeplattform führt ins Meer. Die Balkonzimmer bieten je nach Kategorie Blick auf das Mittelmeer oder das Taurusgebirge.",
+    "fr": "À Muratpaşa, l’Akra Antalya domine les falaises de la route de Lara. Une plateforme donne accès à la mer. Selon la chambre, le balcon ouvre sur la Méditerranée ou les monts Taurus.",
+    "es": "El Akra Antalya se alza sobre los acantilados de Muratpaşa, en la carretera de Lara. Su plataforma permite bañarse en el mar. Los balcones dan al Mediterráneo o a los montes Tauro según la habitación.",
+    "it": "L’Akra Antalya sorge sulle scogliere di Muratpaşa lungo la strada di Lara. Una piattaforma permette di entrare in mare. Il balcone si affaccia sul Mediterraneo o sui monti del Tauro a seconda della camera.",
+    "pt": "O Akra Antalya fica nas falésias de Muratpaşa, na estrada de Lara. Uma plataforma dá acesso ao mar. Conforme o quarto, a varanda tem vista para o Mediterrâneo ou para os Montes Tauro.",
+    "ru": "Akra Antalya расположен на скалистом берегу в районе Муратпаша, на дороге в Лару. Для купания есть платформа. С балкона в зависимости от номера открывается вид на Средиземное море или горы Тавр.",
+    "ar": "يقع أكرا أنطاليا على منحدرات مراد باشا على طريق لارا. تتيح منصة السباحة النزول إلى البحر، وتطل الشرفات على المتوسط أو جبال طوروس حسب فئة الغرفة.",
+    "zh": "阿克拉安塔利亚酒店位于穆拉特帕夏区拉拉路沿线的海边悬崖上，设有通往海水的游泳平台。入住不同房型，可从阳台欣赏地中海或托罗斯山脉的风景。",
+    "ja": "アクラ・アンタルヤはムラトパシャのララ通り沿いの崖の上にあり、海に入れる専用の足場があります。客室の種類によって、バルコニーから地中海またはトロス山脈を望めます。",
+    "ko": "아크라 안탈리아는 무라트파샤의 라라 도로를 따라 펼쳐진 절벽 위에 위치합니다. 바다로 들어가는 플랫폼이 있고 객실에 따라 발코니에서 지중해 또는 토로스산맥이 보입니다.",
+    "nl": "Akra Antalya ligt op de kliffen langs de Laraweg in Muratpaşa. Via een zwemplatform ga je de zee in. Vanaf het balkon kijk je afhankelijk van je kamer uit over de Middellandse Zee of het Taurusgebergte.",
+    "nb": "Akra Antalya ligger på klippene langs Laraveien i Muratpaşa. En badeplattform gir tilgang til sjøen. Fra balkongen ser du Middelhavet eller Taurusfjellene avhengig av romtype.",
+    "sv": "Akra Antalya ligger på klipporna längs Laravägen i Muratpaşa. En badplattform ger tillgång till havet. Balkongen vetter mot Medelhavet eller Taurusbergen beroende på rumstyp.",
+    "da": "Akra Antalya ligger på klipperne langs Laravejen i Muratpaşa. En badeplatform giver adgang til havet. Altanen har udsigt over Middelhavet eller Taurusbjergene afhængigt af værelset.",
+    "fi": "Akra Antalya sijaitsee rantakallioilla Lara-tien varrella Muratpaşassa. Uimatasanteelta pääsee mereen. Parvekkeelta näkyy huonetyypin mukaan Välimeri tai Taurusvuoristo.",
+    "pl": "Akra Antalya leży na klifach przy drodze do Lary w Muratpaşa. Z platformy można zejść do morza. Zależnie od pokoju z balkonu widać Morze Śródziemne lub góry Taurus."
+  },
+  "reviewedAt": "2026-12-30"
+}

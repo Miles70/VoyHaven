@@ -1,0 +1,55 @@
+name: Verify VH-004 live hotel pages
+on:
+  push:
+    branches: [verify/vh-004-live]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify static public profiles and sitemap without running client scripts
+        run: |
+          node --input-type=module <<'EOF'
+          import {readFileSync} from 'node:fs';
+          import {setTimeout as wait} from 'node:timers/promises';
+          import {supportedLanguages} from './shared/languages.js';
+          import assert from 'node:assert/strict';
+          const base='https://voyhaven.com';
+          async function get(path){
+            await wait(400);
+            const res=await fetch(base+path,{signal:AbortSignal.timeout(16000),redirect:'error'});
+            assert.equal(res.status,200,path+' '+res.status);
+            assert(!/noindex/i.test(res.headers.get('x-robots-tag')||''),path);
+            return res.text();
+          }
+          const index=await get('/sitemap.xml');
+          assert(index.includes(base+'/sitemaps/pages-1.xml'),'sitemap index');
+          const xml=await get('/sitemaps/pages-1.xml');
+          const ids=["lp33bb3","lp56df6","lp927f8","lp4fd71","lp1ea052"];
+          const landing=await get('/tr/hotels/antalya');
+          for (const id of ids){
+            const h=JSON.parse(readFileSync('seo/hotels/'+id+'.json'));
+            assert(landing.includes('/tr/travel/hotels/'+id),'Antalya listing '+id);
+            for(const lang of supportedLanguages){
+              const path='/'+lang+'/travel/hotels/'+id;
+              assert(xml.includes('<loc>'+base+path+'</loc>'),'sitemap '+path);
+              const html=await get(path);
+              const data=html.match(/<script id="seo-page-data" type="application\/json">([\s\S]*?)<\/script>/);
+              assert(data,'missing page '+path);
+              const page=JSON.parse(data[1]);
+              assert(page.path===path && page.hotel?.id===id && page.intro===h.descriptions[lang],'content '+path);
+              assert(html.match(/<link rel="canonical"[^>]*>/)?.[0].includes('href="'+base+path+'"'),'canonical '+path);
+              assert.equal((html.match(/hreflang=/g)||[]).length,supportedLanguages.length+1,path);
+              assert(!/<meta[^>]+noindex/i.test(html),path);
+            }
+            console.log('Verified',id,supportedLanguages.length);
+          }
+          EOF

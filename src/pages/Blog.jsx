@@ -5,7 +5,8 @@ import policies from '../i18n/supplementalPolicies.js';
 import legal from '../i18n/legalTranslations.js';
 import { guides } from '../../shared/crypto-guide.js';
 import { comparison, sources } from '../../shared/comparison.js';
-import { comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
+import { tronGuide, tronSources } from '../../shared/tron-guide.js';
+import { tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
 import { informationPath } from '../../seo/information-locales.js';
 import './Blog.css';
 
@@ -99,14 +100,49 @@ function Compare({ language, date }) {
   </article>;
 }
 
-export default function Blog({ compare = false, article = false, cryptoGuide = false }) {
+function TronArticle({ language, date }) {
+  const post = tronGuide[language];
+  const g = guides[language];
+  const t = stories[language];
+  const link = path => informationPath(path, language);
+  return <article>
+    <Link className="vhKicker" to={link('/blog')}>VoyHaven / {t.journal}</Link>
+    <h1>{post.title}</h1>
+    {date}
+    <p className="vhLead">{post.intro}</p>
+    <img src={tronCover} width="1440" height="810" alt={post.alt} />
+    <section className="vhCompare">
+      <h2>{g.network}</h2>
+      <p>{post.select}</p>
+      <h2>{post.question}</h2>
+      <aside>{post.example}</aside>
+      <h2>TRON · TxID</h2>
+      <p>{post.tx}</p>
+      <img loading="lazy" src="/images/bosphorus-room.webp" width="1440" height="810" alt={post.room} />
+      <h2>{g.paid}</h2>
+      <p>{g.status}</p>
+      <h2>{g.cancel}</h2>
+      <p>{g.refund}</p>
+      <nav className="vhReferences">
+        <Link to={link('/payment-information')}>{policies[language]['payment-information'].title}</Link>
+        <Link to={link('/refund')}>{legal[language].refund.title}</Link>
+        <a href={tronSources[0]}>Tether · USD₮</a>
+        <a href={tronSources[1]}>TRON · Energy &amp; Bandwidth</a>
+        <Link to={link(cryptoPath)}>{g.title}</Link>
+      </nav>
+      <Link className="vhRead" to={link('/hotels')}>{t.search}</Link>
+    </section>
+  </article>;
+}
+
+export default function Blog({ tron = false, compare = false, article = false, cryptoGuide = false }) {
   const { language } = useLanguage();
   const t = stories[language];
   const g = guides[language];
   const photo = <img src={cover} width="1440" height="810" alt={t.alt} />;
   const date = <time dateTime={published}>{new Date(published).toLocaleDateString(language, {dateStyle:'long',timeZone:'UTC'})}</time>;
   return <main className="vhJournal" lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-    {compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
+    {tron ? <TronArticle language={language} date={date} /> : compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
       <Link className="vhKicker" to={informationPath('/blog',language)}>VoyHaven / {t.journal}</Link>
       <h1>{g.title}</h1>
       {date}
@@ -130,6 +166,7 @@ export default function Blog({ compare = false, article = false, cryptoGuide = f
       <span className="vhKicker">VoyHaven / Blog</span>
       <h1>{t.journal}</h1>
       <div className="vhGrid">
+        <StoryCard to={informationPath(tronPath,language)} story={tronGuide[language]} date={date} read={t.read} src={tronCover} />
         <StoryCard to={informationPath(comparisonPath,language)} story={comparison[language]} date={date} read={t.read} src={comparisonCover} />
         <StoryCard to={informationPath(cryptoPath,language)} story={g} date={date} read={t.read}
           src={cryptoCover} />

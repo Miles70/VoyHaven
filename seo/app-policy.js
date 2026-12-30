@@ -1,6 +1,7 @@
 import { guides } from '../shared/crypto-guide.js';
 import { comparison, sources } from '../shared/comparison.js';
-import { comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, blogPaths, stories, cover, published } from '../shared/blog.js';
+import { tronGuide, tronSources } from '../shared/tron-guide.js';
+import { tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, blogPaths, stories, cover, published } from '../shared/blog.js';
 import { homeBookingCopy } from "../shared/home-booking-copy.js";
 import { requestedLanguage } from "../shared/languages.js";
 import baseline from "../src/i18n/baselineSupplement.js";
@@ -38,19 +39,21 @@ export function appPolicy(pathname, search = '', catalog = []) {
  const noIndex = privatePage || liveHotel || ['/hotels', '/flights', '/cars', '/activities'].includes(pathname) || userSearch || !known;
  if (blogPaths.includes(pathname)) {
   const posts = {
+    [tronPath]: tronGuide[lang],
     [comparisonPath]: comparison[lang],
     [cryptoPath]: guides[lang],
     [articlePath]: stories[lang],
   };
-  const t = posts[pathname] || comparison[lang];
+  const t = posts[pathname] || tronGuide[lang];
   const article = pathname !== '/blog';
   const canonical = SITE_URL + informationPath(pathname, lang);
-  const image = SITE_URL + (pathname === articlePath ? cover : pathname === cryptoPath ? cryptoCover : comparisonCover);
+  const image = SITE_URL + (pathname === articlePath ? cover : pathname === cryptoPath ? cryptoCover : pathname === comparisonPath ? comparisonCover : tronCover);
   const headline = article ? t.title : stories[lang].journal;
-  const description = article ? t.intro : t.title + ' · ' + guides[lang].title;
+  const description = article ? t.intro : t.title + ' · ' + comparison[lang].title;
   const author = { '@type': 'Organization', name: 'VoyHaven', url: SITE_URL };
   const jsonLd = {
    '@context': 'https://schema.org', '@type': article ? 'BlogPosting' : 'Blog',
+   ...(pathname === tronPath ? {citation:tronSources} : {}),
    ...(pathname === comparisonPath ? {citation:Object.values(sources).flat()} : {}),
    name: headline, description, inLanguage: lang, url: canonical, image, publisher: author,
    ...(article ? { headline, author, datePublished: published, mainEntityOfPage: canonical }

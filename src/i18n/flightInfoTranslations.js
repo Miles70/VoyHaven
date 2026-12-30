@@ -1,3 +1,4 @@
+import { bookingCopy } from "../../shared/home-booking-copy.js";
 const flightInfoTranslations = {
   "en": [
     "Why VoyHaven?",
@@ -199,3 +200,8 @@ const flightInfoTranslations = {
   ]
 };
 export default flightInfoTranslations;
+
+for (const [lang, topics] of Object.entries(flightInfoTranslations)) {
+  const b = bookingCopy[lang];
+  topics[5] = b.flight + '|' + b.book;
+}

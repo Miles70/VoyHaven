@@ -159,9 +159,18 @@ for (const lang of languages) {
  const canonicalHome = await readFile(`dist/${lang}.html`, 'utf8');
  assert.ok(canonicalHome.includes(`<p>${escapeHtml(homeBookingCopy[lang])}</p>`));
  const home = pages.find(page => page.kind === 'home' && page.lang === lang);
+ assert.ok(home.destinationLinks.length >= 9);
+ for (const city of ['dubai', 'paris', 'phuket', 'new-york']) {
+  assert.ok(home.destinationLinks.some(({href}) => href === `/${lang}/hotels/${city}` ||
+   new URL(href, SITE_URL).searchParams.get('cityName')?.toLowerCase().replaceAll(' ', '-') === city));
+ }
+ if (['en','tr'].includes(lang)) {
+  assert.match(home.title, /worldwide|dünya/i);
+  assert.doesNotMatch(home.intro, /compare|karşılaştır/i);
+ }
  for (const link of [...home.destinationLinks, ...home.cards.slice(0, 3)]) {
-  assert.ok(root.body.includes(`href="${link.href}"`));
-  assert.ok(canonicalHome.includes(`href="${link.href}"`));
+  assert.ok(root.body.includes(`href="${link.href.replaceAll('&', '&amp;')}"`));
+  assert.ok(canonicalHome.includes(`href="${link.href.replaceAll('&', '&amp;')}"`));
  }
  assert.ok(root.body.includes(`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`));
  assert.ok(root.body.includes(`rel="canonical" href="${SITE_URL}/${lang}"`));

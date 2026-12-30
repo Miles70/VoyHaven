@@ -1,13 +1,15 @@
 import { socialLinks } from '../shared/social-links.js';
-import { homeBookingCopy } from '../shared/home-booking-copy.js';
+import { bookingCopy, homeBookingCopy } from '../shared/home-booking-copy.js';
 import flightInfoTranslations from '../src/i18n/flightInfoTranslations.js';
 import { copy, languages, interpolate } from './copy.js';
-import { destinations, airports, routes } from './destinations.js';
+import { destinations, airports, routes, worldCities } from './destinations.js';
 export const SITE_URL = 'https://voyhaven.com';
 export const organization = {
  '@type': 'Organization',
  '@id': SITE_URL + '/#organization',
  name: 'VoyHaven',
+ description: bookingCopy.en.about,
+ areaServed: 'Worldwide',
  url: SITE_URL + '/',
  sameAs: Object.values(socialLinks),
 };
@@ -15,7 +17,7 @@ export const languagePath = (lang, suffix = '') => `/${lang}${suffix ? `/${suffi
 export const routeSlug = route => `${route.from.toLowerCase()}-${route.to.toLowerCase()}`;
 export const eligibleHotel = h => h.published === true && h.source?.provider === 'Nuitee/LiteAPI' && h.source?.environment === 'production' && /^lp[a-z0-9]+$/.test(h.id) && h.name && h.address && h.image && h.source.descriptionHash && !h.deletedAt && languages.every(lang => typeof h.descriptions?.[lang] === 'string' && h.descriptions[lang].trim().length >= 60);
 export function buildPages(hotels) {
- // Keep the initial three home links stable when new filenames sort ahead of them.
+ // Keep existing hotel and pagination order stable.
  const featured = new Map(['lp22e91','lp4f7bd','lp55de7'].map((id,i) => [id,i]));
  const catalog = hotels.filter(eligibleHotel).sort((a,b) =>
    (featured.get(a.id) ?? featured.size) - (featured.get(b.id) ?? featured.size) || a.id.localeCompare(b.id));
@@ -25,20 +27,31 @@ export function buildPages(hotels) {
   const c = copy[lang];
   const hotelCards = catalog.map(h => ({ title: h.name, href: languagePath(lang, `travel/hotels/${h.id}`), image: h.image, text: h.descriptions[lang].slice(0, 200), stars: h.stars }));
   const destinationLinks = activeDestinations.map(d => ({ title: interpolate(c.destinationTitle, { city: d.names[lang] }), href: languagePath(lang, `hotels/${d.slug}`) }));
+  const worldLinks = worldCities(lang).map(({ slug, city, href }) => ({
+   title: interpolate(c.destinationTitle, { city }),
+   href: activeDestinations.some(d => d.slug === slug) ? languagePath(lang, 'hotels/' + slug) : href,
+  }));
+  const islands = activeDestinations.find(d => d.slug === 'maldives');
+  if (islands) worldLinks.push(destinationLinks[activeDestinations.indexOf(islands)]);
+  // Limit the global spotlight to one hotel per published destination.
+  const spotlight = activeDestinations.map(d => {
+   const index = catalog.findIndex(h => h.destination === d.slug && h.id === 'lp55de7');
+   return hotelCards[index >= 0 ? index : catalog.findIndex(h => h.destination === d.slug)];
+  });
   const routeLinks = routes.map(r => ({ title: interpolate(c.routeTitle, { from: airports[r.from].names[lang], to: airports[r.to].names[lang] }), href: languagePath(lang, `flights/${routeSlug(r)}`) }));
   const add = (suffix, data) => {
    const path = languagePath(lang, suffix);
    const alternates = [...languages.map(language => ({ language, path: languagePath(language, suffix) })), { language: 'x-default', path: languagePath('en', suffix) }];
    pages.push({ lang, path, suffix, alternates, destinationLinks, routeLinks, ...data });
   };
-  add('', { kind: 'home', title: c.homeTitle, description: homeBookingCopy[lang], cards: hotelCards.slice(0, 12), intro: homeBookingCopy[lang], cta: { href: `/hotels?lang=${lang}`, title: c.hotelCta } });
-  add('hotels', { kind: 'hotels', title: c.hotels, description: c.hotelHelp, intro: c.hotelHelp, cards: hotelCards.slice(0, 12), cta: { href: `/hotels?lang=${lang}`, title: c.hotelCta } });
+  add('', { kind: 'home', title: c.homeTitle, description: homeBookingCopy[lang], destinationLinks: worldLinks, cards: spotlight, intro: homeBookingCopy[lang], cta: { href: `/hotels?lang=${lang}`, title: c.hotelCta } });
+  add('hotels', { kind: 'hotels', title: c.hotelBooking, description: c.hotelHelp, intro: c.hotelHelp, destinationLinks: worldLinks, cards: spotlight, cta: { href: `/hotels?lang=${lang}`, title: c.hotelCta } });
   const flightInfo = flightInfoTranslations[lang];
   const flightTopics = flightInfo.slice(3).map((text, index) => {
    const [title, body] = text.split('|');
    return { id: ['start-your-journey', 'destinations', 'compare-flights', 'your-language', 'payment', 'support'][index], title, body };
   });
-  add('flights', { flightTopics, flightTopicsTitle: flightInfo[0], kind: 'flights', title: c.flights, description: c.flightHelp, intro: c.flightHelp, cards: routeLinks, cta: { href: `/flights?lang=${lang}`, title: c.flightCta } });
+  add('flights', { flightTopics, flightTopicsTitle: flightInfo[0], kind: 'flights', title: c.flightBooking, description: c.flightHelp, intro: c.flightHelp, cards: routeLinks, cta: { href: `/flights?lang=${lang}`, title: c.flightCta } });
   for (const d of activeDestinations) {
    const city = d.names[lang];
    const destinationCards = hotelCards.filter((_, i) => catalog[i].destination === d.slug);

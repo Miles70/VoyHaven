@@ -1,3 +1,4 @@
+import { bookingCopy } from "../shared/home-booking-copy.js";
 import { additionalTranslations } from "../src/i18n/extended/index.js";
 import { supportedLanguages as languages, languageNames } from "../shared/languages.js";
 export { languages, languageNames };
@@ -19,3 +20,12 @@ export const copy = Object.fromEntries(Object.entries(rows).map(([lang, row]) =>
 export const interpolate = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key] || '');
 
 Object.assign(copy, additionalTranslations("seoCopy"));
+
+for (const [lang, c] of Object.entries(copy)) {
+ const b = bookingCopy[lang];
+ Object.assign(c, {
+  homeTitle: b.title, hotelHelp: b.rooms, flightHelp: b.air,
+  hotelBooking: b.hotel, flightBooking: b.flight,
+  stepsText: b.book, destinationIntro: c.destinationTitle + ' — ' + b.rooms,
+ });
+}

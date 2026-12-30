@@ -1,3 +1,4 @@
+import { bookingCopy } from "../../shared/home-booking-copy.js";
 import { supportedLanguages } from "../../shared/languages.js";
 import { additionalTranslations } from "./extended/index.js";
 // About-page copy describes current product capabilities, without unverified
@@ -99,3 +100,13 @@ export default aboutTranslations;
 Object.assign(aboutTranslations, additionalTranslations("aboutTranslations.js", "default"));
 
 for (const copy of Object.values(aboutTranslations)) copy.facts[0] = copy.facts[0].replace(/\d+/, String(supportedLanguages.length));
+
+for (const [lang, copy] of Object.entries(aboutTranslations)) {
+  const b = bookingCopy[lang];
+  copy.intro = b.about;
+  copy.seoTitle = copy.eyebrow + ' · ' + b.title;
+  copy.seoDescription = b.about;
+  copy.storyBody = b.example;
+  copy.values[0] = [b.before, b.book];
+  copy.steps[1] = [copy.steps[1][0], b.rooms];
+}

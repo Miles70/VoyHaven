@@ -1,3 +1,4 @@
+import { worldCities } from "../../seo/destinations.js";
 import { dealLabels } from "../services/hotelDeals.js";
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
@@ -7,9 +8,8 @@ import questionTranslations from '../i18n/travelQuestionTranslations';
 import { defaultHotelFilters, showcaseDestinations } from "../services/hotelDiscovery.js";
 
 export function DestinationDiscovery({ hotels, checkin, checkout, adults }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const destinations = showcaseDestinations(hotels);
-  if (!destinations.length) return null;
   return (
     <section className="travelDiscoverySection" aria-labelledby="travel-destinations-title">
       <div className="travelContainer">
@@ -17,6 +17,12 @@ export function DestinationDiscovery({ hotels, checkin, checkout, adults }) {
           <h2 id="travel-destinations-title">{t("discovery.destinationsTitle")}</h2>
           <p>{t("discovery.destinationsText")}</p>
         </div>
+        <nav aria-labelledby="travel-destinations-title" style={{ display: "flex", flexWrap: "wrap", gap: "12px 20px", marginBottom: 20 }}>
+          {worldCities(language).map(({ slug, city, href }) => (
+            <a key={slug} style={{ color: "inherit", textUnderlineOffset: 4 }}
+              href={href + "&" + new URLSearchParams({ checkin, checkout, adults: String(adults) })}>{city}</a>
+          ))}
+        </nav>
         <div className="travelDestinationGrid">
           {destinations.map((destination) => (
             <Link key={destination.key} className="travelDestinationCard" to={`/hotels?${new URLSearchParams({ cityName: destination.city, ...(/^[A-Z]{2}$/.test(String(destination.country || "").toUpperCase()) ? { countryCode: String(destination.country).toUpperCase() } : {}), checkin, checkout, adults: String(adults), auto: "1" })}`}>
@@ -28,7 +34,7 @@ export function DestinationDiscovery({ hotels, checkin, checkout, adults }) {
             </Link>
           ))}
         </div>
-        <p className="travelDiscoveryCaption">{t("discovery.destinationPhotoNote")}</p>
+        {destinations.length > 0 && <p className="travelDiscoveryCaption">{t("discovery.destinationPhotoNote")}</p>}
       </div>
     </section>
   );

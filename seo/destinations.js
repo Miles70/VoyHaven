@@ -52,3 +52,11 @@ const namesByLanguage = {
 };
 regions.forEach(([slug,country],i) => destinations.push({slug,country,
   names:Object.fromEntries(Object.entries(namesByLanguage).map(([lang,line])=>[lang,line.split('|')[i]]))}));
+
+// Always allow searches by city. A permanent landing page still requires reviewed profiles.
+export function worldCities(language) {
+  return destinations.filter(d => d.slug !== 'maldives').map(d => ({
+    slug: d.slug, city: d.names[language], country: d.country,
+    href: '/hotels?' + new URLSearchParams({ lang: language, cityName: d.names.en, countryCode: d.country }),
+  })).sort((a, b) => a.city.localeCompare(b.city, language));
+}

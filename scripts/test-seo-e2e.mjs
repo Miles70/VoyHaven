@@ -6,9 +6,9 @@ import { markAnalyticsTest } from './analytics-test-context.mjs';
 import { languages, copy } from '../seo/copy.js';
 import { homeBookingCopy } from '../shared/home-booking-copy.js';
 const mobileBookingCopy = {
- en: 'Compare prices. Book with card or crypto.',
- tr: 'Fiyatları karşılaştır, kart veya kripto ile rezervasyon yap.',
- ar: 'قارن الأسعار واحجز بالبطاقة أو بالعملات الرقمية.',
+ en: 'Book your stay and flights in one place.',
+ tr: 'Tatilin için otelini ayırt, uçak biletini al.',
+ ar: 'احجز فندقك ورحلتك الجوية في مكان واحد.',
 };
 const server = await startSeoTestServer();
 let browser;

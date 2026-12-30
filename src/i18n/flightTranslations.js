@@ -1,3 +1,4 @@
+import { bookingCopy } from "../../shared/home-booking-copy.js";
 import { additionalTranslations } from "./extended/index.js";
 const keys = ['title', 'intro', 'hotels', 'flights', 'from', 'to', 'airportHint', 'oneWay', 'roundTrip', 'departure', 'returnDate', 'adults', 'children', 'infants', 'cabin', 'sandbox', 'preview', 'total', 'outbound', 'inbound', 'stops', 'nonstop', 'baggage', 'unknown', 'empty', 'selectAirport', 'error', 'invalid', 'timeout', 'rateLimit', 'localTimes', 'results', 'more', 'economy', 'premium', 'business', 'first', 'currency', 'country'];
 const rows = {
@@ -28,3 +29,8 @@ const localizedTranslations = Object.fromEntries(Object.entries(rows).map(([lang
 export default localizedTranslations;
 
 Object.assign(localizedTranslations, additionalTranslations("flightTranslations.js", "default"));
+
+for (const [lang, copy] of Object.entries(localizedTranslations)) {
+  copy.title = bookingCopy[lang].flight;
+  copy.intro = bookingCopy[lang].air;
+}

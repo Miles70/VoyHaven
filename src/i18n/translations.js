@@ -43,6 +43,8 @@ function withTravelTranslations(baseTranslations, language) {
     hotelDetail: hotelDetailTranslations[language] || hotelDetailTranslations.en,
     travelPage: {
       ...baseTranslations.travelPage,
+      heroTitle: brandTranslations[language].mobileSlogan,
+      heroAccent: brandTranslations[language].mobileAccent,
       heroText: homeBookingCopy[language],
       runtime: travelRuntimeTranslations[language] || travelRuntimeTranslations.en,
     },

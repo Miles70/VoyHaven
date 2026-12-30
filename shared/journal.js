@@ -1,4 +1,5 @@
-import { antalyaPath, tronPath, comparisonPath, cryptoPath, articlePath, stories, cover, cryptoCover, comparisonCover, tronCover } from './blog.js';
+import { dubaiGuide } from './dubai-guide.js';
+import { dubaiPath, antalyaPath, tronPath, comparisonPath, cryptoPath, articlePath, stories, cover, cryptoCover, comparisonCover, tronCover } from './blog.js';
 import { guides } from './crypto-guide.js';
 import { tronGuide } from './tron-guide.js';
 import { comparison } from './comparison.js';
@@ -8,109 +9,127 @@ export const labels = {
     "all": "All",
     "hotels": "Hotels & Resorts",
     "crypto": "Crypto Travel",
-    "tips": "Travel Tips"
+    "tips": "Travel Tips",
+    "guides": "Travel Guides"
   },
   "tr": {
     "all": "Tümü",
     "hotels": "Oteller ve Tatil Köyleri",
     "crypto": "Kripto ile Seyahat",
-    "tips": "Seyahat İpuçları"
+    "tips": "Seyahat İpuçları",
+    "guides": "Destinasyon Rehberleri"
   },
   "de": {
     "all": "Alle",
     "hotels": "Hotels & Resorts",
     "crypto": "Reisen mit Krypto",
-    "tips": "Reisetipps"
+    "tips": "Reisetipps",
+    "guides": "Reiseführer"
   },
   "fr": {
     "all": "Tout",
     "hotels": "Hôtels et resorts",
     "crypto": "Voyager en crypto",
-    "tips": "Conseils de voyage"
+    "tips": "Conseils de voyage",
+    "guides": "Guides de voyage"
   },
   "es": {
     "all": "Todo",
     "hotels": "Hoteles y resorts",
     "crypto": "Viajes con cripto",
-    "tips": "Consejos de viaje"
+    "tips": "Consejos de viaje",
+    "guides": "Guías de viaje"
   },
   "it": {
     "all": "Tutti",
     "hotels": "Hotel e resort",
     "crypto": "Viaggi con criptovalute",
-    "tips": "Consigli di viaggio"
+    "tips": "Consigli di viaggio",
+    "guides": "Guide di viaggio"
   },
   "pt": {
     "all": "Todos",
     "hotels": "Hotéis e resorts",
     "crypto": "Viagens com cripto",
-    "tips": "Dicas de viagem"
+    "tips": "Dicas de viagem",
+    "guides": "Guias de viagem"
   },
   "ru": {
     "all": "Все",
     "hotels": "Отели и курорты",
     "crypto": "Путешествия с криптовалютой",
-    "tips": "Советы туристам"
+    "tips": "Советы туристам",
+    "guides": "Путеводители"
   },
   "ar": {
     "all": "الكل",
     "hotels": "فنادق ومنتجعات",
     "crypto": "السفر بالعملات الرقمية",
-    "tips": "نصائح السفر"
+    "tips": "نصائح السفر",
+    "guides": "أدلة السفر"
   },
   "zh": {
     "all": "全部",
     "hotels": "酒店与度假村",
     "crypto": "加密货币旅行",
-    "tips": "旅行贴士"
+    "tips": "旅行贴士",
+    "guides": "目的地指南"
   },
   "ja": {
     "all": "すべて",
     "hotels": "ホテルとリゾート",
     "crypto": "暗号資産で旅する",
-    "tips": "旅のヒント"
+    "tips": "旅のヒント",
+    "guides": "旅行ガイド"
   },
   "ko": {
     "all": "전체",
     "hotels": "호텔 및 리조트",
     "crypto": "암호화폐 여행",
-    "tips": "여행 팁"
+    "tips": "여행 팁",
+    "guides": "여행 가이드"
   },
   "nl": {
     "all": "Alles",
     "hotels": "Hotels en resorts",
     "crypto": "Reizen met crypto",
-    "tips": "Reistips"
+    "tips": "Reistips",
+    "guides": "Reisgidsen"
   },
   "nb": {
     "all": "Alle",
     "hotels": "Hoteller og resorter",
     "crypto": "Reise med krypto",
-    "tips": "Reisetips"
+    "tips": "Reisetips",
+    "guides": "Reiseguider"
   },
   "sv": {
     "all": "Alla",
     "hotels": "Hotell och resorter",
     "crypto": "Resa med krypto",
-    "tips": "Restips"
+    "tips": "Restips",
+    "guides": "Reseguider"
   },
   "da": {
     "all": "Alle",
     "hotels": "Hoteller og resorts",
     "crypto": "Rejs med krypto",
-    "tips": "Rejsetips"
+    "tips": "Rejsetips",
+    "guides": "Rejseguider"
   },
   "fi": {
     "all": "Kaikki",
     "hotels": "Hotellit ja lomakeskukset",
     "crypto": "Matkailu kryptovaluutalla",
-    "tips": "Matkavinkit"
+    "tips": "Matkavinkit",
+    "guides": "Matkaoppaat"
   },
   "pl": {
     "all": "Wszystkie",
     "hotels": "Hotele i kurorty",
     "crypto": "Podróże z kryptowalutami",
-    "tips": "Porady podróżnicze"
+    "tips": "Porady podróżnicze",
+    "guides": "Przewodniki"
   }
 };
 
@@ -298,6 +317,7 @@ export const antalyaStories = {
 };
 
 export const journal = {
+  [dubaiPath]: { category:'guides', image:'/images/dubai-infinity.webp', copy:dubaiGuide },
   [antalyaPath]: { category:'hotels', image:'/images/antalya-coast.webp', copy:antalyaStories },
   [tronPath]: { category:'crypto', image:tronCover, copy:tronGuide },
   [comparisonPath]: { category:'crypto', image:comparisonCover, copy:comparison },

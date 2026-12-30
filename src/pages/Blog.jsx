@@ -7,7 +7,7 @@ import { guides } from '../../shared/crypto-guide.js';
 import { comparison, sources } from '../../shared/comparison.js';
 import { tronGuide, tronSources } from '../../shared/tron-guide.js';
 import { journal, labels, topics, antalyaStories } from '../../shared/journal.js';
-import { antalyaPath, tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
+import { dubaiPath, antalyaPath, tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
 import { informationPath } from '../../seo/information-locales.js';
 import './Blog.css';
 
@@ -159,17 +159,45 @@ function AntalyaArticle({ language, date }) {
   </article>;
 }
 
-export default function Blog({ antalya = false, tron = false, compare = false, article = false, cryptoGuide = false }) {
+function DubaiArticle({ language, date }) {
+  const t = stories[language];
+  const post = journal[dubaiPath];
+  const d = post.copy[language];
+  const search = new URLSearchParams({lang:language, cityName:'Dubai', countryCode:'AE'});
+  return <article>
+    <Link className="vhKicker" to={informationPath('/blog', language)}>VoyHaven / {t.journal}</Link>
+    <h1>{d.title}</h1>
+    {date}
+    <p className="vhLead">{d.intro}</p>
+    <img src={post.image} width="1440" height="810" alt={d.alt} />
+    <small>{d.caption}</small>
+    <section>
+      <h2>Dubai Marina</h2><p>{d.marina}</p>
+      <h2>Jumeirah Beach Residence (JBR)</h2><p>{d.jbr}</p>
+      <h2>Palm Jumeirah</h2><p>{d.palm}</p>
+      <img src="/images/dubai-resort.webp" loading="lazy" width="1440" height="810" alt={d.family} />
+      <h2>Downtown Dubai</h2><p>{d.downtown}</p>
+      <h2>{d.when}</h2><p>{d.season}</p>
+      <img src="/images/dubai-dinner.webp" loading="lazy" width="1440" height="810" alt={d.desert} />
+      <h2>{d.budget}</h2><p>{d.cost}</p>
+      <p dir="ltr"><strong>3 × (450 + 150 + 80) + 300 = 2 340 AED</strong></p>
+      <Link className="vhRead" to={'/hotels?' + search.toString()}>Dubai · {t.search}</Link>
+      <p><a href="https://www.visitdubai.com/en/explore-dubai/dubai-neighbourhoods">Visit Dubai</a></p>
+    </section>
+  </article>;
+}
+
+export default function Blog({ dubai = false, antalya = false, tron = false, compare = false, article = false, cryptoGuide = false }) {
   const { language } = useLanguage();
   const t = stories[language];
   const g = guides[language];
   const photo = <img src={cover} width="1440" height="810" alt={t.alt} />;
   const [topic,setTopic] = useState('all');
-  const category = journal[antalya ? antalyaPath : article ? articlePath : tron ? tronPath : compare ? comparisonPath : cryptoPath].category;
+  const category = journal[dubai ? dubaiPath : antalya ? antalyaPath : article ? articlePath : tron ? tronPath : compare ? comparisonPath : cryptoPath].category;
   const meta = key => <div className="vhMeta"><span>{labels[language][key]}</span><time dateTime={published}>{new Date(published).toLocaleDateString(language, {dateStyle:'long',timeZone:'UTC'})}</time></div>;
   const date = meta(category);
   return <main className="vhJournal" lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-    {antalya ? <AntalyaArticle language={language} date={date} /> : tron ? <TronArticle language={language} date={date} /> : compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
+    {dubai ? <DubaiArticle language={language} date={date} /> : antalya ? <AntalyaArticle language={language} date={date} /> : tron ? <TronArticle language={language} date={date} /> : compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
       <Link className="vhKicker" to={informationPath('/blog',language)}>VoyHaven / {t.journal}</Link>
       <h1>{g.title}</h1>
       {date}

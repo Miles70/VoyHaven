@@ -113,6 +113,7 @@ for (const {items,slug} of areas.values()) {
   output.push('### '+slug, table(['Kimlik','Otel','★','Durum','Dil','Parti','Not veya son inceleme'],
     items.map(r=>[r.id,r.name,r.stars||'—',r.state==='Aday'?'Yedek':r.state,r.langs??'—',r.batch,r.reason])));
 }
+export const candidates = tasks.filter(t=>t.state==='Sırada');
 const report = output.join('\n\n')+'\n';
 const path = dir+'README.md';
 if (process.argv.includes('--check')) {

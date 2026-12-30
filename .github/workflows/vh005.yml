@@ -1,0 +1,20 @@
+name: VH-005 pilot
+on:
+  push:
+    branches: [verify/vh-005-pilot]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/daily-hotel-input.mjs --check
+          node -e "for(const h of require('./daily-input.json')) console.log('REVIEW5 '+JSON.stringify(h))"

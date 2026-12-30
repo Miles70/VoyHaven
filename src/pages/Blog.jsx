@@ -180,7 +180,7 @@ function DubaiArticle({ language, date }) {
       <h2>{d.when}</h2><p>{d.season}</p>
       <img src="/images/dubai-dinner.webp" loading="lazy" width="1440" height="810" alt={d.desert} />
       <h2>{d.budget}</h2><p>{d.cost}</p>
-      <p dir="ltr"><strong>3 × (450 + 150 + 80) + 300 = 2 340 AED</strong></p>
+      <p dir="ltr"><strong>3 × (450 + 150 + 80) + 300 = 2340 AED</strong></p>
       <Link className="vhRead" to={'/hotels?' + search.toString()}>Dubai · {t.search}</Link>
       <p><a href="https://www.visitdubai.com/en/explore-dubai/dubai-neighbourhoods">Visit Dubai</a></p>
     </section>

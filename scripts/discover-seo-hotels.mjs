@@ -27,10 +27,12 @@ for (const [slug, offset] of jobs) {
     const {data} = await get('/?' + query);
     if (!Array.isArray(data) || data.length > limit) throw Error('Invalid response');
     page.received = data.length;
+    if (data.length) page.fields = Object.keys(data[0]);
     for (const h of data) {
-      if (!/^lp[a-z0-9]+$/.test(h.id) || h.country !== area.country || !h.name?.trim()) continue;
-      page.rows.push([h.id, h.name.trim(), h.city || '', Number(h.stars) || 0, Boolean(h.main_photo && h.address)]);
+      if (!/^lp[a-z0-9]+$/.test(h.id) || !h.name?.trim()) continue;
+      page.rows.push([h.id, h.name.trim(), h.city || '', Number(h.stars) || 0, Boolean(h.main_photo && h.address), h.countryCode || h.country_code || h.country || null]);
     }
+    if (data.length && !page.rows.length) throw Error('No usable IDs');
   } catch (error) {
     page.error = error.message;
     process.exitCode = 1;

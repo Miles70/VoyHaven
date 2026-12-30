@@ -38,6 +38,12 @@ jobs:
             package-lock.json
             server/package-lock.json
 
+      - name: Block high-severity dependency vulnerabilities
+        run: npm run security:check
+
+      - name: Include frontend build and development tools
+        run: npm audit --package-lock-only --include=dev --audit-level=high
+
       - name: Install frontend dependencies
         run: npm ci
 
@@ -127,5 +133,3 @@ jobs:
       - name: Test backend
         run: npm --prefix server test
 
-      - name: Block high-severity dependency vulnerabilities
-        run: npm run security:check

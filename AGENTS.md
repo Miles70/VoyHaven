@@ -32,3 +32,8 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 - Bekleyen veya elenen kimlikleri gerekçesiyle kaydet. Mevcut otel kimliklerini yeniden oluşturma. Blogdan, tarihli aramadan ve ödeme akışından ayrı çalış.
 - Katalog veya parti değişince `node scripts/hotel-progress.mjs` çalıştır ve güncel raporu aynı commit'e ekle. Dağıtım ve indeks doğrulamasını ayrı bildir.
 - Kullanıcı bu çalışma sırasında “dur” dediğinde yeni tarama, yayın veya inceleme başlatma. Mevcut ilerlemeyi güvenle kaydet, yarım kalan otelin kimliğini, tamamlanan adımı, bekleyen kontrolü ve sıradaki işi belirt. Yarım profili yayımlama. Son kontrol noktasını kullanıcıya bildir ve dur. “Devam” denince önce güncel rapor ve Git geçmişini kontrol et, tamamlanmış partileri baştan tarama.
+
+## Yayın kontrolü
+
+- Her değişiklikte gönderilen commit için GitHub Actions Build Validation sonucunu ve dağıtım durumunu ayrı izle. Güvenlik denetimi dahil tüm zorunlu adımlar bitmeden kullanıcıya tüm kontrollerin geçtiğini söyleme.
+- Bir kontrol başarısız olduğunda ilk hatayı incele, kullanıcıyı bekletmeden etkiyi ve belirsizlikleri bildir. Kontrolleri kapatma veya önem eşiğini düşürme. Düzeltmeden sonra son commit üzerinde tekrar doğrula.

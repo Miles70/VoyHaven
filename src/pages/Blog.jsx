@@ -6,7 +6,8 @@ import legal from '../i18n/legalTranslations.js';
 import { guides } from '../../shared/crypto-guide.js';
 import { comparison, sources } from '../../shared/comparison.js';
 import { tronGuide, tronSources } from '../../shared/tron-guide.js';
-import { tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
+import { journal, labels, topics, antalyaStories } from '../../shared/journal.js';
+import { antalyaPath, tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, cover, published, stories } from '../../shared/blog.js';
 import { informationPath } from '../../seo/information-locales.js';
 import './Blog.css';
 
@@ -135,14 +136,40 @@ function TronArticle({ language, date }) {
   </article>;
 }
 
-export default function Blog({ tron = false, compare = false, article = false, cryptoGuide = false }) {
+function AntalyaArticle({ language, date }) {
+  const t = stories[language];
+  const a = antalyaStories[language];
+  return <article>
+    <Link className="vhKicker" to={informationPath('/blog', language)}>VoyHaven / {t.journal}</Link>
+    <h1>{a.title}</h1>
+    {date}
+    <p className="vhLead">{a.intro}</p>
+    <img src={journal[antalyaPath].image} width="1440" height="810" alt={a.alt} />
+    <section>
+      <h2><a href={'/'+language+'/travel/hotels/lp22e91'}>Rixos Downtown Antalya</a></h2>
+      <p>{a.rixos}</p>
+      <h2><a href={'/'+language+'/travel/hotels/lp4f7bd'}>Sealife Family Resort Hotel</a></h2>
+      <p>{a.sealife}</p>
+      <img src="/images/antalya-family.webp" loading="lazy" width="1440" height="810" alt={a.walk} />
+      <h2><a href={'/'+language+'/travel/hotels/lp55de7'}>Megasaray Westbeach Antalya</a></h2>
+      <p>{a.mega}</p>
+      <p>{a.check}</p>
+      <a className="vhRead" href={'/'+language+'/hotels/antalya'}>Antalya · {t.search}</a>
+    </section>
+  </article>;
+}
+
+export default function Blog({ antalya = false, tron = false, compare = false, article = false, cryptoGuide = false }) {
   const { language } = useLanguage();
   const t = stories[language];
   const g = guides[language];
   const photo = <img src={cover} width="1440" height="810" alt={t.alt} />;
-  const date = <time dateTime={published}>{new Date(published).toLocaleDateString(language, {dateStyle:'long',timeZone:'UTC'})}</time>;
+  const [topic,setTopic] = useState('all');
+  const category = journal[antalya ? antalyaPath : article ? articlePath : tron ? tronPath : compare ? comparisonPath : cryptoPath].category;
+  const meta = key => <div className="vhMeta"><span>{labels[language][key]}</span><time dateTime={published}>{new Date(published).toLocaleDateString(language, {dateStyle:'long',timeZone:'UTC'})}</time></div>;
+  const date = meta(category);
   return <main className="vhJournal" lang={language} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-    {tron ? <TronArticle language={language} date={date} /> : compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
+    {antalya ? <AntalyaArticle language={language} date={date} /> : tron ? <TronArticle language={language} date={date} /> : compare ? <Compare language={language} date={date} /> : cryptoGuide ? <article>
       <Link className="vhKicker" to={informationPath('/blog',language)}>VoyHaven / {t.journal}</Link>
       <h1>{g.title}</h1>
       {date}
@@ -165,12 +192,14 @@ export default function Blog({ tron = false, compare = false, article = false, c
     </article> : <>
       <span className="vhKicker">VoyHaven / Blog</span>
       <h1>{t.journal}</h1>
-      <div className="vhGrid">
-        <StoryCard to={informationPath(tronPath,language)} story={tronGuide[language]} date={date} read={t.read} src={tronCover} />
-        <StoryCard to={informationPath(comparisonPath,language)} story={comparison[language]} date={date} read={t.read} src={comparisonCover} />
-        <StoryCard to={informationPath(cryptoPath,language)} story={g} date={date} read={t.read}
-          src={cryptoCover} />
-        <StoryCard to={informationPath(articlePath,language)} story={t} date={date} read={t.read} src={cover} />
+      <div className="vhTopics" role="group" aria-label={t.journal}>
+        {topics.map(key => <button type="button" key={key} aria-pressed={topic===key}
+          onClick={() => setTopic(key)}>{labels[language][key]}</button>)}
+      </div>
+      <div className="vhGrid" aria-live="polite">
+        {Object.entries(journal).filter(([,entry]) => topic==='all' || entry.category===topic)
+          .map(([path,entry]) => <StoryCard key={path} to={informationPath(path,language)}
+            story={entry.copy[language]} date={meta(entry.category)} read={t.read} src={entry.image} />)}
       </div>
     </>}
   </main>;

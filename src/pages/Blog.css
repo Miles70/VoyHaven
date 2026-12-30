@@ -45,3 +45,15 @@
 .vhCitations a,.vhGuideLink{color:#483691;text-decoration:underline;text-underline-offset:3px}
 .vhCitations a{padding:3px}
 .vhCompare img{margin-top:36px}
+
+.vhTopics,.vhMeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.vhTopics{margin-bottom:24px}
+.vhTopics button{background:#fff;color:#233d63;border:1px solid #dce3f0;border-radius:32px;padding:11px 17px;min-height:44px;font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.vhTopics button:hover{border-color:#524294}
+.vhTopics button[aria-pressed=true]{background:#071b3a;color:white;border-color:#071b3a}
+.vhTopics button:focus-visible{outline:3px solid #8063dc;outline-offset:3px}
+.vhMeta span{color:#524294;font-size:14px;font-weight:750}
+.vhJournal article .vhMeta{justify-content:center}
+.vhJournal article h2 a{color:inherit;text-decoration:underline;text-decoration-color:#b9b1e3;text-underline-offset:.14em;text-decoration-thickness:2px}
+.vhJournal article h2 a:hover{color:#524294}
+@media(max-width:520px){.vhTopics{gap:7px}.vhTopics button{padding:9px 12px;font-size:13px}}

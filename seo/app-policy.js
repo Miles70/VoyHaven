@@ -1,7 +1,7 @@
-import { guides } from '../shared/crypto-guide.js';
-import { comparison, sources } from '../shared/comparison.js';
-import { tronGuide, tronSources } from '../shared/tron-guide.js';
-import { tronPath, tronCover, comparisonPath, comparisonCover, cryptoPath, cryptoCover, articlePath, blogPaths, stories, cover, published } from '../shared/blog.js';
+import { sources } from '../shared/comparison.js';
+import { tronSources } from '../shared/tron-guide.js';
+import { tronPath, comparisonPath, blogPaths, stories, published } from '../shared/blog.js';
+import { journal, labels, topics } from '../shared/journal.js';
 import { homeBookingCopy } from "../shared/home-booking-copy.js";
 import { requestedLanguage } from "../shared/languages.js";
 import baseline from "../src/i18n/baselineSupplement.js";
@@ -38,26 +38,21 @@ export function appPolicy(pathname, search = '', catalog = []) {
  const userSearch = searchKeys.some(key => params.has(key));
  const noIndex = privatePage || liveHotel || ['/hotels', '/flights', '/cars', '/activities'].includes(pathname) || userSearch || !known;
  if (blogPaths.includes(pathname)) {
-  const posts = {
-    [tronPath]: tronGuide[lang],
-    [comparisonPath]: comparison[lang],
-    [cryptoPath]: guides[lang],
-    [articlePath]: stories[lang],
-  };
-  const t = posts[pathname] || tronGuide[lang];
   const article = pathname !== '/blog';
   const canonical = SITE_URL + informationPath(pathname, lang);
-  const image = SITE_URL + (pathname === articlePath ? cover : pathname === cryptoPath ? cryptoCover : pathname === comparisonPath ? comparisonCover : tronCover);
+  const post = journal[pathname] || Object.values(journal)[0];
+  const t = post.copy[lang];
+  const image = SITE_URL + post.image;
   const headline = article ? t.title : stories[lang].journal;
-  const description = article ? t.intro : t.title + ' · ' + comparison[lang].title;
+  const description = article ? t.intro : topics.slice(1).map(key => labels[lang][key]).join(' · ');
   const author = { '@type': 'Organization', name: 'VoyHaven', url: SITE_URL };
   const jsonLd = {
    '@context': 'https://schema.org', '@type': article ? 'BlogPosting' : 'Blog',
    ...(pathname === tronPath ? {citation:tronSources} : {}),
    ...(pathname === comparisonPath ? {citation:Object.values(sources).flat()} : {}),
    name: headline, description, inLanguage: lang, url: canonical, image, publisher: author,
-   ...(article ? { headline, author, datePublished: published, mainEntityOfPage: canonical }
-    : { blogPost: Object.entries(posts).map(([path,post]) => ({ '@type': 'BlogPosting', headline: post.title, url: SITE_URL + informationPath(path, lang) })) }),
+   ...(article ? { headline, author, articleSection:labels[lang][post.category], datePublished: published, mainEntityOfPage: canonical }
+    : { blogPost: Object.entries(journal).map(([path,entry]) => ({ '@type': 'BlogPosting', headline: entry.copy[lang].title, articleSection: labels[lang][entry.category], url: SITE_URL + informationPath(path, lang) })) }),
   };
   return { lang, status: 200, noIndex, title: headline + ' | VoyHaven', description, canonical,
    alternates: informationAlternates(pathname), image, type: article ? 'article' : 'website', jsonLd };

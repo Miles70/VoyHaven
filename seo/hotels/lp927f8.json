@@ -1,0 +1,40 @@
+{
+  "id": "lp927f8",
+  "name": "Holiday Inn Antalya - Lara by IHG",
+  "address": "Guzeloba Mah. 2290 Sok. No:5",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/244261361.jpg",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T14:47:25.185Z",
+    "description": "Located in the Eski Lara district in Antalya, 1640 ft from the public beach area where you have free access, Holiday Inn Antalya - Lara features an outdoor pool, sun terrace and views of the sea. Hotel's unique open lobby concept offers a flexible area where you can relax or enjoy your meals anytime. You will find an on-site Starbucks café as well. Certain units feature a seating area to relax in after a busy day. A terrace or balcony are featured in certain rooms. A flat-screen TV is featured. Free WiFi is available throughout the property and free private parking is available on site. You will find a 24-hour front desk at the property. The hotel also offers car hire. Several dental and hair transplant clinics can be found in the area. Broken Minaret and Hadrian Gate are 5.6 mi from Holiday Inn Antalya - Lara, while Clock Tower is 5.6 mi away. Terracity Shopping Center is just 3.1 mi from the hotel. ANFAS Convention Center is 6.8 mi from Holiday Inn Antalya - Lara. Antalya Airport is 4.3 mi from the property.",
+    "descriptionHash": "8c1f9c7019480bf9ba472cc92537ae9d2b2fbe01a015bd93c6a580d6530e6a7a",
+    "reviewBatch": "VH-004"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "Güzeloba’daki Holiday Inn Antalya Lara’dan kumlu Lara Plajı’na yürüyerek yaklaşık 15 dakikada ulaşabilirsin. Otelde üçüncü katta açık havuz, deniz manzaralı bir teras ve dinlenebileceğin geniş bir lobi var.",
+    "en": "From Holiday Inn Antalya Lara in Güzeloba, sandy Lara Beach is about a 15-minute walk away. Back at the hotel, swim in the third-floor outdoor pool, take in the sea from the terrace or unwind in the open lobby.",
+    "de": "Vom Holiday Inn Antalya Lara in Güzeloba sind es etwa 15 Gehminuten zum Sandstrand von Lara. Im Hotel gibt es einen Außenpool im dritten Stock, eine Terrasse mit Meerblick und eine offene Lobby.",
+    "fr": "Depuis le Holiday Inn Antalya Lara à Güzeloba, comptez environ 15 minutes à pied pour rejoindre la plage de sable de Lara. L’hôtel dispose d’une piscine extérieure au troisième étage, d’une terrasse avec vue sur mer et d’un hall ouvert.",
+    "es": "Desde el Holiday Inn Antalya Lara en Güzeloba se llega a la playa de arena de Lara en unos 15 minutos a pie. Hay piscina al aire libre en la tercera planta, terraza con vistas al mar y un vestíbulo abierto.",
+    "it": "Dall’Holiday Inn Antalya Lara di Güzeloba si raggiunge a piedi la spiaggia sabbiosa di Lara in circa 15 minuti. L’hotel ha una piscina all’aperto al terzo piano, una terrazza vista mare e una hall aperta.",
+    "pt": "Do Holiday Inn Antalya Lara, em Güzeloba, são cerca de 15 minutos a pé até a praia de areia de Lara. O hotel tem piscina ao ar livre no terceiro andar, terraço com vista para o mar e lobby aberto.",
+    "ru": "От Holiday Inn Antalya Lara в Гюзельобе до песчаного пляжа Лара около 15 минут пешком. В отеле есть открытый бассейн на третьем этаже, терраса с видом на море и просторное лобби.",
+    "ar": "يبعد فندق هوليداي إن أنطاليا لارا في غوزيل أوبا نحو 15 دقيقة سيرًا عن شاطئ لارا الرملي. يضم مسبحًا خارجيًا في الطابق الثالث وتراسًا يطل على البحر وردهة مفتوحة.",
+    "zh": "从古泽洛巴的安塔利亚拉拉假日酒店步行到拉拉沙滩约需15分钟。酒店三楼设有室外泳池，还可以从露台欣赏海景，或在开放式大堂休息，安排接下来的行程。",
+    "ja": "ギュゼルオバにあるホリデイ・イン・アンタルヤ・ララからララの砂浜までは徒歩約15分です。館内には3階の屋外プールや海を望むテラス、開放的なロビーがあります。",
+    "ko": "귀젤오바의 홀리데이 인 안탈리아 라라에서 라라 모래 해변까지는 도보로 약 15분입니다. 호텔 3층에 야외 수영장이 있으며 바다가 보이는 테라스와 개방형 로비도 있습니다.",
+    "nl": "Vanuit Holiday Inn Antalya Lara in Güzeloba loop je in ongeveer 15 minuten naar het zandstrand van Lara. Het hotel heeft een buitenbad op de derde verdieping, een terras met zeezicht en een open lobby.",
+    "nb": "Fra Holiday Inn Antalya Lara i Güzeloba tar det rundt 15 minutter å gå til sandstranden i Lara. Hotellet har utebasseng i tredje etasje, terrasse med havutsikt og en åpen lobby.",
+    "sv": "Från Holiday Inn Antalya Lara i Güzeloba tar det cirka 15 minuter att gå till sandstranden i Lara. Hotellet har en utomhuspool på tredje våningen, en terrass med havsutsikt och en öppen lobby.",
+    "da": "Fra Holiday Inn Antalya Lara i Güzeloba kan du gå til sandstranden i Lara på cirka 15 minutter. Hotellet har en udendørs pool på tredje sal, en terrasse med havudsigt og en åben lobby.",
+    "fi": "Güzeloban Holiday Inn Antalya Larasta kävelee Laran hiekkarannalle noin 15 minuutissa. Hotellissa on ulkoallas kolmannessa kerroksessa, merinäköalaterassi ja avara aula.",
+    "pl": "Z Holiday Inn Antalya Lara w Güzeloba na piaszczystą plażę Lara idzie się około 15 minut. Hotel ma odkryty basen na trzecim piętrze, taras z widokiem na morze i przestronne lobby."
+  },
+  "reviewedAt": "2026-12-30"
+}

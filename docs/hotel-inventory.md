@@ -20,4 +20,4 @@
 
 ## Tesis ayrıntı kontrolü
 
-Aday taramasından bağımsız olarak aynı istek dosyasında `offsets` yerine `review` alanına en fazla beş farklı otel kimliği yazılabilir. VH-003 bu yöntemle Antalya'daki ilk beş tesisi kontrol etti. Bu işlem tarama imlecini değiştirmez. Çıktılar yayıma kapalı gelir. İncelenen profilde `source.reviewBatch` ile parti numarasını koru. Bir sonraki yeni istek için VH-004 kullan. Ayrıntı isteğiyle aday taramasını aynı isteğe koyma.
+Aday taramasından bağımsız olarak aynı istek dosyasında `offsets` yerine `review` alanına en fazla beş farklı otel kimliği yazılabilir. VH-003 bu yöntemle Antalya'daki ilk beş tesisi kontrol etti. Bu işlem tarama imlecini değiştirmez. Çıktılar yayıma kapalı gelir. İncelenen profilde `source.reviewBatch` ile parti numarasını koru. VH-004 ikinci beşli Antalya grubunu işledi. Yeni parti numarasını `seo/inventory/request.json` dosyasındaki son numarayı bir artırarak belirle. Ayrıntı isteğiyle aday taramasını aynı isteğe koyma.

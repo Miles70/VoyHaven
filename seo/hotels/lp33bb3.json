@@ -1,0 +1,40 @@
+{
+  "id": "lp33bb3",
+  "name": "Hotel SU & Aqualand",
+  "address": "Meltem Mah. Dumlupınar Bulv. No :205",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/302755838.jpg",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T14:47:21.548Z",
+    "description": "Set in an immaculate white building on Konyaalti Beach, Hotel SU &amp; Aqualand offers modern minimalist design and an extensive spa. It features an outdoor pool and 5 dining outlets. All rooms and suites at Hotel SU &amp; Aqualand feature trendy interiors and mood lighting. Each has a private balcony with a sofa and central heating/cooling system. Special treats and complimentary toiletries are offered for each guest. Guests have access to the outdoor pool surrounded with ample sun beds and parasols. Sports-minded guests can make use of the well-appointed gym, or the tennis courts. The beach is a local beach and our guests can use the sunbeds, umbrellas and towels free of charge. For relaxation, there is a full spa with a Turkish bath, sauna and massage rooms. Hotel SU &amp; Aqualand also features an on-site hairdresser and shopping arcade. Dining choices range from Mediterranean to Japanese and international cuisine. Guests can also enjoy snacks and drinks at the pool restaurant and the beach bar. SU Hotel is located 0.9 mi from the city center and a 20-minute drive from Antalya International Airport. Antalya Arena Stadium is 1.3 mi from the property. Aqualand is closed during the winter season. Opening and closing dates may vary depending on weather conditions. The estimated reopening date is May 2027.",
+    "descriptionHash": "71ae12e68f6751dcc48333a1215384eb4b93ae456a6fe29fddca4500643c1222",
+    "reviewBatch": "VH-004"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "Konyaaltı sahilindeki Hotel SU & Aqualand, beyaz cephesi ve sade tasarımıyla öne çıkıyor. Odaların özel balkonlarında kanepe var. Sahil yürüyüşünden sonra açık havuzda yüzebilir veya spada dinlenebilirsin.",
+    "en": "On the Konyaaltı waterfront, Hotel SU & Aqualand pairs a bright white exterior with minimalist rooms. Each private balcony has a sofa. After a walk along the coast, choose between the outdoor pool and the spa.",
+    "de": "Das Hotel SU & Aqualand an der Küste von Konyaaltı verbindet eine weiße Fassade mit schlicht eingerichteten Zimmern. Auf dem eigenen Balkon steht ein Sofa. Nach einem Spaziergang laden Außenpool und Spa zum Entspannen ein.",
+    "fr": "Sur le front de mer de Konyaaltı, l’Hotel SU & Aqualand associe une façade blanche à des chambres épurées. Un canapé occupe chaque balcon privé. Après la promenade, profitez de la piscine extérieure ou du spa.",
+    "es": "El Hotel SU & Aqualand, en la costa de Konyaaltı, combina una fachada blanca con habitaciones minimalistas. Cada balcón privado tiene sofá. Tras pasear junto al mar, disfruta de la piscina exterior o del spa.",
+    "it": "Sul litorale di Konyaaltı, l’Hotel SU & Aqualand unisce una facciata bianca ad ambienti minimalisti. Ogni balcone privato ha un divano. Dopo una passeggiata puoi scegliere tra piscina all’aperto e spa.",
+    "pt": "Na orla de Konyaaltı, o Hotel SU & Aqualand combina fachada branca e quartos minimalistas. Cada varanda privativa tem sofá. Depois de caminhar à beira-mar, aproveite a piscina externa ou o spa.",
+    "ru": "Отель SU & Aqualand на побережье Коньяалты выделяется белым фасадом и лаконичным интерьером номеров. На каждом отдельном балконе есть диван. После прогулки можно отдохнуть у открытого бассейна или в спа.",
+    "ar": "يقع فندق سو وأكوالاند على ساحل كونيالتي ويتميز بواجهة بيضاء وغرف بسيطة التصميم. تضم كل شرفة خاصة أريكة، ويمكنك بعد التنزه على الساحل الاسترخاء في المسبح الخارجي أو السبا.",
+    "zh": "苏水上乐园酒店坐落在科尼亚阿尔特海岸，白色外墙与简约风格的客房相呼应。每间客房的私人阳台上都配有沙发。沿海散步归来，可以在室外泳池游泳或前往水疗中心放松。",
+    "ja": "コンヤアルトゥ海岸にあるホテルSU＆アクアランドは、白い外観とシンプルな客室が特徴です。専用バルコニーにはソファがあり、海辺の散歩の後は屋外プールやスパでくつろげます。",
+    "ko": "콘야알트 해안의 호텔 수 앤 아쿠아랜드는 흰색 외관과 간결한 객실 디자인이 특징입니다. 전용 발코니마다 소파가 있어요. 해변 산책 후에는 야외 수영장이나 스파에서 쉴 수 있습니다.",
+    "nl": "Hotel SU & Aqualand aan de kust van Konyaaltı heeft een witte gevel en minimalistische kamers. Op elk privébalkon staat een bank. Na een wandeling langs zee kun je naar het buitenbad of de spa.",
+    "nb": "Hotel SU & Aqualand ved kysten i Konyaaltı har en hvit fasade og minimalistiske rom. Hver private balkong har en sofa. Etter en tur langs sjøen kan du koble av i utendørsbassenget eller spaet.",
+    "sv": "Hotel SU & Aqualand vid Konyaaltıs kust har vit fasad och minimalistiska rum. På varje privat balkong finns en soffa. Efter strandpromenaden kan du koppla av i utomhuspoolen eller på spaet.",
+    "da": "Hotel SU & Aqualand ved Konyaaltıs kyst har hvid facade og minimalistiske værelser. På hver privat altan står en sofa. Efter en tur langs vandet kan du slappe af i den udendørs pool eller i spaen.",
+    "fi": "Konyaaltın rannikolla sijaitsevan Hotel SU & Aqualandin valkoinen julkisivu kätkee sisäänsä pelkistetyt huoneet. Jokaisella omalla parvekkeella on sohva. Rantakävelyn jälkeen voit rentoutua ulkoaltaalla tai kylpylässä.",
+    "pl": "Hotel SU & Aqualand na wybrzeżu Konyaaltı łączy białą fasadę z minimalistycznym wystrojem pokoi. Na każdym prywatnym balkonie jest sofa. Po spacerze można skorzystać z odkrytego basenu lub spa."
+  },
+  "reviewedAt": "2026-12-30"
+}

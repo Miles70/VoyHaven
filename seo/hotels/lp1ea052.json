@@ -1,0 +1,40 @@
+{
+  "id": "lp1ea052",
+  "name": "Doubletree By Hilton Antalya City Centre",
+  "address": "Etiler Mahallesi, Adnan Menderes Bulvari No 61 Etiler",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://www.hilton.com/im/en/AYTCCDI/10805160/1-exterior-2.jpg?impolicy=crop&cw=5000&ch=3333&gravity=NorthWest&xposition=0&yposition=-1",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T14:47:28.666Z",
+    "description": "Luxurious Accommodation Indulge in 5-star luxury at Doubletree By Hilton Antalya City Centre, offering guest rooms with city views, private bathrooms, and minibars. Relax in the hammam for the ultimate pampering experience. Impressive Facilities Enjoy a range of facilities including a seasonal outdoor swimming pool, fitness centre, terrace, indoor pool, and sauna. With a restaurant, bar, and free WiFi throughout, your comfort is our priority. Convenient Location Situated just 2.3 km from Mermerli Beach, explore nearby attractions like Hadrian's Gate and Antalya Clock Tower. Benefit from airport transfers and 24-hour room service for a seamless stay. Book now for an unforgettable experience at Doubletree By Hilton Antalya City Centre.",
+    "descriptionHash": "6a21ac6ec2d4162f663b3fb8c104f14adb26f7fd04a72f1e8222b37cd53050c2",
+    "reviewBatch": "VH-004"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "Etiler’deki DoubleTree by Hilton Antalya City Centre, Kaleiçi’ne iki kilometreden daha yakın. Şehir gezisini hamam veya kapalı havuzla tamamlayabilirsin. Çatıdaki açık havuzu kullanmak istiyorsan sezon tarihlerini kontrol et.",
+    "en": "DoubleTree by Hilton Antalya City Centre in Etiler is less than two kilometres from Kaleiçi, Antalya’s old town. Relax in the hammam or indoor pool after sightseeing. The rooftop pool opens seasonally.",
+    "de": "Das DoubleTree by Hilton Antalya City Centre in Etiler liegt weniger als zwei Kilometer von der Altstadt Kaleiçi entfernt. Zum Entspannen gibt es ein Hamam und ein Hallenbad. Der Dachpool ist saisonal geöffnet.",
+    "fr": "Le DoubleTree by Hilton Antalya City Centre à Etiler se trouve à moins de deux kilomètres de la vieille ville de Kaleiçi. Hammam et piscine intérieure vous attendent après la visite. La piscine sur le toit ouvre en saison.",
+    "es": "El DoubleTree by Hilton Antalya City Centre, en Etiler, está a menos de dos kilómetros del casco antiguo de Kaleiçi. Dispone de baño turco y piscina cubierta. La piscina de la azotea abre por temporadas.",
+    "it": "Il DoubleTree by Hilton Antalya City Centre di Etiler dista meno di due chilometri dal centro storico di Kaleiçi. Dopo la visita puoi rilassarti nell’hammam o nella piscina coperta. La piscina sul tetto è stagionale.",
+    "pt": "O DoubleTree by Hilton Antalya City Centre fica em Etiler, a menos de dois quilômetros do centro histórico de Kaleiçi. Há banho turco e piscina coberta. A piscina na cobertura funciona por temporada.",
+    "ru": "От DoubleTree by Hilton Antalya City Centre в Этилере до старого города Калеичи меньше двух километров. После экскурсии можно посетить хаммам и крытый бассейн. Бассейн на крыше работает сезонно.",
+    "ar": "يقع دبل تري باي هيلتون أنطاليا سيتي سنتر في إتيلر على بعد أقل من كيلومترين من البلدة القديمة كاليتشي. يتوفر حمام تركي ومسبح داخلي ويفتح مسبح السطح موسميًا.",
+    "zh": "安塔利亚市中心希尔顿逸林酒店位于埃蒂莱尔，距卡莱伊奇老城不到两公里。游览结束后可享受土耳其浴或在室内泳池游泳。屋顶泳池按季节开放，请提前确认日期。",
+    "ja": "エティレルのダブルツリーbyヒルトン・アンタルヤ・シティセンターから旧市街カレイチまでは2キロ未満です。観光の後はハマムや屋内プールで休めます。屋上プールは季節営業です。",
+    "ko": "에틸레르의 더블트리 바이 힐튼 안탈리아 시티 센터에서 칼레이치 구시가지까지는 2km가 채 되지 않습니다. 관광 후 터키식 목욕탕이나 실내 수영장을 이용할 수 있고 옥상 수영장은 계절에 따라 운영됩니다.",
+    "nl": "DoubleTree by Hilton Antalya City Centre in Etiler ligt op minder dan twee kilometer van de oude stad Kaleiçi. Na een stadswandeling kun je naar de hamam of het binnenbad. Het zwembad op het dak is seizoensgebonden.",
+    "nb": "DoubleTree by Hilton Antalya City Centre i Etiler ligger under to kilometer fra gamlebyen Kaleiçi. Slapp av i det tyrkiske badet eller innendørsbassenget etter turen. Takbassenget er sesongåpent.",
+    "sv": "DoubleTree by Hilton Antalya City Centre i Etiler ligger mindre än två kilometer från gamla stan Kaleiçi. Efter rundturen finns hamam och inomhuspool. Takpoolen är öppen under säsong.",
+    "da": "DoubleTree by Hilton Antalya City Centre i Etiler ligger under to kilometer fra den gamle bydel Kaleiçi. Efter byturen kan du slappe af i hamam eller indendørs pool. Poolen på taget er sæsonåben.",
+    "fi": "Etilerissä sijaitsevasta DoubleTree by Hilton Antalya City Centre -hotellista on alle kaksi kilometriä Kaleiçin vanhaankaupunkiin. Kävelyn jälkeen voit rentoutua hamamissa tai sisäaltaassa. Kattoallas on avoinna kausittain.",
+    "pl": "DoubleTree by Hilton Antalya City Centre w Etiler leży niecałe dwa kilometry od starego miasta Kaleiçi. Po zwiedzaniu można odpocząć w łaźni tureckiej lub krytym basenie. Basen na dachu działa sezonowo."
+  },
+  "reviewedAt": "2026-12-30"
+}

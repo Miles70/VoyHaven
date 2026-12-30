@@ -1,0 +1,40 @@
+{
+  "id": "lp4fd71",
+  "name": "Ramada Plaza by Wyndham Antalya",
+  "address": "Genclik Mh. Fevzi Cakmak Caddesi No:22",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/ex_ac73124e_z.jpg",
+  "deletedAt": null,
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T14:47:26.923Z",
+    "description": "Pamper yourself at the spa and enjoy the health club, outdoor and indoor pools. Indulge in Italian cuisine at Moods Restaurant and unwind at the beach bar or poolside bar. Enjoy complimentary WiFi, airport shuttle, valet parking, and event spaces in the heart of Antalya. Embark on a lavish getaway at Ramada Plaza by Wyndham Antalya, where luxury meets convenience. Indulge in world-class amenities and exceptional services for a truly unforgettable experience.",
+    "descriptionHash": "be333eda1aa1f5d4e76a8d27c0a88c09d3e45823aafaf910e0819559e44dfaa7",
+    "reviewBatch": "VH-004"
+  },
+  "published": true,
+  "destination": "antalya",
+  "descriptions": {
+    "tr": "Ramada Plaza by Wyndham Antalya, Gençlik Mahallesi’nde Fevzi Çakmak Caddesi üzerinde yer alıyor. Şehirde geçirdiğin bir günün ardından kapalı veya açık havuzu kullanabilir, akşam Moods Restaurant’ta İtalyan yemeklerini deneyebilirsin.",
+    "en": "Ramada Plaza by Wyndham Antalya is on Fevzi Çakmak Avenue in the Gençlik neighbourhood. Follow a day exploring the city with a swim indoors or outside, then try Italian dishes at Moods Restaurant.",
+    "de": "Das Ramada Plaza by Wyndham Antalya liegt an der Fevzi-Çakmak-Straße im Viertel Gençlik. Nach dem Stadtbummel kannst du im Innen- oder Außenpool schwimmen und im Restaurant Moods italienisch essen.",
+    "fr": "Le Ramada Plaza by Wyndham Antalya se situe avenue Fevzi Çakmak dans le quartier de Gençlik. Après une journée en ville, profitez des piscines intérieure et extérieure puis découvrez la cuisine italienne du restaurant Moods.",
+    "es": "El Ramada Plaza by Wyndham Antalya está en la avenida Fevzi Çakmak del barrio de Gençlik. Tras recorrer la ciudad puedes nadar en la piscina cubierta o exterior y cenar platos italianos en el restaurante Moods.",
+    "it": "Il Ramada Plaza by Wyndham Antalya sorge in viale Fevzi Çakmak nel quartiere Gençlik. Dopo una giornata in città puoi nuotare nella piscina coperta o all’aperto e gustare piatti italiani al ristorante Moods.",
+    "pt": "O Ramada Plaza by Wyndham Antalya fica na avenida Fevzi Çakmak, no bairro Gençlik. Depois de explorar a cidade, nade na piscina coberta ou externa e prove pratos italianos no restaurante Moods.",
+    "ru": "Ramada Plaza by Wyndham Antalya расположен на проспекте Февзи Чакмак в квартале Генчлик. После прогулки по городу можно поплавать в крытом или открытом бассейне и поужинать в итальянском ресторане Moods.",
+    "ar": "يقع رامادا بلازا باي ويندهام أنطاليا في شارع فوزي تشاكماك بحي غنتشليك. بعد جولة في المدينة يمكنك السباحة في المسبح الداخلي أو الخارجي وتناول أطباق إيطالية في مطعم مودز.",
+    "zh": "安塔利亚温德姆华美达广场酒店位于根奇利克街区的费夫齐恰克马克大街。逛完市区后，可以选择室内或室外泳池游泳，再到莫兹餐厅品尝意大利菜。",
+    "ja": "ラマダ・プラザ・バイ・ウィンダム・アンタルヤはゲンチリク地区のフェヴズィ・チャクマク通りにあります。街歩きの後は屋内外のプールで泳ぎ、レストラン「ムーズ」でイタリア料理を楽しめます。",
+    "ko": "라마다 플라자 바이 윈덤 안탈리아는 겐츨리크 지역의 페브지 차크마크 거리에 있습니다. 시내 관광 후 실내외 수영장에서 수영하고 무즈 레스토랑에서 이탈리아 요리를 즐겨 보세요.",
+    "nl": "Ramada Plaza by Wyndham Antalya ligt aan de Fevzi Çakmaklaan in de wijk Gençlik. Na een dag in de stad kun je binnen of buiten zwemmen en bij restaurant Moods Italiaanse gerechten proeven.",
+    "nb": "Ramada Plaza by Wyndham Antalya ligger i Fevzi Çakmak-gaten i bydelen Gençlik. Etter en dag i byen kan du svømme inne eller ute og prøve italienske retter i restauranten Moods.",
+    "sv": "Ramada Plaza by Wyndham Antalya ligger på Fevzi Çakmak-gatan i stadsdelen Gençlik. Efter en dag i staden kan du simma inom- eller utomhus och äta italienska rätter på restaurang Moods.",
+    "da": "Ramada Plaza by Wyndham Antalya ligger på Fevzi Çakmak-gaden i bydelen Gençlik. Efter en dag i byen kan du svømme inde eller ude og smage italienske retter på restaurant Moods.",
+    "fi": "Ramada Plaza by Wyndham Antalya sijaitsee Gençlikin kaupunginosassa Fevzi Çakmak -kadulla. Kaupunkipäivän päätteeksi voit uida sisä- tai ulkoaltaassa ja maistella italialaisia ruokia Moods-ravintolassa.",
+    "pl": "Ramada Plaza by Wyndham Antalya znajduje się przy alei Fevzi Çakmak w dzielnicy Gençlik. Po zwiedzaniu miasta można popływać w krytym lub odkrytym basenie i spróbować włoskich dań w restauracji Moods."
+  },
+  "reviewedAt": "2026-12-30"
+}

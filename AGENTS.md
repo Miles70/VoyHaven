@@ -28,7 +28,7 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 
 ## Otel SEO envanteri
 
-- Önce [ilerleme tablosunu](seo/inventory/README.md) ve [iş akışını](docs/hotel-inventory.md) oku. Sıradaki beşli gruptan devam et. Arama sonucunu yayımlanmış profil sayma.
+- Önce [ilerleme tablosunu](seo/inventory/README.md) ve [iş akışını](docs/hotel-inventory.md) oku. Günlük otomasyonun oluşturduğu sırayı izle. Arama sonucunu yayımlanmış profil sayma.
 - Bekleyen veya elenen kimlikleri gerekçesiyle kaydet. Mevcut otel kimliklerini yeniden oluşturma. Blogdan, tarihli aramadan ve ödeme akışından ayrı çalış.
 - Katalog veya parti değişince `node scripts/hotel-progress.mjs` çalıştır ve güncel raporu aynı commit'e ekle. Dağıtım ve indeks doğrulamasını ayrı bildir.
 - Kullanıcı bu çalışma sırasında “dur” dediğinde yeni tarama, yayın veya inceleme başlatma. Mevcut ilerlemeyi güvenle kaydet, yarım kalan otelin kimliğini, tamamlanan adımı, bekleyen kontrolü ve sıradaki işi belirt. Yarım profili yayımlama. Son kontrol noktasını kullanıcıya bildir ve dur. “Devam” denince önce güncel rapor ve Git geçmişini kontrol et, tamamlanmış partileri baştan tarama.
@@ -41,3 +41,5 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 ## Günlük katalog önceliği
 
 Daily hotel inventory aktifken elle ikinci bir otel grubu başlatma. Önce son çalışma, günlük kayıt ve bekleyen nedenleri incele. Günlük üst sınır 20 adaydır. Kullanıcı onaylamadan artırma. Planlı işin kapsamı ve duraklatma yöntemi docs/hotel-inventory.md içindedir.
+
+Antalya için yeni otomatik profil üretimi duraklatıldı. Eski profilleri koru. scripts/hotel-rotation.mjs ile seçilen günlük grupta en fazla beş destinasyondan dörder aday işlenir. Aynı bölgeyle kotayı doldurma.

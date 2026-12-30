@@ -1,3 +1,4 @@
+import {dailySelection} from './hotel-rotation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {amenities,summary} from './hotel-copy.mjs';
@@ -20,4 +21,21 @@ test('All planned destinations and feature labels have complete language coverag
       assert(copy.includes('Test Hotel') && !/undefined|%|@/.test(copy));
     }
   }
+});
+
+test('Daily rotation respects destination caps, pauses Antalya and rotates after a receipt',()=>{
+  const tasks=destinations.flatMap(d=>Array.from({length:7},(_,i)=>({
+    id:d.slug+i,slug:d.slug,state:'Sırada'
+  })));
+  const first=dailySelection(tasks,new Map());
+  assert.equal(new Set(first.map(r=>r.id)).size,20);
+  const areas=new Set(first.map(r=>r.slug));
+  assert.equal(areas.size,5);
+  for(const slug of areas) assert.equal(first.filter(r=>r.slug===slug).length,4);
+  const next=dailySelection(tasks.filter(r=>!first.includes(r)),new Map([...areas].map(s=>[s,4])),first.map(r=>({area:r.slug})));
+  assert.equal(new Set([...first,...next].map(r=>r.slug)).size,9);
+  assert(![...first,...next].some(r=>r.slug==='antalya'));
+  const few=tasks.filter(r=>r.slug==='dubai').slice(0,2);
+  assert.deepEqual(dailySelection(few,new Map()),[]);
+  assert.deepEqual(dailySelection(few,new Map([['dubai',3]])),few);
 });

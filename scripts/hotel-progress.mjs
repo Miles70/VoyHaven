@@ -1,3 +1,4 @@
+import { dailySelection } from './hotel-rotation.mjs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { supportedLanguages as languages } from '../shared/languages.js';
@@ -66,7 +67,8 @@ for (const item of rows.values()) {
   } else {
     const invalid = !item.complete || item.country?.toUpperCase() !== area.country ||
       (area.city && item.city.toLowerCase() !== area.city.toLowerCase());
-    const hold = item.conflict ? 'Bölge çakışması' : invalid ? 'Konum, görsel veya adres kontrolü' :
+    const promo = /percent off|\d+\s*%\s*off|for stays (from|of)|valid for stays/i.test(item.name);
+    const hold = promo ? 'Otel adında kampanya metni' : item.conflict ? 'Bölge çakışması' : invalid ? 'Konum, görsel veya adres kontrolü' :
       duplicate ? 'Benzer ad kontrolü' : '';
     item.state = decision?.state === 'ele' ? 'Elendi' : hold || decision?.state === 'bekle' ? 'Bekliyor' :
       decision?.state === 'inceleme' ? 'İncelemede' : 'Aday';
@@ -81,7 +83,7 @@ for (const area of areas.values()) {
   const slots = Math.max(0,area.target-ready);
   const picks = items.filter(r => r.state === 'Aday').sort((a,b) => b.stars-a.stars)
     .slice(0,Math.max(0,slots-active.length));
-  for (const r of picks) r.state = 'Sırada';
+  for (const r of picks) r.state = slug === 'antalya' ? 'Duraklatıldı' : 'Sırada';
   tasks.push(...active,...picks);
   const listed = destinations.some(d => d.slug === slug && languages.every(l => d.names[l]));
   const next = area.cursor === null ? 'Son' : area.cursor > 5000 ? 'API sınırı' : area.cursor;
@@ -96,26 +98,28 @@ const table = (heads, lines) => [
   ...lines.map(line => '| '+line.map(md).join(' | ')+' |')
 ].join('\n');
 const daily = (await list(dir+'daily').catch(e=>{if(e.code==='ENOENT')return [];throw e;})).at(-1);
+const previous = daily ? (await json(dir+'daily/'+daily)).results : [];
+export const candidates = dailySelection(tasks, new Map(summaries.map(s=>[s[0],s[2]])), previous);
 const output = [
   '# VoyHaven · Otel SEO takibi',
   '**' + total + ' / ' + target + ' katalogda** · ' + remaining + ' eksik · ' + total*languages.length + ' uygun dil sayfası · ' + rows.size + ' farklı tesis kimliği',
   'Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.',
   'İşlenen partiler — ' + batches.join(', ') + ' · [Çalışma yöntemi](../../docs/hotel-inventory.md)',
   ...(daily ? ['[Son otomasyon kaydı](daily/'+daily+')'] : []),
-  '## Sıradaki inceleme grubu',
-  table(['Bölge','Kimlik','Otel','Durum'],tasks.slice(0,5).map(r=>[r.slug,r.id,r.name,r.state])),
+  '## Sıradaki otomatik grup (' + candidates.length + ' aday)',
+  'Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.',
+  table(['Bölge','Kimlik','Otel','Durum'],candidates.map(r=>[r.slug,r.id,r.name,r.state])),
   '## İlk etap',
   table(['Bölge','Hedef','Katalog','Kalan','İş listesi','Bekleyen','Okunan','Sonraki offset','Şehir sayfası'],summaries),
   '## Otel kayıtları',
   'Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağıda yer alır. Yıldız bilgisi sağlayıcıdan gelir ve seçimde yalnızca öncelik verir.',
 ];
-const order = ['Katalog','İncelemede','Yeniden incele','Sırada','Aday','Bekliyor','Elendi','Kaldırıldı'];
+const order = ['Katalog','İncelemede','Yeniden incele','Sırada','Duraklatıldı','Aday','Bekliyor','Elendi','Kaldırıldı'];
 for (const {items,slug} of areas.values()) {
   items.sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state)||b.stars-a.stars);
   output.push('### '+slug, table(['Kimlik','Otel','★','Durum','Dil','Parti','Not veya son inceleme'],
     items.map(r=>[r.id,r.name,r.stars||'—',r.state==='Aday'?'Yedek':r.state,r.langs??'—',r.batch,r.reason])));
 }
-export const candidates = tasks.filter(t=>t.state==='Sırada');
 const report = output.join('\n\n')+'\n';
 const path = dir+'README.md';
 if (process.argv.includes('--check')) {

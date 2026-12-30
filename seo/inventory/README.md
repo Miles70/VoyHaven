@@ -8,15 +8,32 @@ Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. 
 
 [Son otomasyon kaydı](daily/2026-12-30.json)
 
-## Sıradaki inceleme grubu
+## Sıradaki otomatik grup (20 aday)
+
+Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| antalya | lp656c5353 | C Suites Antalia Airport | Sırada |
-| antalya | lp655742c2 | Ring Downtown Hotel | Sırada |
-| antalya | lp814a1 | Trend Suites | Sırada |
-| antalya | lp6554b8ec | Stile Suite Family Hotel | Sırada |
-| antalya | lp5e706 | Bacchus Pension | Sırada |
+| dubai | lp1b30d1 | Millennium Atria Business Bay | Sırada |
+| phuket | lp97ae1 | Novotel Phuket City Phokeethra Hotel | Sırada |
+| maldives | lp39ce1 | Baros Maldives | Sırada |
+| barcelona | lp3d2ee | Sofitel Barcelona Skipper | Sırada |
+| paris | lp19f1f | InterContinental Paris Le Grand by IHG | Sırada |
+| dubai | lpaa0d7 | The Retreat Palm Dubai MGallery by Sofitel | Sırada |
+| phuket | lp84dda | Blu Monkey Hub and Hotel Phuket | Sırada |
+| maldives | lp597e5 | Constance Moofushi Maldives - All Inclusive | Sırada |
+| barcelona | lp6554375a | ME by Meliá Barcelona | Sırada |
+| paris | lp47406 | Hôtel Elysia by Inwood Hotels | Sırada |
+| dubai | lp6557454e | Hilton Dubai Palm Jumeirah | Sırada |
+| phuket | lp41ec6 | Bhukitta Boutique Hotel | Sırada |
+| maldives | lp685b1 | Sun Siyam Vilu Reef - All Inclusive | Sırada |
+| barcelona | lp1c589 | Majestic Hotel & Spa Barcelona | Sırada |
+| paris | lp86c7c | Grand Hôtel Du Palais Royal | Sırada |
+| dubai | lp65577b77 | The Dubai EDITION | Sırada |
+| phuket | lp6563a440 | Elegant 3BR Private Pool Villa Sara near Naiharn | Sırada |
+| maldives | lpc8489 | Emerald Maldives Resort & Spa - All Inclusive | Sırada |
+| barcelona | lp1f5ed | InterContinental Barcelona | Sırada |
+| paris | lp1c140 | Hôtel du Louvre, in The Unbound Collection by Hyatt | Sırada |
 
 ## İlk etap
 
@@ -28,7 +45,7 @@ Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. 
 | paris | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
 | london | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
 | phuket | 40 | 0 | 40 | 40 | 22 | 100 | 100 | 3 profil gerekli |
-| maldives | 30 | 0 | 30 | 30 | 2 | 100 | 100 | 3 profil gerekli |
+| maldives | 30 | 0 | 30 | 30 | 9 | 100 | 100 | 3 profil gerekli |
 | rome | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
 | barcelona | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
 | new-york | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
@@ -74,23 +91,23 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp8d36a | Melas Lara Hotel - All Inclusive | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp927f8 | Holiday Inn Antalya - Lara by IHG | — | Katalog | 18 | VH-004 | 2026-12-30 |
-| lp656c5353 | C Suites Antalia Airport | 4 | Sırada | — | VH-002 | — |
-| lp655742c2 | Ring Downtown Hotel | 4 | Sırada | — | VH-002 | — |
-| lp814a1 | Trend Suites | 4 | Sırada | — | VH-002 | — |
-| lp6554b8ec | Stile Suite Family Hotel | 4 | Sırada | — | VH-002 | — |
-| lp5e706 | Bacchus Pension | 4 | Sırada | — | VH-002 | — |
-| lp657c228f | Doqu Suites Hotel | 4 | Sırada | — | VH-002 | — |
-| lp656c39e8 | Hampton by Hilton Antalya Airport | 4 | Sırada | — | VH-002 | — |
-| lp3f175 | Mediterra Art Hotel | 4 | Sırada | — | VH-002 | — |
-| lp6557c6a5 | City Moonlight Apart Hotel | 4 | Sırada | — | VH-002 | — |
-| lp40d20 | Bilem Hotel Beach & Spa | 4 | Sırada | — | VH-002 | — |
-| lp6558fd18 | Sealife Royal | 4 | Sırada | — | VH-002 | — |
-| lp97dc2 | Güden-Pearl Apart Hotel , Große Apartments mit Küche , Privater Strand , Ausgezeichnetes Frühstück | 4 | Sırada | — | VH-002 | — |
-| lp4caef | Nashira City Resort Hotel | 4 | Sırada | — | VH-002 | — |
-| lp65670308 | Trend Suites CYCLE | 4 | Sırada | — | VH-002 | — |
-| lpa91db | Golden Orange Hotel | 3 | Sırada | — | VH-002 | — |
-| lp6557ccc6 | PEARLY HOTEL | 3 | Sırada | — | VH-002 | — |
-| lp65580cb5 | My Home Hotel Antalya City Center | 3 | Sırada | — | VH-002 | — |
+| lp656c5353 | C Suites Antalia Airport | 4 | Duraklatıldı | — | VH-002 | — |
+| lp655742c2 | Ring Downtown Hotel | 4 | Duraklatıldı | — | VH-002 | — |
+| lp814a1 | Trend Suites | 4 | Duraklatıldı | — | VH-002 | — |
+| lp6554b8ec | Stile Suite Family Hotel | 4 | Duraklatıldı | — | VH-002 | — |
+| lp5e706 | Bacchus Pension | 4 | Duraklatıldı | — | VH-002 | — |
+| lp657c228f | Doqu Suites Hotel | 4 | Duraklatıldı | — | VH-002 | — |
+| lp656c39e8 | Hampton by Hilton Antalya Airport | 4 | Duraklatıldı | — | VH-002 | — |
+| lp3f175 | Mediterra Art Hotel | 4 | Duraklatıldı | — | VH-002 | — |
+| lp6557c6a5 | City Moonlight Apart Hotel | 4 | Duraklatıldı | — | VH-002 | — |
+| lp40d20 | Bilem Hotel Beach & Spa | 4 | Duraklatıldı | — | VH-002 | — |
+| lp6558fd18 | Sealife Royal | 4 | Duraklatıldı | — | VH-002 | — |
+| lp97dc2 | Güden-Pearl Apart Hotel , Große Apartments mit Küche , Privater Strand , Ausgezeichnetes Frühstück | 4 | Duraklatıldı | — | VH-002 | — |
+| lp4caef | Nashira City Resort Hotel | 4 | Duraklatıldı | — | VH-002 | — |
+| lp65670308 | Trend Suites CYCLE | 4 | Duraklatıldı | — | VH-002 | — |
+| lpa91db | Golden Orange Hotel | 3 | Duraklatıldı | — | VH-002 | — |
+| lp6557ccc6 | PEARLY HOTEL | 3 | Duraklatıldı | — | VH-002 | — |
+| lp65580cb5 | My Home Hotel Antalya City Center | 3 | Duraklatıldı | — | VH-002 | — |
 | lp78001 | Dinc Hotel | 3 | Yedek | — | VH-002 | — |
 | lp6bdfb | The Corner Park Hotel | 3 | Yedek | — | VH-002 | — |
 | lp655839cf | Peramis Hotel & Spa | 3 | Yedek | — | VH-002 | — |
@@ -671,14 +688,12 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
-| lp97fb8 | Kandima Maldives - 50 Percent Off Return Domestic Flights for stays of 4 nights or more between 11th April 2026 to 31st October 2026 | 5 | Sırada | — | VH-002 | — |
 | lp39ce1 | Baros Maldives | 5 | Sırada | — | VH-002 | — |
 | lp597e5 | Constance Moofushi Maldives - All Inclusive | 5 | Sırada | — | VH-002 | — |
 | lp685b1 | Sun Siyam Vilu Reef - All Inclusive | 5 | Sırada | — | VH-002 | — |
 | lpc8489 | Emerald Maldives Resort & Spa - All Inclusive | 5 | Sırada | — | VH-002 | — |
 | lp3a8a1 | Meeru Maldives Resort Island | 5 | Sırada | — | VH-002 | — |
 | lp36afa | Kurumba Maldives | 5 | Sırada | — | VH-002 | — |
-| lp18e534 | Hard Rock Hotel Maldives - FREE shared speedboat for stays from 01st Mar to 31st Oct 2026 | 5 | Sırada | — | VH-002 | — |
 | lp9060c | Atmosphere Kanifushi - Premium All Inclusive with Free Transfers | 5 | Sırada | — | VH-002 | — |
 | lp5ac4a | Villa Nautica Paradise Island Resort | 5 | Sırada | — | VH-002 | — |
 | lp4c0f6 | Bandos Maldives | 5 | Sırada | — | VH-002 | — |
@@ -694,17 +709,15 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp97ed4 | Four Seasons Resort Maldives at Kuda Huraa | 5 | Sırada | — | VH-002 | — |
 | lp5acb3 | Villa Park Sun Island Resort | 5 | Sırada | — | VH-002 | — |
 | lpcd535 | JOALI Maldives | 5 | Sırada | — | VH-002 | — |
-| lp626d3 | Machchafushi Island Resort & Spa Maldives, The Centara Collection - Stay 4 nights or more, enjoy 25 percent off Seaplane transfers, valid for stays from 10 | 5 | Sırada | — | VH-002 | — |
 | lp72957 | Lily Beach Resort and Spa - All Inclusive | 5 | Sırada | — | VH-002 | — |
 | lp4b8b8 | W Maldives | 5 | Sırada | — | VH-002 | — |
 | lp6557c437 | Alila Kothaifaru Maldives, A Hyatt Resort | 5 | Sırada | — | VH-002 | — |
-| lp60984 | Ayada Maldives - Complimentary domestic transfer for 2 Adults for stays of 7 nights or more, valid for stay dates from May through the end of September 202 | 5 | Sırada | — | VH-002 | — |
 | lp3870d | Velassaru Maldives | 5 | Sırada | — | VH-002 | — |
 | lp4f1f0 | Sun Siyam Iru Fushi | 5 | Sırada | — | VH-002 | — |
-| lp88e40 | Furaveri Maldives - COMPLIMENTARY ROUND-TRIP SEAPLANE TRANSFER FOR TWO FOR A MINIMUM OF 5 NIGHTS OR MORE FOR STAYS 1ST MAY 2026 TO 23RD DECEMBER 2026 | 5 | Yedek | — | VH-002 | — |
-| lpfd76b | Kuredhivaru Resort & Spa Maldives by Accor | 5 | Yedek | — | VH-002 | — |
-| lp30369 | Angsana Velavaru | 5 | Yedek | — | VH-002 | — |
-| lp92adb | Cocoon Maldives - All Inclusive | 5 | Yedek | — | VH-002 | — |
+| lp88e40 | Furaveri Maldives - COMPLIMENTARY ROUND-TRIP SEAPLANE TRANSFER FOR TWO FOR A MINIMUM OF 5 NIGHTS OR MORE FOR STAYS 1ST MAY 2026 TO 23RD DECEMBER 2026 | 5 | Sırada | — | VH-002 | — |
+| lpfd76b | Kuredhivaru Resort & Spa Maldives by Accor | 5 | Sırada | — | VH-002 | — |
+| lp30369 | Angsana Velavaru | 5 | Sırada | — | VH-002 | — |
+| lp92adb | Cocoon Maldives - All Inclusive | 5 | Sırada | — | VH-002 | — |
 | lp30162 | Six Senses Kanuhura | 5 | Yedek | — | VH-002 | — |
 | lp4ccbf | One&Only Reethi Rah | 5 | Yedek | — | VH-002 | — |
 | lp190092 | SAii Lagoon Maldives, Curio Collection By Hilton | 5 | Yedek | — | VH-002 | — |
@@ -725,7 +738,6 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lpff34f | Emerald Faarufushi Resort & Spa | 5 | Yedek | — | VH-002 | — |
 | lp6ee03 | JA Manafaru, The Real Maldives - Complimentary Seaplane for 7 nights and more - Stay Period 01 May 2026 to 23 Dec 2026 | 5 | Yedek | — | VH-002 | — |
 | lp656da9bc | NOOE Maldives Kunaavashi | 5 | Yedek | — | VH-002 | — |
-| lp61400 | Dusit Thani Maldives - 50 percent off on Transfers for Stays of 5 Nights stay until 23 October 2026 | 5 | Yedek | — | VH-002 | — |
 | lp655d6e8f | Emerald Faarufushi Resort & Spa - Deluxe All Inclusive | 5 | Yedek | — | VH-002 | — |
 | lp6aacc | Nika Island Resort & Spa | 5 | Yedek | — | VH-002 | — |
 | lp5a380 | OZEN RESERVE BOLIFUSHI - Luxury All Inclusive with Free Transfers | 5 | Yedek | — | VH-002 | — |
@@ -738,7 +750,6 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp5f4b9 | Diamonds Thudufushi Maldives Resort & Spa | 5 | Yedek | — | VH-002 | — |
 | lp759a1 | Cora Cora Maldives - Premium All-Inclusive Resort | 5 | Yedek | — | VH-002 | — |
 | lpadcb8 | Fushifaru Maldives | 5 | Yedek | — | VH-002 | — |
-| lp655d69ff | Radisson Blu Resort Maldives with 50 percent off on Sea Plane round trip 03 nights & above | 5 | Yedek | — | VH-002 | — |
 | lp7d688 | NH Maldives Kuda Rah Resort | 5 | Yedek | — | VH-002 | — |
 | lp33de8 | Taj Coral Reef Resort & Spa,Maldives - Premium All Inclusive with Free Transfers | 5 | Yedek | — | VH-002 | — |
 | lp22f366 | JW Marriott Maldives Resort & Spa | 5 | Yedek | — | VH-002 | — |
@@ -746,7 +757,6 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp655d61c2 | Riu Palace Maldivas- All Inclusive | 5 | Yedek | — | VH-002 | — |
 | lpbf8d5 | Baglioni Resort Maldives Luxury All Inclusive - LHW | 5 | Yedek | — | VH-002 | — |
 | lp685b0 | Sun Siyam Olhuveli | 4 | Yedek | — | VH-002 | — |
-| lp6824a | Centara Ras Fushi Resort & Spa Maldives - Stay 4 nights or more and enjoy 40 percent off Speedboat transfers, valid for stays from 6 Apr to 30 Sep 2026 | 4 | Yedek | — | VH-002 | — |
 | lp18275d | Samann Grand | 4 | Yedek | — | VH-002 | — |
 | lp42e92 | Ellaidhoo Maldives by Cinnamon - Complimentary Speedboat Return for 2 pax on 7 nights or more stays valid to 31 Oct 2027 & up to 2 kids stay free | 4 | Yedek | — | VH-002 | — |
 | lp42e91 | Cinnamon Dhonveli Maldives | 4 | Yedek | — | VH-002 | — |
@@ -769,8 +779,15 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp78125 | Summer Island Maldives | 4 | Yedek | — | VH-002 | — |
 | lp9aa37 | OBLU NATURE Helengeli - All-Inclusive with Free Transfers | 4 | Yedek | — | VH-002 | — |
 | lp1bc0a3 | Huvan Beach Hotel at Hulhumale | 3 | Yedek | — | VH-002 | — |
+| lp97fb8 | Kandima Maldives - 50 Percent Off Return Domestic Flights for stays of 4 nights or more between 11th April 2026 to 31st October 2026 | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
 | lp19d781 | The Standard, Maldives, by Hyatt | 5 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
-| lp26ad46 | Pullman Maldives Maamutaa - All-Inclusive Resort - 50 percent off Domestic Transfers | 5 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
+| lp18e534 | Hard Rock Hotel Maldives - FREE shared speedboat for stays from 01st Mar to 31st Oct 2026 | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
+| lp626d3 | Machchafushi Island Resort & Spa Maldives, The Centara Collection - Stay 4 nights or more, enjoy 25 percent off Seaplane transfers, valid for stays from 10 | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
+| lp60984 | Ayada Maldives - Complimentary domestic transfer for 2 Adults for stays of 7 nights or more, valid for stay dates from May through the end of September 202 | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
+| lp61400 | Dusit Thani Maldives - 50 percent off on Transfers for Stays of 5 Nights stay until 23 October 2026 | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
+| lp26ad46 | Pullman Maldives Maamutaa - All-Inclusive Resort - 50 percent off Domestic Transfers | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
+| lp655d69ff | Radisson Blu Resort Maldives with 50 percent off on Sea Plane round trip 03 nights & above | 5 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
+| lp6824a | Centara Ras Fushi Resort & Spa Maldives - Stay 4 nights or more and enjoy 40 percent off Speedboat transfers, valid for stays from 6 Apr to 30 Sep 2026 | 4 | Bekliyor | — | VH-002 | Otel adında kampanya metni |
 
 ### rome
 

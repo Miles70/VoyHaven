@@ -2,10 +2,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 const read = async name => JSON.parse(await readFile('seo/inventory/' + name + '.json', 'utf8'));
-const { batch, offsets } = await read('request');
+const { batch, offsets, review } = await read('request');
 const plan = await read('plan');
-const jobs = Object.entries(offsets);
-if (!/^VH-\d+$/.test(batch) || !jobs.length || jobs.length > 10) throw Error('Invalid batch');
+const jobs = Object.entries(offsets || {});
+if (!/^VH-\d+$/.test(batch) || (!jobs.length && !review) || jobs.length > 10) throw Error('Invalid batch');
 const api = 'https://rotavoy-production.up.railway.app/api/hotels';
 async function get(path) {
   const res = await fetch(api + path, {redirect:'error', signal:AbortSignal.timeout(25000)});
@@ -14,6 +14,28 @@ async function get(path) {
 }
 const status = await get('/status');
 if (!status.configured || status.environment !== 'production') throw Error('Production catalog required');
+if (review) {
+  if (jobs.length || !Array.isArray(review) || !review.length || review.length > 5 ||
+      review.some(id => !/^lp[a-z0-9]+$/.test(id)) || new Set(review).size !== review.length)
+    throw Error('Specify up to five distinct hotel IDs for review');
+  const { publicHotelFacts } = await import('../seo/hotel-refresh.js');
+  const { createHash } = await import('node:crypto');
+  const items = [];
+  for (const id of review) {
+    await wait(1600);
+    const payload = await get('/' + id);
+    const h = payload.data?.hotel || payload.data || payload.hotel;
+    if (!h?.name || h.id !== id) throw Error('Hotel mismatch ' + id);
+    const description = String(h.description || h.hotelDescription || '').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    const source = {provider:'Nuitee/LiteAPI',environment:'production',fetchedAt:new Date().toISOString(),
+      description,descriptionHash:createHash('sha256').update(description).digest('hex')};
+    const item = {id,...publicHotelFacts(h),primaryHotelId:h.primaryHotelId || null,deletedAt:h.deletedAt || null,
+      source,published:false};
+    items.push(item);
+    console.log('VH_REVIEW ' + JSON.stringify(item));
+    await writeFile('inventory-result.json',JSON.stringify({batch,items},null,2));
+  }
+}
 const result = {batch, fetchedAt:new Date().toISOString(), pages:[]};
 const limit = 100;
 for (const [slug, offset] of jobs) {

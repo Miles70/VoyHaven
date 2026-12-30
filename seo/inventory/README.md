@@ -10,11 +10,11 @@ Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. 
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| antalya | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | Sırada |
-| antalya | lp1dbc5 | Akra Antalya | Sırada |
-| antalya | lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | Sırada |
-| antalya | lp51fe5 | Crowne Plaza Antalya by IHG | Sırada |
-| antalya | lp3f251 | Rixos Premium Belek - The Land of Legends Access | Sırada |
+| antalya | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | İncelemede |
+| antalya | lp1dbc5 | Akra Antalya | İncelemede |
+| antalya | lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | İncelemede |
+| antalya | lp51fe5 | Crowne Plaza Antalya by IHG | İncelemede |
+| antalya | lp3f251 | Rixos Premium Belek - The Land of Legends Access | İncelemede |
 
 ## İlk etap
 
@@ -42,11 +42,11 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp22e91 | Rixos Downtown Antalya - The Land Of Legends Access | 5 | Katalog | 18 | Katalog | 2026-10-08 |
 | lp4f7bd | Sealife Family Resort Hotel | 5 | Katalog | 18 | Katalog | 2026-10-08 |
 | lp55de7 | Megasaray Westbeach Antalya | 5 | Katalog | 18 | Katalog | 2026-10-08 |
-| lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lp1dbc5 | Akra Antalya | 5 | Sırada | — | VH-002 | — |
-| lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lp51fe5 | Crowne Plaza Antalya by IHG | 5 | Sırada | — | VH-002 | — |
-| lp3f251 | Rixos Premium Belek - The Land of Legends Access | 5 | Sırada | — | VH-002 | — |
+| lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
+| lp1dbc5 | Akra Antalya | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
+| lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
+| lp51fe5 | Crowne Plaza Antalya by IHG | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
+| lp3f251 | Rixos Premium Belek - The Land of Legends Access | 5 | İncelemede | — | VH-002 | VH-003 · Tesis bilgisi ve konum kontrolü |
 | lp33bb3 | Hotel SU & Aqualand | 5 | Sırada | — | VH-002 | — |
 | lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | 5 | Sırada | — | VH-002 | — |
 | lp927f8 | Holiday Inn Antalya - Lara by IHG | 5 | Sırada | — | VH-002 | — |

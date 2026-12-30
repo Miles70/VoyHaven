@@ -1,15 +1,10 @@
 {
-  "batch": "VH-002",
-  "offsets": {
-    "antalya": 0,
-    "istanbul": 0,
-    "dubai": 0,
-    "paris": 0,
-    "london": 0,
-    "phuket": 0,
-    "maldives": 0,
-    "rome": 0,
-    "barcelona": 0,
-    "new-york": 0
-  }
+  "batch": "VH-003",
+  "review": [
+    "lp8d12a",
+    "lp1dbc5",
+    "lp387bf",
+    "lp51fe5",
+    "lp3f251"
+  ]
 }

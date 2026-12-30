@@ -10,11 +10,11 @@ Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. 
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| antalya | lp33bb3 | Hotel SU & Aqualand | Sırada |
-| antalya | lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | Sırada |
-| antalya | lp927f8 | Holiday Inn Antalya - Lara by IHG | Sırada |
-| antalya | lp4fd71 | Ramada Plaza by Wyndham Antalya | Sırada |
-| antalya | lp1ea052 | Doubletree By Hilton Antalya City Centre | Sırada |
+| antalya | lp33bb3 | Hotel SU & Aqualand | İncelemede |
+| antalya | lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | İncelemede |
+| antalya | lp927f8 | Holiday Inn Antalya - Lara by IHG | İncelemede |
+| antalya | lp4fd71 | Ramada Plaza by Wyndham Antalya | İncelemede |
+| antalya | lp1ea052 | Doubletree By Hilton Antalya City Centre | İncelemede |
 
 ## İlk etap
 
@@ -47,11 +47,11 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp51fe5 | Crowne Plaza Antalya by IHG | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp55de7 | Megasaray Westbeach Antalya | 5 | Katalog | 18 | Katalog | 2026-10-08 |
 | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
-| lp33bb3 | Hotel SU & Aqualand | 5 | Sırada | — | VH-002 | — |
-| lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | 5 | Sırada | — | VH-002 | — |
-| lp927f8 | Holiday Inn Antalya - Lara by IHG | 5 | Sırada | — | VH-002 | — |
-| lp4fd71 | Ramada Plaza by Wyndham Antalya | 5 | Sırada | — | VH-002 | — |
-| lp1ea052 | Doubletree By Hilton Antalya City Centre | 5 | Sırada | — | VH-002 | — |
+| lp33bb3 | Hotel SU & Aqualand | 5 | İncelemede | — | VH-002 | VH-004 · Tesis bilgisi ve konum kontrolü |
+| lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | 5 | İncelemede | — | VH-002 | VH-004 · Tesis bilgisi ve konum kontrolü |
+| lp927f8 | Holiday Inn Antalya - Lara by IHG | 5 | İncelemede | — | VH-002 | VH-004 · Tesis bilgisi ve konum kontrolü |
+| lp4fd71 | Ramada Plaza by Wyndham Antalya | 5 | İncelemede | — | VH-002 | VH-004 · Tesis bilgisi ve konum kontrolü |
+| lp1ea052 | Doubletree By Hilton Antalya City Centre | 5 | İncelemede | — | VH-002 | VH-004 · Tesis bilgisi ve konum kontrolü |
 | lp4f268 | Rixos Sungate - The Land of Legends Access | 5 | Sırada | — | VH-002 | — |
 | lp705be | Aska Lara Resort & Spa Hotel | 5 | Sırada | — | VH-002 | — |
 | lp8bc2f | Wind of Lara Hotel and SPA | 5 | Sırada | — | VH-002 | — |

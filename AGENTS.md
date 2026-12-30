@@ -25,3 +25,9 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 - Konuya uygun sahneler seç. Çiftlerin yanında ailelere, neşeli çocuklara ve destinasyon görüntülerine de yer ver. Temsili görselleri belirli bir otelin gerçek fotoğrafı gibi sunma.
 - Blog değişikliklerinde kategori filtrelerini, eski ve yeni yazı adreslerini, ilgili iç bağlantıları ve mobil görünümü kontrol et. SEO etkisi varsa canonical, hreflang, JSON-LD ve site haritası tutarlılığını doğrula.
 - Teslimde neyin değiştiğini, hangi kontrollerin geçtiğini ve nelerin doğrulanamadığını açıkça belirt. Yayın durumunu ve canlı sayfanın görsel kontrolünü ayrı raporla.
+
+## Otel SEO envanteri
+
+- Önce [ilerleme tablosunu](seo/inventory/README.md) ve [iş akışını](docs/hotel-inventory.md) oku. Sıradaki beşli gruptan devam et. Arama sonucunu yayımlanmış profil sayma.
+- Bekleyen veya elenen kimlikleri gerekçesiyle kaydet. Mevcut otel kimliklerini yeniden oluşturma. Blogdan, tarihli aramadan ve ödeme akışından ayrı çalış.
+- Katalog veya parti değişince `node scripts/hotel-progress.mjs` çalıştır ve güncel raporu aynı commit'e ekle. Dağıtım ve indeks doğrulamasını ayrı bildir.

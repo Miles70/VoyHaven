@@ -1,0 +1,121 @@
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { supportedLanguages as languages } from '../shared/languages.js';
+import { eligibleHotel } from '../seo/model.js';
+import { destinations } from '../seo/destinations.js';
+
+const dir = 'seo/inventory/';
+const json = async path => JSON.parse(await readFile(path, 'utf8'));
+const list = async path => (await readdir(path)).filter(x => x.endsWith('.json')).sort();
+const plan = await json(dir + 'plan.json');
+const decisions = await json(dir + 'decisions.json');
+const catalog = new Map();
+const areas = new Map(plan.map(area => [area.slug, {...area, cursor:0, scanned:0, items:[]}]));
+assert.equal(areas.size, plan.length);
+const rows = new Map();
+for (const file of await list('seo/hotels')) {
+  const h = await json('seo/hotels/' + file);
+  assert.equal(file, h.id + '.json');
+  assert(!catalog.has(h.id));
+  catalog.set(h.id, h);
+  rows.set(h.id, {id:h.id, name:h.name, slug:h.destination, batch:'Katalog', stars:h.stars});
+}
+const batches = [];
+for (const file of await list(dir + 'batches')) {
+  const batch = await json(dir + 'batches/' + file);
+  assert.equal(file, batch.batch + '.json');
+  batches.push(batch.batch);
+  for (const page of batch.pages) {
+    const area = areas.get(page.slug);
+    assert(area && !page.error && page.offset === area.cursor, 'Check offset or error for ' + page.slug);
+    assert.equal(page.received, page.rows.length, 'Unaccounted records in ' + page.slug);
+    area.scanned += page.received;
+    area.cursor = page.received < page.limit ? null : page.offset + page.limit;
+    for (const [id,name,city,stars,complete,country] of page.rows) {
+      assert(/^lp[a-z0-9]+$/.test(id) && name);
+      const previous = rows.get(id);
+      if (previous) {
+        if (previous.slug !== area.slug) previous.conflict = true;
+        continue;
+      }
+      rows.set(id,{id,name,city,stars,complete,country,slug:area.slug,batch:batch.batch});
+    }
+  }
+}
+for (const [id,d] of Object.entries(decisions)) {
+  assert(rows.has(id) && ['inceleme','bekle','ele'].includes(d.state) && d.reason?.trim(), 'Invalid decision ' + id);
+}
+
+const md = value => String(value).replace(/[|\r\n<>[\]]/g,' ').trim();
+const tasks = [];
+const summaries = [];
+let target = 0, total = 0, remaining = 0;
+const group = new Map();
+for (const item of rows.values()) {
+  const area = areas.get(item.slug);
+  assert(area, 'Missing plan for ' + item.slug);
+  const h = catalog.get(item.id);
+  const decision = decisions[item.id];
+  const key = item.slug + ':' + item.name.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  const duplicate = group.has(key);
+  group.set(key, item.id);
+  if (h) {
+    item.langs = languages.filter(l => h.descriptions?.[l]?.trim().length >= 60).length;
+    item.state = eligibleHotel(h) ? 'Katalog' : h.deletedAt ? 'Kaldırıldı' : 'Yeniden incele';
+    item.reason = h.reviewedAt || '—';
+  } else {
+    const invalid = !item.complete || item.country?.toUpperCase() !== area.country ||
+      (area.city && item.city.toLowerCase() !== area.city.toLowerCase());
+    const hold = item.conflict ? 'Bölge çakışması' : invalid ? 'Konum, görsel veya adres kontrolü' :
+      duplicate ? 'Benzer ad kontrolü' : '';
+    item.state = decision?.state === 'ele' ? 'Elendi' : hold || decision?.state === 'bekle' ? 'Bekliyor' :
+      decision?.state === 'inceleme' ? 'İncelemede' : 'Aday';
+    item.reason = hold || decision?.reason || '—';
+  }
+  area.items.push(item);
+}
+for (const area of areas.values()) {
+  const {items,slug} = area;
+  const ready = items.filter(r => r.state === 'Katalog').length;
+  const active = items.filter(r => ['İncelemede','Yeniden incele'].includes(r.state));
+  const slots = Math.max(0,area.target-ready);
+  const picks = items.filter(r => r.state === 'Aday').sort((a,b) => b.stars-a.stars)
+    .slice(0,Math.max(0,slots-active.length));
+  for (const r of picks) r.state = 'Sırada';
+  tasks.push(...active,...picks);
+  const listed = destinations.some(d => d.slug === slug && languages.every(l => d.names[l]));
+  const next = area.cursor === null ? 'Son' : area.cursor > 5000 ? 'API sınırı' : area.cursor;
+  summaries.push([slug,area.target,ready,slots,active.length+picks.length,items.filter(r=>r.state==='Bekliyor').length,area.scanned,next,listed && ready>=3 ? 'Hazır' : listed ? '3 profil gerekli' : 'Tanım gerekli']);
+  total += ready;
+  remaining += slots;
+  target += area.target;
+}
+const table = (heads, lines) => [
+  '| '+heads.join(' | ')+' |',
+  '| '+heads.map(()=> '---').join(' | ')+' |',
+  ...lines.map(line => '| '+line.map(md).join(' | ')+' |')
+].join('\n');
+const output = [
+  '# VoyHaven · Otel SEO takibi',
+  '**' + total + ' / ' + target + ' katalogda** · ' + remaining + ' eksik · ' + total*languages.length + ' uygun dil sayfası · ' + rows.size + ' farklı tesis kimliği',
+  'Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.',
+  'İşlenen partiler — ' + batches.join(', ') + ' · [Çalışma yöntemi](../../docs/hotel-inventory.md)',
+  '## Sıradaki inceleme grubu',
+  table(['Bölge','Kimlik','Otel','Durum'],tasks.slice(0,5).map(r=>[r.slug,r.id,r.name,r.state])),
+  '## İlk etap',
+  table(['Bölge','Hedef','Katalog','Kalan','İş listesi','Bekleyen','Okunan','Sonraki offset','Şehir sayfası'],summaries),
+  '## Otel kayıtları',
+  'Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağıda yer alır. Yıldız bilgisi sağlayıcıdan gelir ve seçimde yalnızca öncelik verir.',
+];
+const order = ['Katalog','İncelemede','Yeniden incele','Sırada','Aday','Bekliyor','Elendi','Kaldırıldı'];
+for (const {items,slug} of areas.values()) {
+  items.sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state)||b.stars-a.stars);
+  output.push('### '+slug, table(['Kimlik','Otel','★','Durum','Dil','Parti','Not veya son inceleme'],
+    items.map(r=>[r.id,r.name,r.stars||'—',r.state==='Aday'?'Yedek':r.state,r.langs??'—',r.batch,r.reason])));
+}
+const report = output.join('\n\n')+'\n';
+const path = dir+'README.md';
+if (process.argv.includes('--check')) {
+  assert(report === await readFile(path,'utf8'), 'Run node scripts/hotel-progress.mjs to update the hotel progress report');
+} else await writeFile(path,report);
+console.log({total, target, remaining, unique:rows.size, queue:tasks.length});

@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "antalya",
+    "city": "Antalya",
+    "country": "TR",
+    "target": 50
+  },
+  {
+    "slug": "istanbul",
+    "city": "Istanbul",
+    "country": "TR",
+    "target": 50
+  },
+  {
+    "slug": "dubai",
+    "city": "Dubai",
+    "country": "AE",
+    "target": 50
+  },
+  {
+    "slug": "paris",
+    "city": "Paris",
+    "country": "FR",
+    "target": 40
+  },
+  {
+    "slug": "london",
+    "city": "London",
+    "country": "GB",
+    "target": 40
+  },
+  {
+    "slug": "phuket",
+    "city": "Phuket",
+    "country": "TH",
+    "target": 40
+  },
+  {
+    "slug": "maldives",
+    "city": "",
+    "country": "MV",
+    "target": 30
+  },
+  {
+    "slug": "rome",
+    "city": "Rome",
+    "country": "IT",
+    "target": 30
+  },
+  {
+    "slug": "barcelona",
+    "city": "Barcelona",
+    "country": "ES",
+    "target": 30
+  },
+  {
+    "slug": "new-york",
+    "city": "New York",
+    "country": "US",
+    "target": 40
+  }
+]

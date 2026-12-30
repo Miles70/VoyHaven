@@ -1,0 +1,39 @@
+{
+  "id": "lp43969",
+  "name": "Delphin Diva Premiere Hotel - All Inclusive",
+  "address": "Kemeragzi Mevkii Lara",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/ex_6d2daaac_z.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Kemerağzı, Lara · Facilities at Delphin Diva Premiere Hotel - All Inclusive include water slides, private beach, outdoor pool, tennis court, and balcony. Check beach access and pool opening dates for your stay.",
+    "de": "Antalya / Kemerağzı, Lara · Zur Ausstattung von Delphin Diva Premiere Hotel - All Inclusive gehören unter anderem Wasserrutschen, Privatstrand, Außenpool, Tennisplatz und Balkon. Prüfe Strandzugang und Poolöffnungszeiten für deine Reisedaten.",
+    "fr": "Antalya / Kemerağzı, Lara · Parmi les prestations de Delphin Diva Premiere Hotel - All Inclusive figurent les options suivantes — toboggans aquatiques, plage privée, piscine extérieure, court de tennis et balcon. Vérifiez les conditions d’accès à la plage et les dates d’ouverture des piscines.",
+    "ru": "Анталья / Kemerağzı, Lara · В числе удобств отеля Delphin Diva Premiere Hotel - All Inclusive — водные горки, частный пляж, открытый бассейн, теннисный корт и балкон. Уточните условия доступа к пляжу и даты работы бассейнов.",
+    "es": "Antalya / Kemerağzı, Lara · En Delphin Diva Premiere Hotel - All Inclusive encontrarás opciones como toboganes de agua, playa privada, piscina exterior, pista de tenis y balcón. Consulta el acceso a la playa y las fechas de apertura de las piscinas.",
+    "ar": "أنطاليا / Kemerağzı, Lara · تشمل مرافق وخدمات Delphin Diva Premiere Hotel - All Inclusive ما يلي — منزلقات مائية وشاطئ خاص ومسبح خارجي وملعب تنس وشرفة. تحقق من شروط دخول الشاطئ ومواعيد فتح المسابح خلال إقامتك.",
+    "tr": "Antalya / Kemerağzı, Lara · Delphin Diva Premiere Hotel - All Inclusive bünyesinde su kaydırakları, özel plaj, açık havuz, tenis kortu ve balkon bulunuyor. Plaj erişimini ve havuzların açık olduğu tarihleri seçtiğin konaklama dönemi için kontrol et.",
+    "pt": "Antalya / Kemerağzı, Lara · Em Delphin Diva Premiere Hotel - All Inclusive você encontra opções como toboáguas, praia privativa, piscina externa, quadra de tênis e varanda. Confira o acesso à praia e as datas de funcionamento das piscinas.",
+    "it": "Antalya / Kemerağzı, Lara · Tra i servizi di Delphin Diva Premiere Hotel - All Inclusive figurano scivoli d’acqua, spiaggia privata, piscina all’aperto, campo da tennis e balcone. Verifica le condizioni di accesso alla spiaggia e le date di apertura delle piscine.",
+    "zh": "安塔利亚 / Kemerağzı, Lara · Delphin Diva Premiere Hotel - All Inclusive 的设施和服务包括水滑梯、私人海滩、室外泳池、网球场和阳台。 预订前请根据出行日期核实海滩使用条件和泳池开放时间，部分设施可能仅在特定季节开放。",
+    "nl": "Antalya / Kemerağzı, Lara · Bij Delphin Diva Premiere Hotel - All Inclusive vind je onder meer waterglijbanen, privéstrand, buitenzwembad, tennisbaan en balkon. Controleer de toegang tot het strand en de openingsperiode van de zwembaden.",
+    "nb": "Antalya / Kemerağzı, Lara · På Delphin Diva Premiere Hotel - All Inclusive finner du blant annet vannsklier, privat strand, utendørsbasseng, tennisbane og balkong. Sjekk strandtilgang og når bassengene er åpne under oppholdet.",
+    "sv": "Antalya / Kemerağzı, Lara · På Delphin Diva Premiere Hotel - All Inclusive finns bland annat vattenrutschkanor, privat strand, utomhuspool, tennisbana och balkong. Kontrollera tillgång till stranden och när poolerna är öppna.",
+    "da": "Antalya / Kemerağzı, Lara · På Delphin Diva Premiere Hotel - All Inclusive finder du blandt andet vandrutsjebaner, privat strand, udendørs pool, tennisbane og altan. Tjek adgang til stranden og poolenes åbningstider under opholdet.",
+    "fi": "Antalya / Kemerağzı, Lara · Majoituspaikan Delphin Diva Premiere Hotel - All Inclusive palveluihin ja varusteluun kuuluvat muun muassa vesiliukumäet, oma ranta, ulkoallas, tenniskenttä ja parveke. Tarkista rannan käyttöehdot ja uima-altaiden aukioloajat matkan ajalle.",
+    "ja": "アンタルヤ / Kemerağzı, Lara · Delphin Diva Premiere Hotel - All Inclusive ではウォータースライダー、プライベートビーチ、屋外プール、テニスコート、バルコニーなどを利用できます。 旅行日程に合わせてビーチの利用条件とプールの営業期間をご確認ください。",
+    "ko": "안탈리아 / Kemerağzı, Lara · Delphin Diva Premiere Hotel - All Inclusive의 주요 시설과 서비스에는 워터슬라이드, 전용 해변, 야외 수영장, 테니스장 및 발코니 등이 있습니다. 숙박 날짜에 맞춰 해변 이용 조건과 수영장 운영 기간을 확인하세요.",
+    "pl": "Antalya / Kemerağzı, Lara · Wśród udogodnień w Delphin Diva Premiere Hotel - All Inclusive są między innymi zjeżdżalnie wodne, prywatna plaża, basen odkryty, kort tenisowy i balkon. Sprawdź warunki dostępu do plaży i terminy otwarcia basenów."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:10:56.596Z",
+    "description": "Delphin Diva is a luxury all-inclusive resort in Antalya, featuring 230 metres of private beach and an outdoor pool with water slides. The spacious rooms Delphin Diva Premiere all feature private balconies, and every room has a seating area with satellite TV. All rooms have an en suite bathroom and a hairdryer. The hotel has tennis courts and basketball courts, a bowling alley and a high-tech games room. The Diva Premiere has a health and beauty salon, and an entertainment club for children.",
+    "descriptionHash": "014e08819458490e5dbf8e83f69e2eb59cbf0824b8d9f25c16e711016ee44501",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

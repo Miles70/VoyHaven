@@ -37,3 +37,7 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 
 - Her değişiklikte gönderilen commit için GitHub Actions Build Validation sonucunu ve dağıtım durumunu ayrı izle. Güvenlik denetimi dahil tüm zorunlu adımlar bitmeden kullanıcıya tüm kontrollerin geçtiğini söyleme.
 - Bir kontrol başarısız olduğunda ilk hatayı incele, kullanıcıyı bekletmeden etkiyi ve belirsizlikleri bildir. Kontrolleri kapatma veya önem eşiğini düşürme. Düzeltmeden sonra son commit üzerinde tekrar doğrula.
+
+## Günlük katalog önceliği
+
+Daily hotel inventory aktifken elle ikinci bir otel grubu başlatma. Önce son çalışma, günlük kayıt ve bekleyen nedenleri incele. Günlük üst sınır 20 adaydır. Kullanıcı onaylamadan artırma. Planlı işin kapsamı ve duraklatma yöntemi docs/hotel-inventory.md içindedir.

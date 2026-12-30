@@ -1,0 +1,39 @@
+{
+  "id": "lp8d36a",
+  "name": "Melas Lara Hotel - All Inclusive",
+  "address": "Kemerağzı Mahallesi, Tesisler Cad. No: 402, Aksu",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/ex_21ea1570_z.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Kemerağzı, Aksu · Facilities at Melas Lara Hotel - All Inclusive include water slides, private beach, indoor pool, outdoor pool, and sauna. Check beach access and pool opening dates for your stay.",
+    "de": "Antalya / Kemerağzı, Aksu · Zur Ausstattung von Melas Lara Hotel - All Inclusive gehören unter anderem Wasserrutschen, Privatstrand, Hallenbad, Außenpool und Sauna. Prüfe Strandzugang und Poolöffnungszeiten für deine Reisedaten.",
+    "fr": "Antalya / Kemerağzı, Aksu · Parmi les prestations de Melas Lara Hotel - All Inclusive figurent les options suivantes — toboggans aquatiques, plage privée, piscine intérieure, piscine extérieure et sauna. Vérifiez les conditions d’accès à la plage et les dates d’ouverture des piscines.",
+    "ru": "Анталья / Kemerağzı, Aksu · В числе удобств отеля Melas Lara Hotel - All Inclusive — водные горки, частный пляж, крытый бассейн, открытый бассейн и сауна. Уточните условия доступа к пляжу и даты работы бассейнов.",
+    "es": "Antalya / Kemerağzı, Aksu · En Melas Lara Hotel - All Inclusive encontrarás opciones como toboganes de agua, playa privada, piscina cubierta, piscina exterior y sauna. Consulta el acceso a la playa y las fechas de apertura de las piscinas.",
+    "ar": "أنطاليا / Kemerağzı, Aksu · تشمل مرافق وخدمات Melas Lara Hotel - All Inclusive ما يلي — منزلقات مائية وشاطئ خاص ومسبح داخلي ومسبح خارجي وساونا. تحقق من شروط دخول الشاطئ ومواعيد فتح المسابح خلال إقامتك.",
+    "tr": "Antalya / Kemerağzı, Aksu · Melas Lara Hotel - All Inclusive bünyesinde su kaydırakları, özel plaj, kapalı havuz, açık havuz ve sauna bulunuyor. Plaj erişimini ve havuzların açık olduğu tarihleri seçtiğin konaklama dönemi için kontrol et.",
+    "pt": "Antalya / Kemerağzı, Aksu · Em Melas Lara Hotel - All Inclusive você encontra opções como toboáguas, praia privativa, piscina coberta, piscina externa e sauna. Confira o acesso à praia e as datas de funcionamento das piscinas.",
+    "it": "Antalya / Kemerağzı, Aksu · Tra i servizi di Melas Lara Hotel - All Inclusive figurano scivoli d’acqua, spiaggia privata, piscina coperta, piscina all’aperto e sauna. Verifica le condizioni di accesso alla spiaggia e le date di apertura delle piscine.",
+    "zh": "安塔利亚 / Kemerağzı, Aksu · Melas Lara Hotel - All Inclusive 的设施和服务包括水滑梯、私人海滩、室内泳池、室外泳池和桑拿。 预订前请根据出行日期核实海滩使用条件和泳池开放时间，部分设施可能仅在特定季节开放。",
+    "nl": "Antalya / Kemerağzı, Aksu · Bij Melas Lara Hotel - All Inclusive vind je onder meer waterglijbanen, privéstrand, binnenzwembad, buitenzwembad en sauna. Controleer de toegang tot het strand en de openingsperiode van de zwembaden.",
+    "nb": "Antalya / Kemerağzı, Aksu · På Melas Lara Hotel - All Inclusive finner du blant annet vannsklier, privat strand, innendørsbasseng, utendørsbasseng og badstue. Sjekk strandtilgang og når bassengene er åpne under oppholdet.",
+    "sv": "Antalya / Kemerağzı, Aksu · På Melas Lara Hotel - All Inclusive finns bland annat vattenrutschkanor, privat strand, inomhuspool, utomhuspool och bastu. Kontrollera tillgång till stranden och när poolerna är öppna.",
+    "da": "Antalya / Kemerağzı, Aksu · På Melas Lara Hotel - All Inclusive finder du blandt andet vandrutsjebaner, privat strand, indendørs pool, udendørs pool og sauna. Tjek adgang til stranden og poolenes åbningstider under opholdet.",
+    "fi": "Antalya / Kemerağzı, Aksu · Majoituspaikan Melas Lara Hotel - All Inclusive palveluihin ja varusteluun kuuluvat muun muassa vesiliukumäet, oma ranta, sisäallas, ulkoallas ja sauna. Tarkista rannan käyttöehdot ja uima-altaiden aukioloajat matkan ajalle.",
+    "ja": "アンタルヤ / Kemerağzı, Aksu · Melas Lara Hotel - All Inclusive ではウォータースライダー、プライベートビーチ、屋内プール、屋外プール、サウナなどを利用できます。 旅行日程に合わせてビーチの利用条件とプールの営業期間をご確認ください。",
+    "ko": "안탈리아 / Kemerağzı, Aksu · Melas Lara Hotel - All Inclusive의 주요 시설과 서비스에는 워터슬라이드, 전용 해변, 실내 수영장, 야외 수영장 및 사우나 등이 있습니다. 숙박 날짜에 맞춰 해변 이용 조건과 수영장 운영 기간을 확인하세요.",
+    "pl": "Antalya / Kemerağzı, Aksu · Wśród udogodnień w Melas Lara Hotel - All Inclusive są między innymi zjeżdżalnie wodne, prywatna plaża, basen kryty, basen odkryty i sauna. Sprawdź warunki dostępu do plaży i terminy otwarcia basenów."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:10:51.526Z",
+    "description": "Indulge in massages at the on-site spa and unwind on the private beach. Enjoy the indoor pool and nightclub for added entertainment. The hotel offers a garden, an outdoor pool with water slides, and an indoor pool. You can work out at the gym, or get a relaxation at the sauna. You can also have massage treatments, while the little ones can have fun in the children’s playground.",
+    "descriptionHash": "2bf89f45f9036645437c7ef448d9e38d3c2900850c7fa1a5eeb2458ffae8ba42",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

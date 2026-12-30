@@ -1,0 +1,39 @@
+{
+  "id": "lp6557ee49",
+  "name": "Isnova Hotel Airport",
+  "address": "Beylik Sokak isnova hotel",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/543473028.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Beylik Sokak · Facilities at Isnova Hotel Airport include air conditioning, restaurant, private parking, Wi-Fi, and 24-hour reception. For a late arrival, check reception hours and transport options in advance.",
+    "de": "Antalya / Beylik Sokak · Zur Ausstattung von Isnova Hotel Airport gehören unter anderem Klimaanlage, Restaurant, Privatparkplatz, WLAN und 24-Stunden-Rezeption. Prüfe bei später Anreise die Öffnungszeiten der Rezeption und die Anfahrt.",
+    "fr": "Antalya / Beylik Sokak · Parmi les prestations de Isnova Hotel Airport figurent les options suivantes — climatisation, restaurant, parking privé, Wi-Fi et réception 24 h/24. En cas d’arrivée tardive, vérifiez les horaires de la réception et les transports.",
+    "ru": "Анталья / Beylik Sokak · В числе удобств отеля Isnova Hotel Airport — кондиционер, ресторан, частная парковка, Wi-Fi и круглосуточная стойка регистрации. При позднем заезде уточните часы работы стойки регистрации и варианты проезда.",
+    "es": "Antalya / Beylik Sokak · En Isnova Hotel Airport encontrarás opciones como aire acondicionado, restaurante, aparcamiento privado, wifi y recepción 24 horas. Si llegas tarde, consulta el horario de recepción y las opciones de transporte.",
+    "ar": "أنطاليا / Beylik Sokak · تشمل مرافق وخدمات Isnova Hotel Airport ما يلي — تكييف ومطعم وموقف خاص وواي فاي واستقبال على مدار الساعة. عند الوصول المتأخر تحقق من ساعات الاستقبال وخيارات النقل مسبقًا.",
+    "tr": "Antalya / Beylik Sokak · Isnova Hotel Airport bünyesinde klima, restoran, özel otopark, Wi-Fi ve 24 saat açık resepsiyon bulunuyor. Geç giriş yapacaksan resepsiyon saatlerini ve ulaşım seçeneklerini önceden kontrol et.",
+    "pt": "Antalya / Beylik Sokak · Em Isnova Hotel Airport você encontra opções como ar-condicionado, restaurante, estacionamento privativo, Wi-Fi e recepção 24 horas. Se chegar tarde, confira os horários da recepção e as opções de transporte.",
+    "it": "Antalya / Beylik Sokak · Tra i servizi di Isnova Hotel Airport figurano aria condizionata, ristorante, parcheggio privato, Wi-Fi e reception 24 ore su 24. Se arrivi tardi, verifica gli orari della reception e i collegamenti.",
+    "zh": "安塔利亚 / Beylik Sokak · Isnova Hotel Airport 的设施和服务包括空调、餐厅、私人停车场、无线网络和24小时前台。 如计划较晚抵达，请提前确认前台服务时间以及前往酒店的交通方式。",
+    "nl": "Antalya / Beylik Sokak · Bij Isnova Hotel Airport vind je onder meer airconditioning, restaurant, privéparkeerplaats, wifi en 24-uursreceptie. Controleer bij late aankomst de openingstijden van de receptie en het vervoer.",
+    "nb": "Antalya / Beylik Sokak · På Isnova Hotel Airport finner du blant annet klimaanlegg, restaurant, privat parkering, Wi-Fi og døgnåpen resepsjon. Ved sen ankomst bør du sjekke åpningstidene i resepsjonen og transportmulighetene.",
+    "sv": "Antalya / Beylik Sokak · På Isnova Hotel Airport finns bland annat luftkonditionering, restaurang, privat parkering, wifi och dygnet runt-öppen reception. Kontrollera receptionens öppettider och transportalternativen vid sen ankomst.",
+    "da": "Antalya / Beylik Sokak · På Isnova Hotel Airport finder du blandt andet aircondition, restaurant, privat parkering, wi-fi og døgnåben reception. Ved sen ankomst bør du tjekke receptionens åbningstider og transportmulighederne.",
+    "fi": "Antalya / Beylik Sokak · Majoituspaikan Isnova Hotel Airport palveluihin ja varusteluun kuuluvat muun muassa ilmastointi, ravintola, yksityinen pysäköinti, Wi-Fi ja ympäri vuorokauden avoinna oleva vastaanotto. Jos saavut myöhään, tarkista vastaanoton aukioloajat ja kulkuyhteydet.",
+    "ja": "アンタルヤ / Beylik Sokak · Isnova Hotel Airport ではエアコン、レストラン、専用駐車場、Wi-Fi、24時間対応のフロントなどを利用できます。 夜遅く到着する場合はフロントの営業時間と交通手段を事前にご確認ください。",
+    "ko": "안탈리아 / Beylik Sokak · Isnova Hotel Airport의 주요 시설과 서비스에는 에어컨, 레스토랑, 전용 주차장, 와이파이 및 24시간 프런트 데스크 등이 있습니다. 늦게 도착한다면 프런트 운영 시간과 교통편을 미리 확인하세요.",
+    "pl": "Antalya / Beylik Sokak · Wśród udogodnień w Isnova Hotel Airport są między innymi klimatyzacja, restauracja, prywatny parking, Wi-Fi i całodobowa recepcja. Przy późnym przyjeździe sprawdź godziny pracy recepcji i dostępne środki transportu."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:11:06.662Z",
+    "description": "Luxurious Accommodation Isnova Hotel, located just 8.5 km from Hadrian's Gate, offers a 4-star experience with air-conditioned rooms, a minibar, and a flat-screen TV. Guests can enjoy a comfortable stay with amenities like a safety deposit box and free WiFi. Convenient Facilities With a restaurant, bar, and free private parking, guests at Isnova Hotel can indulge in delicious meals, unwind with a drink, and have peace of mind with secure parking. The 24-hour front desk ensures all needs are met promptly. Nearby Attractions Explore Antalya's popular landmarks as Old City Marina and Antalya Museum are within a short distance. For travelers, the hotel's proximity to Antalya Airport, just 3 km away, makes it a convenient choice. Book your stay at Isnova Hotel now for a memorable experience in Antalya.",
+    "descriptionHash": "e498c4644a075391affbc171cfe9a3575390243a908269131c91fb99b1cb5169",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

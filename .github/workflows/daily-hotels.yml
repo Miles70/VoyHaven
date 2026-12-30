@@ -1,0 +1,79 @@
+name: Daily hotel inventory
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily-hotel-inventory
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/master' && vars.PAUSE_HOTEL_SEO != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      changed: ${{ steps.batch.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: batch
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" -eq 1 || { echo "Use a fresh dispatch against current master"; exit 1; }
+          node scripts/daily-hotel-input.mjs --check
+          node scripts/daily-hotel-batch.mjs --check
+          node scripts/hotel-progress.mjs
+          git add -- seo/hotels seo/inventory
+          if ! git diff --cached --quiet; then
+            git diff --cached --binary > hotels.patch
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.batch.outputs.changed == 'true'
+        with:
+          name: hotel-data
+          path: hotels.patch
+          retention-days: 3
+          if-no-files-found: error
+
+  validate:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    uses: ./.github/workflows/ci.yml
+    with:
+      daily_hotels: true
+
+  publish:
+    needs: validate
+    if: success() && github.ref == 'refs/heads/master' && vars.PAUSE_HOTEL_SEO != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hotel-data
+          path: ${{ runner.temp }}/daily
+      - name: Commit only the tested catalog data
+        run: |
+          git apply --index "$RUNNER_TEMP/daily/hotels.patch"
+          if git diff --cached --name-only | grep -Ev '^seo/(hotels/lp[a-z0-9]+\.json|inventory/(README\.md|decisions\.json|daily/[0-9-]+\.json))$'; then exit 1; fi
+          test -z "$(git diff --cached --diff-filter=D --name-only)"
+          test -z "$(git diff --cached --diff-filter=M --name-only -- seo/hotels)"
+          test "$(git diff --cached --name-only -- seo/hotels | wc -l)" -le 20
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish verified daily hotel inventory and checkpoint'
+          git push origin HEAD:master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify deployed HTML and sitemap
+        run: node scripts/check-daily-hotels.mjs

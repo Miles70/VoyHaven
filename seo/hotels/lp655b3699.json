@@ -1,0 +1,39 @@
+{
+  "id": "lp655b3699",
+  "name": "Adonis Hotel",
+  "address": "Eski Lara Yolu Uzeri Muratpasa",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/81811585.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Eski Lara Yolu · Facilities at Adonis Hotel include indoor pool, balcony, and restaurant. Compare views and in-room amenities for the room type you select.",
+    "de": "Antalya / Eski Lara Yolu · Zur Ausstattung von Adonis Hotel gehören unter anderem Hallenbad, Balkon und Restaurant. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Antalya / Eski Lara Yolu · Parmi les prestations de Adonis Hotel figurent les options suivantes — piscine intérieure, balcon et restaurant. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Анталья / Eski Lara Yolu · В числе удобств отеля Adonis Hotel — крытый бассейн, балкон и ресторан. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Antalya / Eski Lara Yolu · En Adonis Hotel encontrarás opciones como piscina cubierta, balcón y restaurante. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "أنطاليا / Eski Lara Yolu · تشمل مرافق وخدمات Adonis Hotel ما يلي — مسبح داخلي وشرفة ومطعم. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Antalya / Eski Lara Yolu · Adonis Hotel bünyesinde kapalı havuz, balkon ve restoran bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Antalya / Eski Lara Yolu · Em Adonis Hotel você encontra opções como piscina coberta, varanda e restaurante. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Antalya / Eski Lara Yolu · Tra i servizi di Adonis Hotel figurano piscina coperta, balcone e ristorante. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "安塔利亚 / Eski Lara Yolu · Adonis Hotel 的设施和服务包括室内泳池、阳台和餐厅。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Antalya / Eski Lara Yolu · Bij Adonis Hotel vind je onder meer binnenzwembad, balkon en restaurant. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Antalya / Eski Lara Yolu · På Adonis Hotel finner du blant annet innendørsbasseng, balkong og restaurant. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Antalya / Eski Lara Yolu · På Adonis Hotel finns bland annat inomhuspool, balkong och restaurang. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Antalya / Eski Lara Yolu · På Adonis Hotel finder du blandt andet indendørs pool, altan og restaurant. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Antalya / Eski Lara Yolu · Majoituspaikan Adonis Hotel palveluihin ja varusteluun kuuluvat muun muassa sisäallas, parveke ja ravintola. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "アンタルヤ / Eski Lara Yolu · Adonis Hotel では屋内プール、バルコニー、レストランなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "안탈리아 / Eski Lara Yolu · Adonis Hotel의 주요 시설과 서비스에는 실내 수영장, 발코니 및 레스토랑 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Antalya / Eski Lara Yolu · Wśród udogodnień w Adonis Hotel są między innymi basen kryty, balkon i restauracja. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:11:09.197Z",
+    "description": "Luxurious Accommodations Experience a stay like no other at the Adonis Hotel in Antalya. Each room features a private balcony, framed artwork, and modern amenities for your comfort and convenience. Dining Excellence Indulge in a culinary journey at our restaurant offering a blend of Turkish and International cuisine. Enjoy your meals indoors or outdoors while taking in stunning views of the Mediterranean Sea. Exciting Leisure Options From the outdoor swimming pool with waterslides to the private swimming platform on the cliffs, there's no shortage of entertainment at Adonis Hotel. Unwind in the indoor pool or challenge friends to a game of darts or billiards in the games room. Book now for an unforgettable getaway at the Adonis Hotel, where luxury meets relaxation and adventure.",
+    "descriptionHash": "5b1c9f8cdd96debb236fb5cf6461d802b6d94a9dca2596697b4684e213aa6186",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

@@ -1,0 +1,39 @@
+{
+  "id": "lp8bc2f",
+  "name": "Wind of Lara Hotel and SPA",
+  "address": "Kemeragzi Mah. Meydan Bulvari, Sk. No:8 Lara",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/ex_c5308344_z.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Kemerağzı, Lara · Facilities at Wind of Lara Hotel and SPA include water park, private beach, balcony, restaurant, and room service. Compare views and in-room amenities for the room type you select.",
+    "de": "Antalya / Kemerağzı, Lara · Zur Ausstattung von Wind of Lara Hotel and SPA gehören unter anderem Wasserpark, Privatstrand, Balkon, Restaurant und Zimmerservice. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Antalya / Kemerağzı, Lara · Parmi les prestations de Wind of Lara Hotel and SPA figurent les options suivantes — parc aquatique, plage privée, balcon, restaurant et service en chambre. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Анталья / Kemerağzı, Lara · В числе удобств отеля Wind of Lara Hotel and SPA — аквапарк, частный пляж, балкон, ресторан и обслуживание номеров. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Antalya / Kemerağzı, Lara · En Wind of Lara Hotel and SPA encontrarás opciones como parque acuático, playa privada, balcón, restaurante y servicio de habitaciones. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "أنطاليا / Kemerağzı, Lara · تشمل مرافق وخدمات Wind of Lara Hotel and SPA ما يلي — منتزه مائي وشاطئ خاص وشرفة ومطعم وخدمة الغرف. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Antalya / Kemerağzı, Lara · Wind of Lara Hotel and SPA bünyesinde su parkı, özel plaj, balkon, restoran ve oda servisi bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Antalya / Kemerağzı, Lara · Em Wind of Lara Hotel and SPA você encontra opções como parque aquático, praia privativa, varanda, restaurante e serviço de quarto. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Antalya / Kemerağzı, Lara · Tra i servizi di Wind of Lara Hotel and SPA figurano parco acquatico, spiaggia privata, balcone, ristorante e servizio in camera. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "安塔利亚 / Kemerağzı, Lara · Wind of Lara Hotel and SPA 的设施和服务包括水上乐园、私人海滩、阳台、餐厅和客房送餐服务。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Antalya / Kemerağzı, Lara · Bij Wind of Lara Hotel and SPA vind je onder meer waterpark, privéstrand, balkon, restaurant en roomservice. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Antalya / Kemerağzı, Lara · På Wind of Lara Hotel and SPA finner du blant annet badeland, privat strand, balkong, restaurant og romservice. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Antalya / Kemerağzı, Lara · På Wind of Lara Hotel and SPA finns bland annat vattenpark, privat strand, balkong, restaurang och rumsservice. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Antalya / Kemerağzı, Lara · På Wind of Lara Hotel and SPA finder du blandt andet vandland, privat strand, altan, restaurant og roomservice. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Antalya / Kemerağzı, Lara · Majoituspaikan Wind of Lara Hotel and SPA palveluihin ja varusteluun kuuluvat muun muassa vesipuisto, oma ranta, parveke, ravintola ja huonepalvelu. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "アンタルヤ / Kemerağzı, Lara · Wind of Lara Hotel and SPA ではウォーターパーク、プライベートビーチ、バルコニー、レストラン、ルームサービスなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "안탈리아 / Kemerağzı, Lara · Wind of Lara Hotel and SPA의 주요 시설과 서비스에는 워터파크, 전용 해변, 발코니, 레스토랑 및 룸서비스 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Antalya / Kemerağzı, Lara · Wśród udogodnień w Wind of Lara Hotel and SPA są między innymi park wodny, prywatna plaża, balkon, restauracja i obsługa pokojowa. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:10:31.298Z",
+    "description": "Pamper yourself with massages and relax at the private beach, then enjoy the nightclub and complimentary water park. Indulge in meals and beverages at 4 restaurants, with 24-hour room service and various bars for unwinding. Featuring a business center, concierge services, and spacious guestrooms with balconies. Close to Lara Beach and shopping centers. Experience luxury and convenience at Wind of Lara Hotel and SPA.",
+    "descriptionHash": "39ae0265e0be589fc14860de72787da2b92e7a7e50083b5b7286766b14f59ecd",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

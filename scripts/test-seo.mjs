@@ -11,6 +11,7 @@ import { appPolicy, searchKeys } from '../seo/app-policy.js';
 import handler from '../api/page.js';
 import { escapeHtml, safeJson } from '../seo/html.js';
 import { homeBookingCopy } from '../shared/home-booking-copy.js';
+const visibleText = text => text.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const hotels = await Promise.all((await readdir('seo/hotels')).filter(f => f.endsWith('.json')).map(async f => JSON.parse(await readFile(`seo/hotels/${f}`, 'utf8'))));
 const pages = buildPages(hotels);
 assert.ok(pages.length > 0 && pages.length % languages.length === 0);
@@ -57,7 +58,7 @@ for (const page of pages) {
   assert.ok(paths.has(match[1]), `Broken SEO link ${page.path} -> ${match[1]}`);
  }
  const withoutScripts = html.replace(/<script[\s\S]*?<\/script>/g, '');
- assert.ok(withoutScripts.includes(page.title) || page.title.includes('&'));
+ assert.ok(withoutScripts.includes(visibleText(page.title)));
  if (['hotels', 'flights'].includes(page.kind)) {
   for (const section of travelGuide(page.kind, page.lang).sections) assert.ok(withoutScripts.includes(section.text.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;')));
  }
@@ -72,7 +73,7 @@ for (const page of pages) {
    assert.ok(withoutScripts.includes(topic.body.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   }
  }
- if (page.kind === 'hotel') assert.ok(withoutScripts.includes(page.hotel.address));
+ if (page.kind === 'hotel') assert.ok(withoutScripts.includes(visibleText(page.hotel.address)));
  if (page.kind === 'route') assert.ok(withoutScripts.includes(page.route.from) && withoutScripts.includes(page.route.to));
 }
 assert.equal(await readFile('dist/google2fd19590f23b16c5.html', 'utf8'), await readFile('public/google2fd19590f23b16c5.html', 'utf8'));

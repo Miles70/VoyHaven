@@ -1,6 +1,11 @@
 name: Build Validation
 
 on:
+  workflow_call:
+    inputs:
+      daily_hotels:
+        type: boolean
+        default: false
   push:
     branches:
       - master
@@ -29,6 +34,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - uses: actions/download-artifact@v4
+        if: inputs.daily_hotels
+        with:
+          name: hotel-data
+          path: ${{ runner.temp }}/daily
+      - name: Apply the proposed inventory for validation
+        if: inputs.daily_hotels
+        run: git apply --index "$RUNNER_TEMP/daily/hotels.patch"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -53,7 +67,7 @@ jobs:
           VITE_REOWN_PROJECT_ID: "00000000000000000000000000000000"
 
       - name: Validate all SEO HTML and sitemap relationships
-        run: npm run test:languages && npm run test:localized-flows && npm run test:seo
+        run: node --test scripts/daily-hotels.test.mjs && npm run test:languages && npm run test:localized-flows && npm run test:seo
 
       - name: Test hotel UI
         run: npm run test:hotel-ui

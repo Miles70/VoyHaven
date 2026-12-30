@@ -1,0 +1,39 @@
+{
+  "id": "lp3a823",
+  "name": "IC Hotels Airport",
+  "address": "Guzelyurt Mevkii / Havaalani Yolu",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/56940792.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Güzelyurt · Facilities at IC Hotels Airport include indoor pool, Turkish bath, sauna, spa, and gym. Compare views and in-room amenities for the room type you select.",
+    "de": "Antalya / Güzelyurt · Zur Ausstattung von IC Hotels Airport gehören unter anderem Hallenbad, Hamam, Sauna, Spa und Fitnessraum. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Antalya / Güzelyurt · Parmi les prestations de IC Hotels Airport figurent les options suivantes — piscine intérieure, hammam, sauna, spa et salle de sport. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Анталья / Güzelyurt · В числе удобств отеля IC Hotels Airport — крытый бассейн, хаммам, сауна, спа и тренажёрный зал. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Antalya / Güzelyurt · En IC Hotels Airport encontrarás opciones como piscina cubierta, baño turco, sauna, spa y gimnasio. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "أنطاليا / Güzelyurt · تشمل مرافق وخدمات IC Hotels Airport ما يلي — مسبح داخلي وحمام تركي وساونا وسبا وصالة رياضية. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Antalya / Güzelyurt · IC Hotels Airport bünyesinde kapalı havuz, hamam, sauna, spa ve spor salonu bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Antalya / Güzelyurt · Em IC Hotels Airport você encontra opções como piscina coberta, banho turco, sauna, spa e academia. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Antalya / Güzelyurt · Tra i servizi di IC Hotels Airport figurano piscina coperta, bagno turco, sauna, spa e palestra. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "安塔利亚 / Güzelyurt · IC Hotels Airport 的设施和服务包括室内泳池、土耳其浴、桑拿、水疗中心和健身房。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Antalya / Güzelyurt · Bij IC Hotels Airport vind je onder meer binnenzwembad, hamam, sauna, spa en fitnessruimte. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Antalya / Güzelyurt · På IC Hotels Airport finner du blant annet innendørsbasseng, tyrkisk bad, badstue, spa og treningsrom. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Antalya / Güzelyurt · På IC Hotels Airport finns bland annat inomhuspool, hamam, bastu, spa och gym. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Antalya / Güzelyurt · På IC Hotels Airport finder du blandt andet indendørs pool, tyrkisk bad, sauna, spa og fitnessrum. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Antalya / Güzelyurt · Majoituspaikan IC Hotels Airport palveluihin ja varusteluun kuuluvat muun muassa sisäallas, turkkilainen sauna, sauna, kylpylä ja kuntosali. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "アンタルヤ / Güzelyurt · IC Hotels Airport では屋内プール、トルコ式風呂、サウナ、スパ、ジムなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "안탈리아 / Güzelyurt · IC Hotels Airport의 주요 시설과 서비스에는 실내 수영장, 터키식 목욕탕, 사우나, 스파 및 피트니스 센터 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Antalya / Güzelyurt · Wśród udogodnień w IC Hotels Airport są między innymi basen kryty, łaźnia turecka, sauna, spa i siłownia. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:11:01.577Z",
+    "description": "Luxurious Amenities and Services IC Hotels Airport provides a luxurious experience with its well-appointed rooms featuring wooden furniture, carpeted floors, and modern amenities like air conditioning, minibar, and satellite TV. Guests can indulge in local Turkish dishes and international cuisine at Bristol Restaurant, and unwind at The Last Call Bar with a selection of drinks and snacks. Relaxation and Recreation Guests can rejuvenate at the hotel's spa with skin and body care services, massages, a hammam, and sauna. The outdoor and indoor pools, fitness centre, and squash court offer ample opportunities for recreation and fitness. Convenient Location and Facilities Conveniently located just 800 meters from Antalya Airport, IC Hotels Airport also offers easy access to Antalya city centre and Lara Beach. With free WiFi, meeting rooms, and shuttle service to the airport, this hotel caters to both leisure and business travelers. Experience luxury and convenience at IC Hotels Airport - Book your stay now!",
+    "descriptionHash": "42b0423a26a48545bebf722fca281bc99f5971d3f88cb707affbaedc2d80acff",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

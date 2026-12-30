@@ -1,0 +1,39 @@
+{
+  "id": "lp31ae0",
+  "name": "Best Western Plus Khan Hotel",
+  "address": "Kazim Ozalp Cad. No: 55",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/620159098.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Kazım Özalp Caddesi · Facilities at Best Western Plus Khan Hotel include sauna, terrace, balcony, restaurant, and swimming pool. Compare views and in-room amenities for the room type you select.",
+    "de": "Antalya / Kazım Özalp Caddesi · Zur Ausstattung von Best Western Plus Khan Hotel gehören unter anderem Sauna, Terrasse, Balkon, Restaurant und Pool. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Antalya / Kazım Özalp Caddesi · Parmi les prestations de Best Western Plus Khan Hotel figurent les options suivantes — sauna, terrasse, balcon, restaurant et piscine. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Анталья / Kazım Özalp Caddesi · В числе удобств отеля Best Western Plus Khan Hotel — сауна, терраса, балкон, ресторан и бассейн. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Antalya / Kazım Özalp Caddesi · En Best Western Plus Khan Hotel encontrarás opciones como sauna, terraza, balcón, restaurante y piscina. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "أنطاليا / Kazım Özalp Caddesi · تشمل مرافق وخدمات Best Western Plus Khan Hotel ما يلي — ساونا وتراس وشرفة ومطعم ومسبح. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Antalya / Kazım Özalp Caddesi · Best Western Plus Khan Hotel bünyesinde sauna, teras, balkon, restoran ve yüzme havuzu bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Antalya / Kazım Özalp Caddesi · Em Best Western Plus Khan Hotel você encontra opções como sauna, terraço, varanda, restaurante e piscina. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Antalya / Kazım Özalp Caddesi · Tra i servizi di Best Western Plus Khan Hotel figurano sauna, terrazza, balcone, ristorante e piscina. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "安塔利亚 / Kazım Özalp Caddesi · Best Western Plus Khan Hotel 的设施和服务包括桑拿、露台、阳台、餐厅和游泳池。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Antalya / Kazım Özalp Caddesi · Bij Best Western Plus Khan Hotel vind je onder meer sauna, terras, balkon, restaurant en zwembad. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Antalya / Kazım Özalp Caddesi · På Best Western Plus Khan Hotel finner du blant annet badstue, terrasse, balkong, restaurant og basseng. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Antalya / Kazım Özalp Caddesi · På Best Western Plus Khan Hotel finns bland annat bastu, terrass, balkong, restaurang och pool. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Antalya / Kazım Özalp Caddesi · På Best Western Plus Khan Hotel finder du blandt andet sauna, terrasse, altan, restaurant og pool. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Antalya / Kazım Özalp Caddesi · Majoituspaikan Best Western Plus Khan Hotel palveluihin ja varusteluun kuuluvat muun muassa sauna, terassi, parveke, ravintola ja uima-allas. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "アンタルヤ / Kazım Özalp Caddesi · Best Western Plus Khan Hotel ではサウナ、テラス、バルコニー、レストラン、プールなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "안탈리아 / Kazım Özalp Caddesi · Best Western Plus Khan Hotel의 주요 시설과 서비스에는 사우나, 테라스, 발코니, 레스토랑 및 수영장 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Antalya / Kazım Özalp Caddesi · Wśród udogodnień w Best Western Plus Khan Hotel są między innymi sauna, taras, balkon, restauracja i basen. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:11:04.135Z",
+    "description": "Luxurious Accommodation with Stunning Views This 4-star resort in Antalya boasts a terrace swimming pool with breathtaking views of Kaleici and the sea. The spacious rooms, each with a balcony, offer panoramic views of the Mediterranean Sea, Kaleici, yacht marina, Bey Mountains, or the city. Enjoy complimentary tea all day and a fruit basket in your room. Delicious Dining Options Indulge in daily buffet breakfast and authentic Turkish dishes at Falez Restaurant. Aspendos Bar offers cocktails and light snacks with stunning views of Kaleici, the marina, and the sea. Relaxation and Wellness Amenities Unwind in the sauna, stay fit in the Silyon Centre with various fitness equipment, or pamper yourself with massage treatments. Antalya Airport is just a 10 km drive away, and the vibrant Kaleici area is within walking distance. Book your stay at Best Western Khan Hotel for a luxurious and relaxing experience.",
+    "descriptionHash": "f99e72f47fd65216abfd7ce8845da9601acd6e08d853eca160cc0a8dd84ca56d",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

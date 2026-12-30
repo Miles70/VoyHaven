@@ -1,0 +1,39 @@
+{
+  "id": "lp63eff",
+  "name": "Crystal Centro Pearl Collection",
+  "address": "Kundu Mevkii",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/ex_2eaf57eb_z.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Kundu · Facilities at Crystal Centro Pearl Collection include private beach, outdoor pool, spa, restaurant, and room service. Check beach access and pool opening dates for your stay.",
+    "de": "Antalya / Kundu · Zur Ausstattung von Crystal Centro Pearl Collection gehören unter anderem Privatstrand, Außenpool, Spa, Restaurant und Zimmerservice. Prüfe Strandzugang und Poolöffnungszeiten für deine Reisedaten.",
+    "fr": "Antalya / Kundu · Parmi les prestations de Crystal Centro Pearl Collection figurent les options suivantes — plage privée, piscine extérieure, spa, restaurant et service en chambre. Vérifiez les conditions d’accès à la plage et les dates d’ouverture des piscines.",
+    "ru": "Анталья / Kundu · В числе удобств отеля Crystal Centro Pearl Collection — частный пляж, открытый бассейн, спа, ресторан и обслуживание номеров. Уточните условия доступа к пляжу и даты работы бассейнов.",
+    "es": "Antalya / Kundu · En Crystal Centro Pearl Collection encontrarás opciones como playa privada, piscina exterior, spa, restaurante y servicio de habitaciones. Consulta el acceso a la playa y las fechas de apertura de las piscinas.",
+    "ar": "أنطاليا / Kundu · تشمل مرافق وخدمات Crystal Centro Pearl Collection ما يلي — شاطئ خاص ومسبح خارجي وسبا ومطعم وخدمة الغرف. تحقق من شروط دخول الشاطئ ومواعيد فتح المسابح خلال إقامتك.",
+    "tr": "Antalya / Kundu · Crystal Centro Pearl Collection bünyesinde özel plaj, açık havuz, spa, restoran ve oda servisi bulunuyor. Plaj erişimini ve havuzların açık olduğu tarihleri seçtiğin konaklama dönemi için kontrol et.",
+    "pt": "Antalya / Kundu · Em Crystal Centro Pearl Collection você encontra opções como praia privativa, piscina externa, spa, restaurante e serviço de quarto. Confira o acesso à praia e as datas de funcionamento das piscinas.",
+    "it": "Antalya / Kundu · Tra i servizi di Crystal Centro Pearl Collection figurano spiaggia privata, piscina all’aperto, spa, ristorante e servizio in camera. Verifica le condizioni di accesso alla spiaggia e le date di apertura delle piscine.",
+    "zh": "安塔利亚 / Kundu · Crystal Centro Pearl Collection 的设施和服务包括私人海滩、室外泳池、水疗中心、餐厅和客房送餐服务。 预订前请根据出行日期核实海滩使用条件和泳池开放时间，部分设施可能仅在特定季节开放。",
+    "nl": "Antalya / Kundu · Bij Crystal Centro Pearl Collection vind je onder meer privéstrand, buitenzwembad, spa, restaurant en roomservice. Controleer de toegang tot het strand en de openingsperiode van de zwembaden.",
+    "nb": "Antalya / Kundu · På Crystal Centro Pearl Collection finner du blant annet privat strand, utendørsbasseng, spa, restaurant og romservice. Sjekk strandtilgang og når bassengene er åpne under oppholdet.",
+    "sv": "Antalya / Kundu · På Crystal Centro Pearl Collection finns bland annat privat strand, utomhuspool, spa, restaurang och rumsservice. Kontrollera tillgång till stranden och när poolerna är öppna.",
+    "da": "Antalya / Kundu · På Crystal Centro Pearl Collection finder du blandt andet privat strand, udendørs pool, spa, restaurant og roomservice. Tjek adgang til stranden og poolenes åbningstider under opholdet.",
+    "fi": "Antalya / Kundu · Majoituspaikan Crystal Centro Pearl Collection palveluihin ja varusteluun kuuluvat muun muassa oma ranta, ulkoallas, kylpylä, ravintola ja huonepalvelu. Tarkista rannan käyttöehdot ja uima-altaiden aukioloajat matkan ajalle.",
+    "ja": "アンタルヤ / Kundu · Crystal Centro Pearl Collection ではプライベートビーチ、屋外プール、スパ、レストラン、ルームサービスなどを利用できます。 旅行日程に合わせてビーチの利用条件とプールの営業期間をご確認ください。",
+    "ko": "안탈리아 / Kundu · Crystal Centro Pearl Collection의 주요 시설과 서비스에는 전용 해변, 야외 수영장, 스파, 레스토랑 및 룸서비스 등이 있습니다. 숙박 날짜에 맞춰 해변 이용 조건과 수영장 운영 기간을 확인하세요.",
+    "pl": "Antalya / Kundu · Wśród udogodnień w Crystal Centro Pearl Collection są między innymi prywatna plaża, basen odkryty, spa, restauracja i obsługa pokojowa. Sprawdź warunki dostępu do plaży i terminy otwarcia basenów."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:10:54.074Z",
+    "description": "Immerse yourself in tranquility at our full-service spa, offering a range of rejuvenating massages, body treatments, and facials designed to refresh your mind and body. Dive into one of our three outdoor pools or unwind at our private beach, complete with beach bar service, ensuring your day in the sun is both relaxing and refreshing. Enjoy all-inclusive dining at our four unique restaurants, including Prusa Restaurant, and take advantage of 24-hour room service for those late-night cravings.",
+    "descriptionHash": "f70aaade91fe09b261392e0cb9ca41161a746e870f0bb2fd5f8e7282220abfb0",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

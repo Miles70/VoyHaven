@@ -1,0 +1,39 @@
+{
+  "id": "lp379df",
+  "name": "Club Hotel Sera",
+  "address": "Güzeloba Mahallesi Lara Caddesi No: 204",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/153508528.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Güzeloba, Lara · Facilities at Club Hotel Sera include Turkish bath, spa, gym, air conditioning, and restaurant. Compare views and in-room amenities for the room type you select.",
+    "de": "Antalya / Güzeloba, Lara · Zur Ausstattung von Club Hotel Sera gehören unter anderem Hamam, Spa, Fitnessraum, Klimaanlage und Restaurant. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Antalya / Güzeloba, Lara · Parmi les prestations de Club Hotel Sera figurent les options suivantes — hammam, spa, salle de sport, climatisation et restaurant. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Анталья / Güzeloba, Lara · В числе удобств отеля Club Hotel Sera — хаммам, спа, тренажёрный зал, кондиционер и ресторан. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Antalya / Güzeloba, Lara · En Club Hotel Sera encontrarás opciones como baño turco, spa, gimnasio, aire acondicionado y restaurante. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "أنطاليا / Güzeloba, Lara · تشمل مرافق وخدمات Club Hotel Sera ما يلي — حمام تركي وسبا وصالة رياضية وتكييف ومطعم. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Antalya / Güzeloba, Lara · Club Hotel Sera bünyesinde hamam, spa, spor salonu, klima ve restoran bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Antalya / Güzeloba, Lara · Em Club Hotel Sera você encontra opções como banho turco, spa, academia, ar-condicionado e restaurante. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Antalya / Güzeloba, Lara · Tra i servizi di Club Hotel Sera figurano bagno turco, spa, palestra, aria condizionata e ristorante. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "安塔利亚 / Güzeloba, Lara · Club Hotel Sera 的设施和服务包括土耳其浴、水疗中心、健身房、空调和餐厅。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Antalya / Güzeloba, Lara · Bij Club Hotel Sera vind je onder meer hamam, spa, fitnessruimte, airconditioning en restaurant. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Antalya / Güzeloba, Lara · På Club Hotel Sera finner du blant annet tyrkisk bad, spa, treningsrom, klimaanlegg og restaurant. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Antalya / Güzeloba, Lara · På Club Hotel Sera finns bland annat hamam, spa, gym, luftkonditionering och restaurang. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Antalya / Güzeloba, Lara · På Club Hotel Sera finder du blandt andet tyrkisk bad, spa, fitnessrum, aircondition og restaurant. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Antalya / Güzeloba, Lara · Majoituspaikan Club Hotel Sera palveluihin ja varusteluun kuuluvat muun muassa turkkilainen sauna, kylpylä, kuntosali, ilmastointi ja ravintola. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "アンタルヤ / Güzeloba, Lara · Club Hotel Sera ではトルコ式風呂、スパ、ジム、エアコン、レストランなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "안탈리아 / Güzeloba, Lara · Club Hotel Sera의 주요 시설과 서비스에는 터키식 목욕탕, 스파, 피트니스 센터, 에어컨 및 레스토랑 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Antalya / Güzeloba, Lara · Wśród udogodnień w Club Hotel Sera są między innymi łaźnia turecka, spa, siłownia, klimatyzacja i restauracja. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:10:48.993Z",
+    "description": "Club Hotel Sera is located in Antalya, just seconds away from sandy Lara Beach. It offers luxurious rooms and has a spa, fitness center and several swimming pools. Free WiFi is available on lobby area. All rooms at the 5-star Club Hotel Sera are well-equipped with central air conditioning and satellite TV, and the interior design reflects the opulence of Ottoman palaces. Club Hotel Sera offers body and face treatments at the full service spa and the Turkish bath. The fitness center offers high-tech equipment. Children can have fun at the mini club, which provides a supervised environment with animation and games throughout the day. Guests can enjoy a variety of international and Turkish cuisine in Club Hotel Sera’s restaurant, while admiring the panoramic views of the Turkish Riviera. Antalya Airport is only a 15-minute drive from Club Hotel Sera.",
+    "descriptionHash": "a52f2fc8f559f3b6e5910f37e8e7c4257aa06666a6afb4d36ab601c20e0eab4f",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

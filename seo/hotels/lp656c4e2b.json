@@ -1,0 +1,39 @@
+{
+  "id": "lp656c4e2b",
+  "name": "Vesta Rooms",
+  "address": "303. Sokak",
+  "city": "Antalya",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/423473783.jpg",
+  "destination": "antalya",
+  "descriptions": {
+    "en": "Antalya / Gürsu, Konyaaltı · Facilities at Vesta Rooms include outdoor pool, garden, terrace, and Wi-Fi. Compare views and in-room amenities for the room type you select.",
+    "de": "Antalya / Gürsu, Konyaaltı · Zur Ausstattung von Vesta Rooms gehören unter anderem Außenpool, Garten, Terrasse und WLAN. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Antalya / Gürsu, Konyaaltı · Parmi les prestations de Vesta Rooms figurent les options suivantes — piscine extérieure, jardin, terrasse et Wi-Fi. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Анталья / Gürsu, Konyaaltı · В числе удобств отеля Vesta Rooms — открытый бассейн, сад, терраса и Wi-Fi. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Antalya / Gürsu, Konyaaltı · En Vesta Rooms encontrarás opciones como piscina exterior, jardín, terraza y wifi. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "أنطاليا / Gürsu, Konyaaltı · تشمل مرافق وخدمات Vesta Rooms ما يلي — مسبح خارجي وحديقة وتراس وواي فاي. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Antalya / Gürsu, Konyaaltı · Vesta Rooms bünyesinde açık havuz, bahçe, teras ve Wi-Fi bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Antalya / Gürsu, Konyaaltı · Em Vesta Rooms você encontra opções como piscina externa, jardim, terraço e Wi-Fi. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Antalya / Gürsu, Konyaaltı · Tra i servizi di Vesta Rooms figurano piscina all’aperto, giardino, terrazza e Wi-Fi. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "安塔利亚 / Gürsu, Konyaaltı · Vesta Rooms 的设施和服务包括室外泳池、花园、露台和无线网络。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Antalya / Gürsu, Konyaaltı · Bij Vesta Rooms vind je onder meer buitenzwembad, tuin, terras en wifi. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Antalya / Gürsu, Konyaaltı · På Vesta Rooms finner du blant annet utendørsbasseng, hage, terrasse og Wi-Fi. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Antalya / Gürsu, Konyaaltı · På Vesta Rooms finns bland annat utomhuspool, trädgård, terrass och wifi. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Antalya / Gürsu, Konyaaltı · På Vesta Rooms finder du blandt andet udendørs pool, have, terrasse og wi-fi. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Antalya / Gürsu, Konyaaltı · Majoituspaikan Vesta Rooms palveluihin ja varusteluun kuuluvat muun muassa ulkoallas, puutarha, terassi ja Wi-Fi. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "アンタルヤ / Gürsu, Konyaaltı · Vesta Rooms では屋外プール、庭園、テラス、Wi-Fiなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "안탈리아 / Gürsu, Konyaaltı · Vesta Rooms의 주요 시설과 서비스에는 야외 수영장, 정원, 테라스 및 와이파이 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Antalya / Gürsu, Konyaaltı · Wśród udogodnień w Vesta Rooms są między innymi basen odkryty, ogród, taras i Wi-Fi. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-30T15:11:11.709Z",
+    "description": "Luxurious Accommodations Experience comfort and convenience at VESTA SUITES in Antalya. Our modern property offers well-equipped units with amenities such as a flat-screen TV, free WiFi, and private bathrooms. Some rooms even feature balconies or pool views for a truly relaxing stay. Relaxing Outdoor Spaces Unwind by our seasonal outdoor swimming pool or take a leisurely stroll in the sun terrace. The garden area provides a peaceful retreat for guests looking to enjoy the beautiful Antalya weather. Convenient Location With popular attractions like Konyaalti Beach and 5M Migros in close proximity, VESTA SUITES is the perfect choice for your stay in Antalya. Book now and make the most of your visit to this vibrant city.",
+    "descriptionHash": "dae900e66b4df34ccc4c8e75ee4ae244308c9496ac72db3eee034251571fdd77",
+    "reviewBatch": "AUTO-2026-12-30"
+  },
+  "reviewedAt": "2026-12-30",
+  "published": true
+}

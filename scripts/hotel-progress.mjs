@@ -9,7 +9,7 @@ const json = async path => JSON.parse(await readFile(path, 'utf8'));
 const list = async path => (await readdir(path)).filter(x => x.endsWith('.json')).sort();
 const plan = await json(dir + 'plan.json');
 const decisions = await json(dir + 'decisions.json');
-const catalog = new Map();
+export const catalog = new Map();
 const areas = new Map(plan.map(area => [area.slug, {...area, cursor:0, scanned:0, items:[]}]));
 assert.equal(areas.size, plan.length);
 const rows = new Map();
@@ -95,11 +95,13 @@ const table = (heads, lines) => [
   '| '+heads.map(()=> '---').join(' | ')+' |',
   ...lines.map(line => '| '+line.map(md).join(' | ')+' |')
 ].join('\n');
+const daily = (await list(dir+'daily').catch(e=>{if(e.code==='ENOENT')return [];throw e;})).at(-1);
 const output = [
   '# VoyHaven · Otel SEO takibi',
   '**' + total + ' / ' + target + ' katalogda** · ' + remaining + ' eksik · ' + total*languages.length + ' uygun dil sayfası · ' + rows.size + ' farklı tesis kimliği',
   'Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.',
   'İşlenen partiler — ' + batches.join(', ') + ' · [Çalışma yöntemi](../../docs/hotel-inventory.md)',
+  ...(daily ? ['[Son otomasyon kaydı](daily/'+daily+')'] : []),
   '## Sıradaki inceleme grubu',
   table(['Bölge','Kimlik','Otel','Durum'],tasks.slice(0,5).map(r=>[r.slug,r.id,r.name,r.state])),
   '## İlk etap',
@@ -113,6 +115,7 @@ for (const {items,slug} of areas.values()) {
   output.push('### '+slug, table(['Kimlik','Otel','★','Durum','Dil','Parti','Not veya son inceleme'],
     items.map(r=>[r.id,r.name,r.stars||'—',r.state==='Aday'?'Yedek':r.state,r.langs??'—',r.batch,r.reason])));
 }
+export const candidates = tasks.filter(t=>t.state==='Sırada');
 const report = output.join('\n\n')+'\n';
 const path = dir+'README.md';
 if (process.argv.includes('--check')) {

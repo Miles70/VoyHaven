@@ -1,35 +1,37 @@
 # VoyHaven · Otel SEO takibi
 
-**13 / 400 katalogda** · 387 eksik · 234 uygun dil sayfası · 1000 farklı tesis kimliği
+**33 / 400 katalogda** · 367 eksik · 594 uygun dil sayfası · 1000 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
 İşlenen partiler — VH-002 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
 
+[Son otomasyon kaydı](daily/2026-12-30.json)
+
 ## Sıradaki inceleme grubu
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| antalya | lp4f268 | Rixos Sungate - The Land of Legends Access | Sırada |
-| antalya | lp705be | Aska Lara Resort & Spa Hotel | Sırada |
-| antalya | lp8bc2f | Wind of Lara Hotel and SPA | Sırada |
-| antalya | lp3721f | IC Hotels Green Palace - All inclusive | Sırada |
-| antalya | lp61466 | Delphin Imperial Lara | Sırada |
+| antalya | lp656c5353 | C Suites Antalia Airport | Sırada |
+| antalya | lp655742c2 | Ring Downtown Hotel | Sırada |
+| antalya | lp814a1 | Trend Suites | Sırada |
+| antalya | lp6554b8ec | Stile Suite Family Hotel | Sırada |
+| antalya | lp5e706 | Bacchus Pension | Sırada |
 
 ## İlk etap
 
 | Bölge | Hedef | Katalog | Kalan | İş listesi | Bekleyen | Okunan | Sonraki offset | Şehir sayfası |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| antalya | 50 | 13 | 37 | 37 | 0 | 100 | 100 | Hazır |
-| istanbul | 50 | 0 | 50 | 50 | 0 | 100 | 100 | Tanım gerekli |
-| dubai | 50 | 0 | 50 | 50 | 0 | 100 | 100 | Tanım gerekli |
-| paris | 40 | 0 | 40 | 40 | 0 | 100 | 100 | Tanım gerekli |
-| london | 40 | 0 | 40 | 40 | 0 | 100 | 100 | Tanım gerekli |
-| phuket | 40 | 0 | 40 | 40 | 22 | 100 | 100 | Tanım gerekli |
-| maldives | 30 | 0 | 30 | 30 | 2 | 100 | 100 | Tanım gerekli |
-| rome | 30 | 0 | 30 | 30 | 0 | 100 | 100 | Tanım gerekli |
-| barcelona | 30 | 0 | 30 | 30 | 0 | 100 | 100 | Tanım gerekli |
-| new-york | 40 | 0 | 40 | 40 | 0 | 100 | 100 | Tanım gerekli |
+| antalya | 50 | 33 | 17 | 17 | 0 | 100 | 100 | Hazır |
+| istanbul | 50 | 0 | 50 | 50 | 0 | 100 | 100 | 3 profil gerekli |
+| dubai | 50 | 0 | 50 | 50 | 0 | 100 | 100 | 3 profil gerekli |
+| paris | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
+| london | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
+| phuket | 40 | 0 | 40 | 40 | 22 | 100 | 100 | 3 profil gerekli |
+| maldives | 30 | 0 | 30 | 30 | 2 | 100 | 100 | 3 profil gerekli |
+| rome | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
+| barcelona | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
+| new-york | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
 
 ## Otel kayıtları
 
@@ -42,36 +44,36 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp1dbc5 | Akra Antalya | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp1ea052 | Doubletree By Hilton Antalya City Centre | — | Katalog | 18 | VH-004 | 2026-12-30 |
 | lp22e91 | Rixos Downtown Antalya - The Land Of Legends Access | 5 | Katalog | 18 | Katalog | 2026-10-08 |
+| lp31ae0 | Best Western Plus Khan Hotel | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp33bb3 | Hotel SU & Aqualand | — | Katalog | 18 | VH-004 | 2026-12-30 |
+| lp3721f | IC Hotels Green Palace - All inclusive | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp37670 | Titanic Deluxe Lara | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp379df | Club Hotel Sera | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp387bf | Concorde De Luxe Resort Lara Antalya- Prive Ultra All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
+| lp39179 | Delphin Palace - All Inclusive | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp3917c | The Marmara Antalya | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp3a3b0 | Özkaymak Falez Hotel | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp3a823 | IC Hotels Airport | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp3f251 | Rixos Premium Belek - The Land of Legends Access | — | Katalog | 18 | VH-003 | 2026-12-30 |
+| lp43969 | Delphin Diva Premiere Hotel - All Inclusive | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp4f268 | Rixos Sungate - The Land of Legends Access | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp4f7bd | Sealife Family Resort Hotel | 5 | Katalog | 18 | Katalog | 2026-10-08 |
 | lp4fd71 | Ramada Plaza by Wyndham Antalya | — | Katalog | 18 | VH-004 | 2026-12-30 |
 | lp51fe5 | Crowne Plaza Antalya by IHG | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp55de7 | Megasaray Westbeach Antalya | 5 | Katalog | 18 | Katalog | 2026-10-08 |
 | lp56df6 | Rixos Premium Tekirova - The Land Of Legends Access | — | Katalog | 18 | VH-004 | 2026-12-30 |
+| lp61466 | Delphin Imperial Lara | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp63eff | Crystal Centro Pearl Collection | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp6557ee49 | Isnova Hotel Airport | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp655b3699 | Adonis Hotel | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp656c4e2b | Vesta Rooms | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp656c51c0 | Stile Suite Marine Hotel | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp6899d | Falcon Hotel | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp705be | Aska Lara Resort & Spa Hotel | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
+| lp8bc2f | Wind of Lara Hotel and SPA | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
+| lp8d36a | Melas Lara Hotel - All Inclusive | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp927f8 | Holiday Inn Antalya - Lara by IHG | — | Katalog | 18 | VH-004 | 2026-12-30 |
-| lp4f268 | Rixos Sungate - The Land of Legends Access | 5 | Sırada | — | VH-002 | — |
-| lp705be | Aska Lara Resort & Spa Hotel | 5 | Sırada | — | VH-002 | — |
-| lp8bc2f | Wind of Lara Hotel and SPA | 5 | Sırada | — | VH-002 | — |
-| lp3721f | IC Hotels Green Palace - All inclusive | 5 | Sırada | — | VH-002 | — |
-| lp61466 | Delphin Imperial Lara | 5 | Sırada | — | VH-002 | — |
-| lp37670 | Titanic Deluxe Lara | 5 | Sırada | — | VH-002 | — |
-| lp3917c | The Marmara Antalya | 5 | Sırada | — | VH-002 | — |
-| lp39179 | Delphin Palace - All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lp3a3b0 | Özkaymak Falez Hotel | 5 | Sırada | — | VH-002 | — |
-| lp379df | Club Hotel Sera | 5 | Sırada | — | VH-002 | — |
-| lp8d36a | Melas Lara Hotel - All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lp63eff | Crystal Centro Pearl Collection | 5 | Sırada | — | VH-002 | — |
-| lp43969 | Delphin Diva Premiere Hotel - All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lp6899d | Falcon Hotel | 4 | Sırada | — | VH-002 | — |
-| lp3a823 | IC Hotels Airport | 4 | Sırada | — | VH-002 | — |
-| lp31ae0 | Best Western Plus Khan Hotel | 4 | Sırada | — | VH-002 | — |
-| lp6557ee49 | Isnova Hotel Airport | 4 | Sırada | — | VH-002 | — |
-| lp655b3699 | Adonis Hotel | 4 | Sırada | — | VH-002 | — |
-| lp656c4e2b | Vesta Rooms | 4 | Sırada | — | VH-002 | — |
-| lp656c51c0 | Stile Suite Marine Hotel | 4 | Sırada | — | VH-002 | — |
 | lp656c5353 | C Suites Antalia Airport | 4 | Sırada | — | VH-002 | — |
 | lp655742c2 | Ring Downtown Hotel | 4 | Sırada | — | VH-002 | — |
 | lp814a1 | Trend Suites | 4 | Sırada | — | VH-002 | — |

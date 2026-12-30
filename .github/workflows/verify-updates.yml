@@ -1,0 +1,30 @@
+name: Verify dependency updates
+on:
+  push:
+    branches: [security/vh-dependency-check-1230]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm audit --json > /tmp/before.json || true
+          node -e "for(const [n,v] of Object.entries(require('/tmp/before.json').vulnerabilities)) if(['critical','high'].includes(v.severity))console.log('BEFORE',n,v.severity,v.via.filter(x=>typeof x==='object').map(x=>[x.url,x.range]),v.fixAvailable)"
+          cp package-lock.json /tmp/old.json
+          npm pkg set overrides.axios='^1.21.2' overrides.es-toolkit='^1.53.1'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node -e "let a=require('/tmp/old.json').packages,b=require('./package-lock.json').packages;for(let k of new Set([...Object.keys(a),...Object.keys(b)]))if(JSON.stringify(a[k])!==JSON.stringify(b[k]))console.log('DELTA',JSON.stringify([k,b[k]??null]))"
+          npm audit --json > /tmp/after.json || true
+          node -e "let j=require('/tmp/after.json'); console.log('SUMMARY',j.metadata);for(let [n,v] of Object.entries(j.vulnerabilities))console.log('AFTER',n,v.severity,v.via.filter(x=>typeof x==='object').map(x=>[x.url,x.range]),v.fixAvailable)"
+          npm audit --omit=dev --audit-level=high
+      - run: npm ci --no-audit --no-fund && npm run test:wallet-security && npm run build
+        env:
+          VITE_REOWN_PROJECT_ID: "00000000000000000000000000000000"

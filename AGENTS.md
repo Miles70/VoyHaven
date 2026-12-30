@@ -31,3 +31,4 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 - Önce [ilerleme tablosunu](seo/inventory/README.md) ve [iş akışını](docs/hotel-inventory.md) oku. Sıradaki beşli gruptan devam et. Arama sonucunu yayımlanmış profil sayma.
 - Bekleyen veya elenen kimlikleri gerekçesiyle kaydet. Mevcut otel kimliklerini yeniden oluşturma. Blogdan, tarihli aramadan ve ödeme akışından ayrı çalış.
 - Katalog veya parti değişince `node scripts/hotel-progress.mjs` çalıştır ve güncel raporu aynı commit'e ekle. Dağıtım ve indeks doğrulamasını ayrı bildir.
+- Kullanıcı bu çalışma sırasında “dur” dediğinde yeni tarama, yayın veya inceleme başlatma. Mevcut ilerlemeyi güvenle kaydet, yarım kalan otelin kimliğini, tamamlanan adımı, bekleyen kontrolü ve sıradaki işi belirt. Yarım profili yayımlama. Son kontrol noktasını kullanıcıya bildir ve dur. “Devam” denince önce güncel rapor ve Git geçmişini kontrol et, tamamlanmış partileri baştan tarama.

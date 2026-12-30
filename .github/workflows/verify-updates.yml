@@ -16,15 +16,14 @@ jobs:
         with:
           node-version: 22
       - run: |
-          npm audit --json > /tmp/before.json || true
-          node -e "for(const [n,v] of Object.entries(require('/tmp/before.json').vulnerabilities)) if(['critical','high'].includes(v.severity))console.log('BEFORE',n,v.severity,v.via.filter(x=>typeof x==='object').map(x=>[x.url,x.range]),v.fixAvailable)"
           cp package-lock.json /tmp/old.json
-          npm pkg set overrides.axios='^1.21.2' overrides.es-toolkit='^1.53.1'
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node -e "let p=require('./package.json');Object.assign(p.overrides,{axios:'^1.23.0','es-toolkit':'^1.54.0','semver@7':'^7.8.6','semver@6':'^6.3.2'});p.overrides['@firebase/firestore']['@grpc/grpc-js']='^1.13.7';p.devDependencies.vite='^8.3.7';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+          npm update cross-spawn hono minimatch eslint @eslint/config-array vite --package-lock-only --ignore-scripts --no-audit --no-fund
           node -e "let a=require('/tmp/old.json').packages,b=require('./package-lock.json').packages;for(let k of new Set([...Object.keys(a),...Object.keys(b)]))if(JSON.stringify(a[k])!==JSON.stringify(b[k]))console.log('DELTA',JSON.stringify([k,b[k]??null]))"
+          node -e "console.log('META',JSON.stringify(require('./package.json')))"
           npm audit --json > /tmp/after.json || true
           node -e "let j=require('/tmp/after.json'); console.log('SUMMARY',j.metadata);for(let [n,v] of Object.entries(j.vulnerabilities))console.log('AFTER',n,v.severity,v.via.filter(x=>typeof x==='object').map(x=>[x.url,x.range]),v.fixAvailable)"
           npm audit --omit=dev --audit-level=high
-      - run: npm ci --no-audit --no-fund && npm run test:wallet-security && npm run build
+      - run: npm ci --no-audit --no-fund && npm run test:wallet-security && npm run lint && npm run build
         env:
           VITE_REOWN_PROJECT_ID: "00000000000000000000000000000000"

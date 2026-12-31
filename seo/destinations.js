@@ -29,26 +29,27 @@ for (const [language, names] of Object.entries(localizedCities)) {
 for (const [slug,country,code] of [['istanbul','TR','IST'],['dubai','AE','DXB'],['london','GB','LHR']]) {
   destinations.push({slug,country,names:airports[code].names});
 }
-const regions = [['paris','FR'],['phuket','TH'],['maldives','MV'],['rome','IT'],['barcelona','ES'],['new-york','US']];
+const regions = [['paris','FR'],['phuket','TH'],['maldives','MV'],['rome','IT'],['barcelona','ES'],['new-york','US'],
+  ['bangkok','TH'],['rio-de-janeiro','BR'],['da-nang','VN'],['siem-reap','KH']];
 const namesByLanguage = {
-  tr:'Paris|Phuket|Maldivler|Roma|Barselona|New York',
-  en:'Paris|Phuket|Maldives|Rome|Barcelona|New York',
-  de:'Paris|Phuket|Malediven|Rom|Barcelona|New York',
-  fr:'Paris|Phuket|Maldives|Rome|Barcelone|New York',
-  ru:'Париж|Пхукет|Мальдивы|Рим|Барселона|Нью-Йорк',
-  es:'París|Phuket|Maldivas|Roma|Barcelona|Nueva York',
-  it:'Parigi|Phuket|Maldive|Roma|Barcellona|New York',
-  ar:'باريس|بوكيت|المالديف|روما|برشلونة|نيويورك',
-  pt:'Paris|Phuket|Maldivas|Roma|Barcelona|Nova York',
-  zh:'巴黎|普吉岛|马尔代夫|罗马|巴塞罗那|纽约',
-  ja:'パリ|プーケット|モルディブ|ローマ|バルセロナ|ニューヨーク',
-  ko:'파리|푸껫|몰디브|로마|바르셀로나|뉴욕',
-  pl:'Paryż|Phuket|Malediwy|Rzym|Barcelona|Nowy Jork',
-  nl:'Parijs|Phuket|Maldiven|Rome|Barcelona|New York',
-  nb:'Paris|Phuket|Maldivene|Roma|Barcelona|New York',
-  da:'Paris|Phuket|Maldiverne|Rom|Barcelona|New York',
-  sv:'Paris|Phuket|Maldiverna|Rom|Barcelona|New York',
-  fi:'Pariisi|Phuket|Malediivit|Rooma|Barcelona|New York',
+  tr:'Paris|Phuket|Maldivler|Roma|Barselona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  en:'Paris|Phuket|Maldives|Rome|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  de:'Paris|Phuket|Malediven|Rom|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  fr:'Paris|Phuket|Maldives|Rome|Barcelone|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  ru:'Париж|Пхукет|Мальдивы|Рим|Барселона|Нью-Йорк|Бангкок|Рио-де-Жанейро|Дананг|Сиемреап',
+  es:'París|Phuket|Maldivas|Roma|Barcelona|Nueva York|Bangkok|Río de Janeiro|Da Nang|Siem Reap',
+  it:'Parigi|Phuket|Maldive|Roma|Barcellona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  ar:'باريس|بوكيت|المالديف|روما|برشلونة|نيويورك|بانكوك|ريو دي جانيرو|دا نانغ|سيام ريب',
+  pt:'Paris|Phuket|Maldivas|Roma|Barcelona|Nova York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  zh:'巴黎|普吉岛|马尔代夫|罗马|巴塞罗那|纽约|曼谷|里约热内卢|岘港|暹粒',
+  ja:'パリ|プーケット|モルディブ|ローマ|バルセロナ|ニューヨーク|バンコク|リオデジャネイロ|ダナン|シェムリアップ',
+  ko:'파리|푸껫|몰디브|로마|바르셀로나|뉴욕|방콕|리우데자네이루|다낭|시엠레아프',
+  pl:'Paryż|Phuket|Malediwy|Rzym|Barcelona|Nowy Jork|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  nl:'Parijs|Phuket|Maldiven|Rome|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  nb:'Paris|Phuket|Maldivene|Roma|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  da:'Paris|Phuket|Maldiverne|Rom|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  sv:'Paris|Phuket|Maldiverna|Rom|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
+  fi:'Pariisi|Phuket|Malediivit|Rooma|Barcelona|New York|Bangkok|Rio de Janeiro|Da Nang|Siem Reap',
 };
 regions.forEach(([slug,country],i) => destinations.push({slug,country,
   names:Object.fromEntries(Object.entries(namesByLanguage).map(([lang,line])=>[lang,line.split('|')[i]]))}));

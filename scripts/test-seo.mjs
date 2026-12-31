@@ -187,6 +187,22 @@ for (const lang of languages) {
  assert.ok(canonicalHome.includes(`<p>${escapeHtml(homeBookingCopy[lang])}</p>`));
  const home = pages.find(page => page.kind === 'home' && page.lang === lang);
  assert.ok(home.destinationLinks.length >= 9);
+ for (const [slug, city, country] of [['bangkok','Bangkok','TH'],['rio-de-janeiro','Rio de Janeiro','BR'],['da-nang','Da Nang','VN'],['siem-reap','Siem Reap','KH']]) {
+  const enough=hotels.filter(h=>h.destination===slug && eligibleHotel(h)).length>=3;
+  assert.equal(paths.has(`/${lang}/hotels/${slug}`),enough,'Premature city landing '+slug);
+  for (const source of [home,pages.find(p=>p.kind==='hotel' && p.lang===lang)]) {
+   const link=source.destinationLinks.find(({href})=>href===`/${lang}/hotels/${slug}` ||
+     new URL(href,SITE_URL).searchParams.get('cityName')===city);
+   assert.ok(link,'Missing global destination '+slug);
+   if(enough) assert.equal(link.href,`/${lang}/hotels/${slug}`);
+   else {
+    const url=new URL(link.href,SITE_URL);
+    assert.equal(url.pathname,'/hotels');
+    assert.deepEqual(Object.fromEntries(url.searchParams),{lang,cityName:city,countryCode:country});
+    assert.ok(appPolicy('/hotels',url.searchParams.toString(),published).noIndex);
+   }
+  }
+ }
  for (const city of ['dubai', 'paris', 'phuket', 'new-york']) {
   assert.ok(home.destinationLinks.some(({href}) => href === `/${lang}/hotels/${city}` ||
    new URL(href, SITE_URL).searchParams.get('cityName')?.toLowerCase().replaceAll(' ', '-') === city));

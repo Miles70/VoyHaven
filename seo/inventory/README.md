@@ -1,39 +1,41 @@
 # VoyHaven · Otel SEO takibi
 
-**47 / 400 katalogda** · 353 eksik · 846 uygun dil sayfası · 1000 farklı tesis kimliği
+**47 / 484 katalogda** · 437 eksik · 846 uygun dil sayfası · 1120 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
-İşlenen partiler — VH-002 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
+İşlenen partiler — VH-002, VH-006 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
 
 [Son otomasyon kaydı](daily/2026-12-31.json)
 
-## Sıradaki otomatik grup (20 aday)
+## İlk öncelik aşaması (Tayland ve Türkiye)
 
-Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.
+Bangkok, İstanbul ve Phuket önce işlenir. En fazla 12 aday/gün, şehir başına 4; hedefe, deneme sınırına veya aday havuzunun sonuna ulaşıldığında diğer bölgelere geçilir.
+
+| Bölge | İlk hedef (toplam) | Katalog | Denenen kimlik | Deneme sınırı | Durum |
+| --- | --- | --- | --- | --- | --- |
+| bangkok | 12 | 0 | 0 | 24 | Devam |
+| istanbul | 12 | 0 | 0 | 24 | Devam |
+| phuket | 15 | 3 | 0 | 24 | Devam |
+
+## Sıradaki otomatik grup (12 aday)
+
+Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| rome | lp88f00 | NH Collection Palazzo Cinquecento | Sırada |
-| london | lp19e0b | Royal Lancaster London | Sırada |
-| new-york | lp76357 | The Knickerbocker Hotel | Sırada |
 | istanbul | lp6a87c | Hilton Istanbul Bomonti | Sırada |
-| dubai | lp32a09 | Grand Hyatt Dubai Resort & Waterpark | Sırada |
-| rome | lp1fba94 | NH Collection Roma Fori Imperiali | Sırada |
-| london | lp99719 | Montcalm Royal London House, Autograph Collection | Sırada |
-| new-york | lp729d2 | Royalton Park Avenue | Sırada |
+| bangkok | lp96a62 | SKYVIEW Hotel Bangkok - Sukhumvit | Sırada |
+| phuket | lp6563ab17 | Kata SeaView Apartment 0910 | Sırada |
 | istanbul | lp1f85b | Conrad Istanbul Bosphorus | Sırada |
-| dubai | lpb2c3c | Al Bandar Rotana – Dubai Creek | Sırada |
-| rome | lp4ca71 | Palazzo Ripetta | Sırada |
-| london | lp1cb71 | The Dilly | Sırada |
-| new-york | lp27fd2 | The Iroquois Times Square, a Small Luxury Hotel | Sırada |
+| bangkok | lp6557cd88 | Ascott Thonglor Bangkok | Sırada |
+| phuket | lpa0e33 | ibis Styles Phuket City Hotel | Sırada |
 | istanbul | lp834af | Crowne Plaza Florya Istanbul by IHG | Sırada |
-| dubai | lp52347 | Ramada by Wyndham Downtown Dubai | Sırada |
-| rome | lp6557b133 | Umiltà 36 | Sırada |
-| london | lp6f715 | Shangri-La The Shard, London | Sırada |
-| new-york | lp1aaab | The Evelyn NoMad | Sırada |
+| bangkok | lp3964e | Millennium Hilton Bangkok | Sırada |
+| phuket | lp6f194 | The Tint at Phuket town | Sırada |
 | istanbul | lp6f3c8 | Sura Hagia Sophia Hotel | Sırada |
-| dubai | lp336a28 | Paramount Hotel Dubai | Sırada |
+| bangkok | lp35d80 | lebua at State Tower | Sırada |
+| phuket | lp3b948 | Sino House Phuket Hotel | Sırada |
 
 ## İlk etap
 
@@ -49,6 +51,10 @@ Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday se
 | rome | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
 | barcelona | 30 | 4 | 26 | 26 | 0 | 100 | 100 | Hazır |
 | new-york | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
+| bangkok | 24 | 0 | 24 | 24 | 0 | 30 | 30 | 3 profil gerekli |
+| rio-de-janeiro | 20 | 0 | 20 | 20 | 0 | 30 | 30 | 3 profil gerekli |
+| da-nang | 20 | 0 | 20 | 20 | 0 | 30 | 30 | 3 profil gerekli |
+| siem-reap | 20 | 0 | 20 | 20 | 0 | 30 | 30 | 3 profil gerekli |
 
 ## Otel kayıtları
 
@@ -1103,3 +1109,143 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp6557479e | Best Western Premier Empire State Hotel | 3 | Yedek | — | VH-002 | — |
 | lp30d44 | Hilton Club The Quin New York | 3 | Yedek | — | VH-002 | — |
 | lp67072 | Holiday Inn Express - Times Square South by IHG | 3 | Yedek | — | VH-002 | — |
+
+### bangkok
+
+| Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
+| --- | --- | --- | --- | --- | --- | --- |
+| lp96a62 | SKYVIEW Hotel Bangkok - Sukhumvit | 5 | Sırada | — | VH-006 | — |
+| lp6557cd88 | Ascott Thonglor Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp3964e | Millennium Hilton Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp35d80 | lebua at State Tower | 5 | Sırada | — | VH-006 | — |
+| lp1c0bc | Shangri-La Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp7b7ae | Amara Bangkok Hotel | 5 | Sırada | — | VH-006 | — |
+| lp1f491 | Banyan Tree Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp65555e4f | Sindhorn Kempinski Hotel Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp344a05 | Kimpton Maa-Lai Bangkok by IHG | 5 | Sırada | — | VH-006 | — |
+| lp20eb2 | Amari Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp41928 | Grande Centre Point Hotel Ratchadamri Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp8ad76 | Avani Plus Riverside Bangkok Hotel | 5 | Sırada | — | VH-006 | — |
+| lp655579f0 | Somerset Rama 9 Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp22750 | The Peninsula Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp74b5c | Hotel Indigo Bangkok Wireless Road by IHG | 5 | Sırada | — | VH-006 | — |
+| lp404ba | DoubleTree by Hilton Bangkok Ploenchit | 5 | Sırada | — | VH-006 | — |
+| lpc4903 | Bangkok Marriott Hotel The Surawongse | 5 | Sırada | — | VH-006 | — |
+| lp38fc3 | JW Marriott Hotel Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp24f54 | InterContinental Bangkok by IHG | 5 | Sırada | — | VH-006 | — |
+| lp1acfa | Centara Grand at Central Plaza Ladprao Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp55d40 | Tower Club at lebua | 5 | Sırada | — | VH-006 | — |
+| lp90350 | Lancaster Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp66ab9 | W Bangkok Hotel | 5 | Sırada | — | VH-006 | — |
+| lp19bcf | Royal Orchid Sheraton Riverside Hotel Bangkok | 5 | Sırada | — | VH-006 | — |
+| lp3990f | Emporium Suites by Chatrium | 5 | Yedek | — | VH-006 | — |
+| lp81eea | Mövenpick Hotel Sukhumvit 15 Bangkok | 5 | Yedek | — | VH-006 | — |
+| lpe2aed | Hotel Nikko Bangkok | 5 | Yedek | — | VH-006 | — |
+| lp29bef | Baiyoke Sky Hotel | 4 | Yedek | — | VH-006 | — |
+| lpb3b8b | Travelodge Sukhumvit 11 | 4 | Yedek | — | VH-006 | — |
+| lp6839a | The Quarter Hualamphong by UHG - Close to Song Wat Road, Chinatown, Hua Lamphong Railway Station, Hua Lamphong MRT Station | 4 | Yedek | — | VH-006 | — |
+
+### rio-de-janeiro
+
+| Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
+| --- | --- | --- | --- | --- | --- | --- |
+| lp2d1d0 | Miramar By Windsor Copacabana | 5 | Sırada | — | VH-006 | — |
+| lp82bd5 | Windsor Marapendi Hotel | 5 | Sırada | — | VH-006 | — |
+| lp1fb31 | Fairmont Rio de Janeiro Copacabana | 5 | Sırada | — | VH-006 | — |
+| lp1e278 | Copacabana Palace, A Belmond Hotel, Rio de Janeiro | 5 | Sırada | — | VH-006 | — |
+| lp83d1d | Grand Hyatt Rio de Janeiro | 5 | Sırada | — | VH-006 | — |
+| lp397fd | Windsor Barra Hotel | 5 | Sırada | — | VH-006 | — |
+| lp19cbd | Sheraton Grand Rio Hotel & Resort | 5 | Sırada | — | VH-006 | — |
+| lp5a676 | Hilton Copacabana Rio de Janeiro | 5 | Sırada | — | VH-006 | — |
+| lp7b724 | Hilton Barra Rio de Janeiro | 5 | Sırada | — | VH-006 | — |
+| lp8a4a3 | Yoo2 Rio de Janeiro, Tapestry Collection by Hilton | 5 | Sırada | — | VH-006 | — |
+| lpa0953 | Lifestyle Laghetto Collection | 5 | Sırada | — | VH-006 | — |
+| lp8d180 | Radisson Rio de Janeiro Barra | 5 | Sırada | — | VH-006 | — |
+| lp3b205 | Grand Mercure Rio de Janeiro Copacabana | 5 | Sırada | — | VH-006 | — |
+| lp1e0ff | Novotel Rio de Janeiro Leme | 4 | Sırada | — | VH-006 | — |
+| lp8387e | Windsor Oceanico Hotel | 4 | Sırada | — | VH-006 | — |
+| lp1dc80 | Pestana Rio Atlantica | 4 | Sırada | — | VH-006 | — |
+| lp1d5d3 | Windsor Leme Hotel | 4 | Sırada | — | VH-006 | — |
+| lp96a65 | Laghetto Stilo Barra | 4 | Sırada | — | VH-006 | — |
+| lp97c39 | Arena Ipanema Hotel | 4 | Sırada | — | VH-006 | — |
+| lp30dc9 | Orla Copacabana Hotel | 4 | Sırada | — | VH-006 | — |
+| lp8abbb | Arena Leme Hotel | 4 | Yedek | — | VH-006 | — |
+| lp1e333 | PortoBay Rio de Janeiro | 4 | Yedek | — | VH-006 | — |
+| lp2bd0b | Windsor Excelsior Copacabana | 4 | Yedek | — | VH-006 | — |
+| lp51f45 | Arena Copacabana Hotel | 4 | Yedek | — | VH-006 | — |
+| lp1e406 | Mercure Rio Boutique Hotel Copacabana | 4 | Yedek | — | VH-006 | — |
+| lp8293d | Prodigy Santos Dumont by Wish | 4 | Yedek | — | VH-006 | — |
+| lp986e9 | Royal Regency Palace Hotel | 4 | Yedek | — | VH-006 | — |
+| lp34306 | Windsor Plaza Copacabana | 4 | Yedek | — | VH-006 | — |
+| lp334f7 | Sol Ipanema Hotel | 4 | Yedek | — | VH-006 | — |
+| lp1e919 | Othon Palace Copacabana Rio | — | Yedek | — | VH-006 | — |
+
+### da-nang
+
+| Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
+| --- | --- | --- | --- | --- | --- | --- |
+| lpe00f4 | Meliá Vinpearl Danang Riverfront | 5 | Sırada | — | VH-006 | — |
+| lp5f24f | InterContinental Danang Sun Peninsula Resort by IHG | 5 | Sırada | — | VH-006 | — |
+| lp72b66 | Meliá Danang Beach Resort | 5 | Sırada | — | VH-006 | — |
+| lpb5d8c | Hilton Da Nang | 5 | Sırada | — | VH-006 | — |
+| lp61268 | Da Nang Mikazuki Japanese Resorts & Spa | 5 | Sırada | — | VH-006 | — |
+| lp5fc40 | Hyatt Regency Danang Resort and Spa | 5 | Sırada | — | VH-006 | — |
+| lpde602 | Four Points by Sheraton Danang | 5 | Sırada | — | VH-006 | — |
+| lp656cf13c | M Hotel Danang | 5 | Sırada | — | VH-006 | — |
+| lp6556a6ab | Danang Marriott Resort & Spa | 5 | Sırada | — | VH-006 | — |
+| lp38d9b | Furama Resort Danang | 5 | Sırada | — | VH-006 | — |
+| lp362013 | Prince Hotel Da Nang | 5 | Sırada | — | VH-006 | — |
+| lpc5d2a | Sheraton Grand Danang Beach Resort & Spa | 5 | Sırada | — | VH-006 | — |
+| lp7027e | Premier Village Danang Resort Managed By Accor | 5 | Sırada | — | VH-006 | — |
+| lp656d0421 | voco Ma Belle Danang by IHG | 5 | Sırada | — | VH-006 | — |
+| lpa6046 | Danang Marriott Resort & Spa, Non Nuoc Beach Villas | 5 | Sırada | — | VH-006 | — |
+| lp575ff | TIA Wellness Resort - Spa Inclusive | 5 | Sırada | — | VH-006 | — |
+| lp6556d8d3 | Radisson Hotel Danang | 5 | Sırada | — | VH-006 | — |
+| lp76cb6 | Naman Retreat | 5 | Sırada | — | VH-006 | — |
+| lp53fe2 | Pullman Danang Beach Resort | 5 | Sırada | — | VH-006 | — |
+| lpfad19 | TMS Hotel Da Nang Beach | 5 | Sırada | — | VH-006 | — |
+| lp656d0334 | Fusion Resort and Villas Da Nang - Wellness Inclusive | 5 | Yedek | — | VH-006 | — |
+| lpdfb8e | HAIAN Beach Hotel & Spa | 4 | Yedek | — | VH-006 | — |
+| lp655656b0 | Hilton Garden Inn Da Nang | 4 | Yedek | — | VH-006 | — |
+| lp832df | Mercure Danang French Village Bana Hills | 4 | Yedek | — | VH-006 | — |
+| lpb461a | Paris Deli Danang Beach Hotel | 4 | Yedek | — | VH-006 | — |
+| lp1e2330 | Sala Danang Beach Hotel | 4 | Yedek | — | VH-006 | — |
+| lpab390 | Mandila Beach Hotel Danang | 4 | Yedek | — | VH-006 | — |
+| lpdfb20 | Balcona Hotel Da Nang | 4 | Yedek | — | VH-006 | — |
+| lp6557b063 | Le Sands Oceanfront Danang Hotel | 4 | Yedek | — | VH-006 | — |
+| lp7b81b | Diamond Sea Hotel | 4 | Yedek | — | VH-006 | — |
+
+### siem-reap
+
+| Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
+| --- | --- | --- | --- | --- | --- | --- |
+| lp3988b | Park Hyatt Siem Reap | 5 | Sırada | — | VH-006 | — |
+| lp27341 | Raffles Grand Hotel d'Angkor | 5 | Sırada | — | VH-006 | — |
+| lp3e751 | Borei Angkor Resort & Spa | 5 | Sırada | — | VH-006 | — |
+| lp9fef0 | Golden Temple Retreat | 5 | Sırada | — | VH-006 | — |
+| lp8319c | Zannier Phum Baitang | 5 | Sırada | — | VH-006 | — |
+| lp74cd9 | Golden Temple Residence | 5 | Sırada | — | VH-006 | — |
+| lpb6a9b | Courtyard by Marriott Siem Reap Resort | 5 | Sırada | — | VH-006 | — |
+| lp3e6a9 | Heritage Suites Hotel | 5 | Sırada | — | VH-006 | — |
+| lp36205 | Shinta Mani Angkor | 5 | Sırada | — | VH-006 | — |
+| lp655d7aea | Eightfold Urban Resort | 5 | Sırada | — | VH-006 | — |
+| lp82f6d | Viroth's Hotel | 5 | Sırada | — | VH-006 | — |
+| lp40b88 | Sofitel Angkor Phokeethra Golf & Spa Resort | 5 | Sırada | — | VH-006 | — |
+| lp43852 | Angkor Village Hotel - Small Luxury Hotels of the World | 5 | Sırada | — | VH-006 | — |
+| lp978fa | J7 Angkor Hotel | 5 | Sırada | — | VH-006 | — |
+| lp3e36c | Lotus Blanc Resort | 5 | Sırada | — | VH-006 | — |
+| lp4b6df | Anantara Angkor Resort | 5 | Sırada | — | VH-006 | — |
+| lp538d2 | Memoire d' Angkor Boutique Hotel | 4 | Sırada | — | VH-006 | — |
+| lpc4da5 | Central Corner d'Angkor | 4 | Sırada | — | VH-006 | — |
+| lp6555bb61 | Boutique Indochine d'Angkor | 4 | Sırada | — | VH-006 | — |
+| lp686e9 | Home Indochine d'Angkor Hotel | 4 | Sırada | — | VH-006 | — |
+| lp83197 | The Moon Residence & Spa | 4 | Yedek | — | VH-006 | — |
+| lp6c048 | Residence Indochine d'Angkor | 4 | Yedek | — | VH-006 | — |
+| lpa60d0 | Indra Angkor Residence | 4 | Yedek | — | VH-006 | — |
+| lp6558eef8 | Riversoul Boutique | 4 | Yedek | — | VH-006 | — |
+| lp8be15 | Central Suite Residence | 4 | Yedek | — | VH-006 | — |
+| lp4f404 | Memoire Siem Reap Hotel | 4 | Yedek | — | VH-006 | — |
+| lpf4f63 | Viroth's Villa | 4 | Yedek | — | VH-006 | — |
+| lp656d970b | Dusit Hotel Siem Reap | 4 | Yedek | — | VH-006 | — |
+| lp8a9cf | Central Indochine d’Angkor Hotel | 3 | Yedek | — | VH-006 | — |
+| lp21a17e | Dontrei Villa Angkor | 3 | Yedek | — | VH-006 | — |

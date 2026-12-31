@@ -1,4 +1,4 @@
-import {dailySelection} from './hotel-rotation.mjs';
+import {dailySelection,inventorySelection} from './hotel-rotation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {amenities,summary,hotelHighlights,highlightSentence} from './hotel-copy.mjs';
@@ -33,7 +33,7 @@ test('Daily rotation respects destination caps, pauses Antalya and rotates after
   assert.equal(areas.size,5);
   for(const slug of areas) assert.equal(first.filter(r=>r.slug===slug).length,4);
   const next=dailySelection(tasks.filter(r=>!first.includes(r)),new Map([...areas].map(s=>[s,4])),first.map(r=>({area:r.slug})));
-  assert.equal(new Set([...first,...next].map(r=>r.slug)).size,9);
+  assert.equal(new Set([...first,...next].map(r=>r.slug)).size,10);
   assert(![...first,...next].some(r=>r.slug==='antalya'));
   const few=tasks.filter(r=>r.slug==='dubai').slice(0,2);
   assert.deepEqual(dailySelection(few,new Map()),[]);
@@ -81,4 +81,62 @@ test('Published automatic profiles are reproducible from stored source descripti
    assert.equal(h.descriptions[lang],summary(lang,h.name,location,ids,src),h.id+' '+lang);
   }
  }
+});
+
+test('Turkey and Thailand have a bounded first phase, followed by worldwide rotation',()=>{
+  const tasks=destinations.flatMap(d=>Array.from({length:32},(_,i)=>({
+    id:d.slug+i,slug:d.slug,state:'Sırada'
+  })));
+  const originalReceipt={date:'2026-12-31',results:[{id:'paris0',area:'paris',profile:true}]};
+  const first=inventorySelection(tasks,new Map([['phuket',3]]),[originalReceipt]);
+  assert.equal(first.selectionMode,'priority');
+  assert.equal(first.candidates.length,12);
+  assert.equal(new Set(first.candidates.map(r=>r.id)).size,12);
+  const phaseAreas=['bangkok','istanbul','phuket'];
+  assert.deepEqual([...new Set(first.candidates.map(r=>r.slug))].sort(),phaseAreas);
+  for(const slug of phaseAreas) assert.equal(first.candidates.filter(r=>r.slug===slug).length,4);
+  // Partially rejected batch, including a duplicate historical ID: count attempted IDs
+  // once, skip those IDs, and do not exceed the remaining city target.
+  const partial={selectionMode:'priority',results:[
+    ...first.candidates.map(r=>({id:r.id,area:r.slug,reason:'review held'})),
+    {id:'bangkok0',area:'bangkok',reason:'review held'}
+  ]};
+  const nearTargets=new Map([['bangkok',11],['istanbul',12],['phuket',14]]);
+  const next=inventorySelection(tasks,nearTargets,[originalReceipt,partial]);
+  assert.equal(next.selectionMode,'priority');
+  assert.equal(next.candidates.length,2);
+  assert.deepEqual(next.candidates.map(r=>r.slug).sort(),['bangkok','phuket']);
+  assert(next.candidates.every(r=>!first.candidates.some(old=>old.id===r.id)));
+  assert.equal(next.phaseProgress.find(p=>p.slug==='bangkok').used,4);
+  const reached=inventorySelection(tasks,new Map([['bangkok',12],['istanbul',12],['phuket',15]]),[partial]);
+  assert.equal(reached.selectionMode,'worldwide');
+  assert.equal(reached.candidates.length,20);
+  assert(reached.candidates.some(r=>!phaseAreas.includes(r.slug)));
+  assert(!reached.candidates.some(r=>r.slug==='antalya'));
+  // Once worldwide starts, a subsequent catalog change cannot restart priority.
+  const latched=inventorySelection(tasks,new Map(),[{selectionMode:'worldwide',results:reached.candidates.map(r=>({id:r.id,area:r.slug}))}]);
+  assert.equal(latched.selectionMode,'worldwide');
+  assert(latched.candidates.some(r=>!phaseAreas.includes(r.slug)));
+});
+test('Priority failure and depleted inventory do not stall the global queue',()=>{
+  const others=destinations.filter(d=>!['bangkok','istanbul','phuket','antalya'].includes(d.slug))
+    .flatMap(d=>Array.from({length:5},(_,i)=>({id:d.slug+i,slug:d.slug,state:'Sırada'})));
+  const bangkok=Array.from({length:32},(_,i)=>({id:'bangkok'+i,slug:'bangkok',state:'Sırada'}));
+  const targets=new Map([['istanbul',12],['phuket',15]]);
+  const failures=[{selectionMode:'priority',results:bangkok.slice(0,24).map(r=>({id:r.id,area:r.slug,reason:'photo'}))}];
+  const capped=inventorySelection([...others,...bangkok],targets,failures);
+  assert.equal(capped.selectionMode,'worldwide');
+  assert.equal(capped.phaseProgress.find(p=>p.slug==='bangkok').status,'Deneme sınırı');
+  // A new city cannot establish three eligible profiles with two remaining attempts.
+  const nearlyCapped=[{selectionMode:'priority',results:bangkok.slice(0,22).map(r=>({id:r.id,area:r.slug,reason:'hold'}))}];
+  const skip=inventorySelection([...others,...bangkok],targets,nearlyCapped);
+  assert.equal(skip.selectionMode,'worldwide');
+  const noCandidates=inventorySelection([...others,...bangkok.slice(0,2)],targets);
+  assert.equal(noCandidates.selectionMode,'worldwide');
+  assert.equal(noCandidates.candidates.length,20);
+  assert(noCandidates.candidates.every(r=>r.slug!=='bangkok'));
+  const stillAvailable=inventorySelection([...others,...bangkok],targets,[{selectionMode:'priority',results:bangkok.slice(0,20).map(r=>({id:r.id,area:r.slug,reason:'hold'}))}]);
+  assert.equal(stillAvailable.selectionMode,'priority');
+  assert.equal(stillAvailable.candidates.length,4);
+  assert(stillAvailable.candidates.every(r=>r.slug==='bangkok' && Number(r.id.slice(7))>=20));
 });

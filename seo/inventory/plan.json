@@ -58,5 +58,29 @@
     "city": "New York",
     "country": "US",
     "target": 40
+  },
+  {
+    "slug": "bangkok",
+    "city": "Bangkok",
+    "country": "TH",
+    "target": 24
+  },
+  {
+    "slug": "rio-de-janeiro",
+    "city": "Rio de Janeiro",
+    "country": "BR",
+    "target": 20
+  },
+  {
+    "slug": "da-nang",
+    "city": "Da Nang",
+    "country": "VN",
+    "target": 20
+  },
+  {
+    "slug": "siem-reap",
+    "city": "Siem Reap",
+    "country": "KH",
+    "target": 20
   }
 ]

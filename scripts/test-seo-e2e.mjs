@@ -72,6 +72,17 @@ try {
     await page.waitForURL(url=>url.pathname === '/hotels' && url.searchParams.get('countryCode') === 'US' && url.searchParams.get('lang') === 'tr');
     await page.locator('.travelSearchGrid input[value="New York"]').first().waitFor({state:'visible'});
    } else await page.waitForURL('**/tr/hotels/new-york');
+   for (const [slug,city,country] of [['bangkok','Bangkok','TH'],['rio-de-janeiro','Rio de Janeiro','BR'],['da-nang','Da Nang','VN'],['siem-reap','Siem Reap','KH']]) {
+    await page.goto(`${server.base}/tr/travel/hotels/lp39ce1`);
+    const encoded=new URLSearchParams({cityName:city}).toString();
+    const link=page.locator(`.seoLinkColumns a[href*="${encoded}"], .seoLinkColumns a[href="/tr/hotels/${slug}"]`);
+    const href=await link.getAttribute('href');
+    await link.click();
+    if(href.includes('?')){
+     await page.waitForURL(url=>url.pathname==='/hotels' && url.searchParams.get('countryCode')===country && url.searchParams.get('cityName')===city && url.searchParams.get('lang')==='tr');
+     await page.locator(`.travelSearchGrid input[value="${city}"]`).first().waitFor({state:'visible'});
+    } else await page.waitForURL(`**/tr/hotels/${slug}`);
+   }
    await page.goto(`${server.base}/tr/travel/hotels/lp39ce1`);
    await page.locator('.seoLinkColumns a[href="/tr/flights/lhr-cdg"]').click();
    assert.ok((await page.locator('h1').innerText()).includes('Paris'));

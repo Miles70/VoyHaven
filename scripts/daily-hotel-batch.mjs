@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {supportedLanguages as languagesForBuild} from '../shared/languages.js';
 import {eligibleHotel} from '../seo/model.js';
 import {destinations} from '../seo/destinations.js';
-import {candidates,catalog} from './hotel-progress.mjs';
+import {candidates,catalog,selectionMode} from './hotel-progress.mjs';
 import {amenities,summary} from './hotel-copy.mjs';
 
 const read = async file => JSON.parse(await readFile(file,'utf8'));
@@ -70,10 +70,10 @@ for(const h of profiles) {
 }
 if(input.length){
   await mkdir(receiptDir,{recursive:true});
-  await save(receiptDir+'/'+date+'.json',{date,tag,results});
+  await save(receiptDir+'/'+date+'.json',{date,tag,selectionMode,results});
   await save('seo/inventory/decisions.json',decisions,'w');
   const accepted=results.filter(r=>r.profile).length;
-  const report=[tag+' · '+accepted+'/'+results.length+' profil · '+accepted*languagesForBuild.length+' dil sayfası',
+  const report=[tag+' · '+(selectionMode==='priority'?'Türkiye/Tayland önceliği':'Dünya rotasyonu')+' · '+accepted+'/'+results.length+' profil · '+accepted*languagesForBuild.length+' dil sayfası',
     ...results.map(r=>'- '+r.id+' · '+r.area+' · '+(r.reason||'Uygun'))].join('\n');
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY,report+'\n');

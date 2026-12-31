@@ -1,0 +1,998 @@
+{
+  "batch": "VH-006",
+  "fetchedAt": "2026-12-31T19:29:56.000Z",
+  "pages": [
+    {
+      "slug": "bangkok",
+      "offset": 0,
+      "limit": 30,
+      "received": 30,
+      "rows": [
+        [
+          "lp96a62",
+          "SKYVIEW Hotel Bangkok - Sukhumvit",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp6557cd88",
+          "Ascott Thonglor Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp3964e",
+          "Millennium Hilton Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp35d80",
+          "lebua at State Tower",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp1c0bc",
+          "Shangri-La Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp7b7ae",
+          "Amara Bangkok Hotel",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp1f491",
+          "Banyan Tree Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp65555e4f",
+          "Sindhorn Kempinski Hotel Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp344a05",
+          "Kimpton Maa-Lai Bangkok by IHG",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp20eb2",
+          "Amari Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp41928",
+          "Grande Centre Point Hotel Ratchadamri Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp8ad76",
+          "Avani Plus Riverside Bangkok Hotel",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp655579f0",
+          "Somerset Rama 9 Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp29bef",
+          "Baiyoke Sky Hotel",
+          "Bangkok",
+          4,
+          true,
+          "th"
+        ],
+        [
+          "lp22750",
+          "The Peninsula Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lpb3b8b",
+          "Travelodge Sukhumvit 11",
+          "Bangkok",
+          4,
+          true,
+          "th"
+        ],
+        [
+          "lp74b5c",
+          "Hotel Indigo Bangkok Wireless Road by IHG",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp404ba",
+          "DoubleTree by Hilton Bangkok Ploenchit",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lpc4903",
+          "Bangkok Marriott Hotel The Surawongse",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp38fc3",
+          "JW Marriott Hotel Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp24f54",
+          "InterContinental Bangkok by IHG",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp1acfa",
+          "Centara Grand at Central Plaza Ladprao Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp55d40",
+          "Tower Club at lebua",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp90350",
+          "Lancaster Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp66ab9",
+          "W Bangkok Hotel",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp19bcf",
+          "Royal Orchid Sheraton Riverside Hotel Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp3990f",
+          "Emporium Suites by Chatrium",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp81eea",
+          "Mövenpick Hotel Sukhumvit 15 Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lpe2aed",
+          "Hotel Nikko Bangkok",
+          "Bangkok",
+          5,
+          true,
+          "th"
+        ],
+        [
+          "lp6839a",
+          "The Quarter Hualamphong by UHG - Close to Song Wat Road, Chinatown, Hua Lamphong Railway Station, Hua Lamphong MRT Station",
+          "Bangkok",
+          4,
+          true,
+          "th"
+        ]
+      ]
+    },
+    {
+      "slug": "rio-de-janeiro",
+      "offset": 0,
+      "limit": 30,
+      "received": 30,
+      "rows": [
+        [
+          "lp1e919",
+          "Othon Palace Copacabana Rio",
+          "Rio de Janeiro",
+          0,
+          true,
+          "br"
+        ],
+        [
+          "lp2d1d0",
+          "Miramar By Windsor Copacabana",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp82bd5",
+          "Windsor Marapendi Hotel",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp1e0ff",
+          "Novotel Rio de Janeiro Leme",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp1fb31",
+          "Fairmont Rio de Janeiro Copacabana",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp1e278",
+          "Copacabana Palace, A Belmond Hotel, Rio de Janeiro",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp83d1d",
+          "Grand Hyatt Rio de Janeiro",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp8387e",
+          "Windsor Oceanico Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp397fd",
+          "Windsor Barra Hotel",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp1dc80",
+          "Pestana Rio Atlantica",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp1d5d3",
+          "Windsor Leme Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp19cbd",
+          "Sheraton Grand Rio Hotel & Resort",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp96a65",
+          "Laghetto Stilo Barra",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp97c39",
+          "Arena Ipanema Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp5a676",
+          "Hilton Copacabana Rio de Janeiro",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp30dc9",
+          "Orla Copacabana Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp8abbb",
+          "Arena Leme Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp1e333",
+          "PortoBay Rio de Janeiro",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp2bd0b",
+          "Windsor Excelsior Copacabana",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp51f45",
+          "Arena Copacabana Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp7b724",
+          "Hilton Barra Rio de Janeiro",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp8a4a3",
+          "Yoo2 Rio de Janeiro, Tapestry Collection by Hilton",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lpa0953",
+          "Lifestyle Laghetto Collection",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp1e406",
+          "Mercure Rio Boutique Hotel Copacabana",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp8293d",
+          "Prodigy Santos Dumont by Wish",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp986e9",
+          "Royal Regency Palace Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp34306",
+          "Windsor Plaza Copacabana",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp334f7",
+          "Sol Ipanema Hotel",
+          "Rio de Janeiro",
+          4,
+          true,
+          "br"
+        ],
+        [
+          "lp8d180",
+          "Radisson Rio de Janeiro Barra",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ],
+        [
+          "lp3b205",
+          "Grand Mercure Rio de Janeiro Copacabana",
+          "Rio de Janeiro",
+          5,
+          true,
+          "br"
+        ]
+      ]
+    },
+    {
+      "slug": "da-nang",
+      "offset": 0,
+      "limit": 30,
+      "received": 30,
+      "rows": [
+        [
+          "lpe00f4",
+          "Meliá Vinpearl Danang Riverfront",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp5f24f",
+          "InterContinental Danang Sun Peninsula Resort by IHG",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp72b66",
+          "Meliá Danang Beach Resort",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lpdfb8e",
+          "HAIAN Beach Hotel & Spa",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lp655656b0",
+          "Hilton Garden Inn Da Nang",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lpb5d8c",
+          "Hilton Da Nang",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp61268",
+          "Da Nang Mikazuki Japanese Resorts & Spa",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp5fc40",
+          "Hyatt Regency Danang Resort and Spa",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lpde602",
+          "Four Points by Sheraton Danang",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp656cf13c",
+          "M Hotel Danang",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp6556a6ab",
+          "Danang Marriott Resort & Spa",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp832df",
+          "Mercure Danang French Village Bana Hills",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lpb461a",
+          "Paris Deli Danang Beach Hotel",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lp38d9b",
+          "Furama Resort Danang",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp362013",
+          "Prince Hotel Da Nang",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp1e2330",
+          "Sala Danang Beach Hotel",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lpc5d2a",
+          "Sheraton Grand Danang Beach Resort & Spa",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp7027e",
+          "Premier Village Danang Resort Managed By Accor",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp656d0421",
+          "voco Ma Belle Danang by IHG",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lpab390",
+          "Mandila Beach Hotel Danang",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lpa6046",
+          "Danang Marriott Resort & Spa, Non Nuoc Beach Villas",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp575ff",
+          "TIA Wellness Resort - Spa Inclusive",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lpdfb20",
+          "Balcona Hotel Da Nang",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lp6556d8d3",
+          "Radisson Hotel Danang",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp76cb6",
+          "Naman Retreat",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp53fe2",
+          "Pullman Danang Beach Resort",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lpfad19",
+          "TMS Hotel Da Nang Beach",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ],
+        [
+          "lp6557b063",
+          "Le Sands Oceanfront Danang Hotel",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lp7b81b",
+          "Diamond Sea Hotel",
+          "Da Nang",
+          4,
+          true,
+          "vn"
+        ],
+        [
+          "lp656d0334",
+          "Fusion Resort and Villas Da Nang - Wellness Inclusive",
+          "Da Nang",
+          5,
+          true,
+          "vn"
+        ]
+      ]
+    },
+    {
+      "slug": "siem-reap",
+      "offset": 0,
+      "limit": 30,
+      "rows": [
+        [
+          "lp538d2",
+          "Memoire d' Angkor Boutique Hotel",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lpc4da5",
+          "Central Corner d'Angkor",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp6555bb61",
+          "Boutique Indochine d'Angkor",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp686e9",
+          "Home Indochine d'Angkor Hotel",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp83197",
+          "The Moon Residence & Spa",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp3988b",
+          "Park Hyatt Siem Reap",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp27341",
+          "Raffles Grand Hotel d'Angkor",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp6c048",
+          "Residence Indochine d'Angkor",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lpa60d0",
+          "Indra Angkor Residence",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp3e751",
+          "Borei Angkor Resort & Spa",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp9fef0",
+          "Golden Temple Retreat",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp8319c",
+          "Zannier Phum Baitang",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp74cd9",
+          "Golden Temple Residence",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lpb6a9b",
+          "Courtyard by Marriott Siem Reap Resort",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp6558eef8",
+          "Riversoul Boutique",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp3e6a9",
+          "Heritage Suites Hotel",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp36205",
+          "Shinta Mani Angkor",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp655d7aea",
+          "Eightfold Urban Resort",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp8be15",
+          "Central Suite Residence",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp82f6d",
+          "Viroth's Hotel",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp40b88",
+          "Sofitel Angkor Phokeethra Golf & Spa Resort",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp43852",
+          "Angkor Village Hotel - Small Luxury Hotels of the World",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp978fa",
+          "J7 Angkor Hotel",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp4f404",
+          "Memoire Siem Reap Hotel",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp8a9cf",
+          "Central Indochine d’Angkor Hotel",
+          "Siem Reap",
+          3,
+          true,
+          "kh"
+        ],
+        [
+          "lpf4f63",
+          "Viroth's Villa",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp656d970b",
+          "Dusit Hotel Siem Reap",
+          "Siem Reap",
+          4,
+          true,
+          "kh"
+        ],
+        [
+          "lp3e36c",
+          "Lotus Blanc Resort",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ],
+        [
+          "lp21a17e",
+          "Dontrei Villa Angkor",
+          "Siem Reap",
+          3,
+          true,
+          "kh"
+        ],
+        [
+          "lp4b6df",
+          "Anantara Angkor Resort",
+          "Siem Reap",
+          5,
+          true,
+          "kh"
+        ]
+      ],
+      "received": 30
+    }
+  ]
+}

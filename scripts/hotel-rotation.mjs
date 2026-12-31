@@ -1,5 +1,5 @@
 // One spare candidate above the three-profile destination publication threshold.
-const priority = ['dubai','phuket','maldives','barcelona','paris','rome','london','new-york','istanbul'];
+const priority = ['dubai','phuket','maldives','barcelona','paris','rome','london','new-york','istanbul','rio-de-janeiro','da-nang','siem-reap','bangkok'];
 
 export function dailySelection(tasks, counts, previous = []) {
   const recent = new Set(previous.map(r => r.area));
@@ -21,4 +21,43 @@ export function dailySelection(tasks, counts, previous = []) {
     for (const pool of pools) if (pool[i]) result.push(pool[i]);
   }
   return result;
+}
+
+
+// Finite opening phase: three cities, preserving Phuket's three existing profiles.
+// Only newly marked receipts count toward the phase. Once the worldwide mode has
+// produced a receipt it stays active, even if the catalog later changes.
+const initialGoals = { bangkok: 12, istanbul: 12, phuket: 15 };
+const attemptCap = 24;
+
+export function inventorySelection(tasks, counts, history = []) {
+  const attempted = new Map();
+  for (const receipt of history) {
+    if (receipt.selectionMode !== 'priority') continue;
+    for (const result of receipt.results) {
+      if (!Object.hasOwn(initialGoals, result.area)) continue;
+      if (!attempted.has(result.area)) attempted.set(result.area, new Set());
+      attempted.get(result.area).add(result.id);
+    }
+  }
+  const closed = history.some(receipt => receipt.selectionMode === 'worldwide');
+  const phaseTasks = [];
+  const phaseProgress = Object.entries(initialGoals).map(([slug, target]) => {
+    const ready = counts.get(slug) || 0;
+    const used = attempted.get(slug)?.size || 0;
+    const slots = Math.max(0, Math.min(target - ready, attemptCap - used));
+    const available = tasks.filter(item => item.slug === slug && item.state === 'Sırada'
+      && !attempted.get(slug)?.has(item.id));
+    const queue = available.slice(0, slots);
+    const eligible = ready < target && used < attemptCap && queue.length > 0 && ready + queue.length >= 3;
+    if (!closed && eligible) phaseTasks.push(...queue);
+    const status = ready >= target ? 'Hedef tamamlandı' : used >= attemptCap ? 'Deneme sınırı' :
+      closed ? 'Dünya aşamasına geçildi' : !eligible ? 'Uygun aday yok' : 'Devam';
+    return {slug, target, ready, used, attemptCap, status};
+  });
+  const previous = history.at(-1)?.results || [];
+  const priorityCandidates = closed ? [] : dailySelection(phaseTasks, counts, previous);
+  return priorityCandidates.length
+    ? {selectionMode: 'priority', candidates: priorityCandidates, phaseProgress}
+    : {selectionMode: 'worldwide', candidates: dailySelection(tasks, counts, previous), phaseProgress};
 }

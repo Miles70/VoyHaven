@@ -1,4 +1,4 @@
-import { dailySelection } from './hotel-rotation.mjs';
+import { inventorySelection } from './hotel-rotation.mjs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { supportedLanguages as languages } from '../shared/languages.js';
@@ -97,17 +97,24 @@ const table = (heads, lines) => [
   '| '+heads.map(()=> '---').join(' | ')+' |',
   ...lines.map(line => '| '+line.map(md).join(' | ')+' |')
 ].join('\n');
-const daily = (await list(dir+'daily').catch(e=>{if(e.code==='ENOENT')return [];throw e;})).at(-1);
-const previous = daily ? (await json(dir+'daily/'+daily)).results : [];
-export const candidates = dailySelection(tasks, new Map(summaries.map(s=>[s[0],s[2]])), previous);
+const dailyFiles = await list(dir+'daily').catch(e=>{if(e.code==='ENOENT')return [];throw e;});
+const daily = dailyFiles.at(-1);
+const history = await Promise.all(dailyFiles.map(file=>json(dir+'daily/'+file)));
+export const { candidates, selectionMode, phaseProgress } = inventorySelection(tasks, new Map(summaries.map(s=>[s[0],s[2]])), history);
 const output = [
   '# VoyHaven · Otel SEO takibi',
   '**' + total + ' / ' + target + ' katalogda** · ' + remaining + ' eksik · ' + total*languages.length + ' uygun dil sayfası · ' + rows.size + ' farklı tesis kimliği',
   'Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.',
   'İşlenen partiler — ' + batches.join(', ') + ' · [Çalışma yöntemi](../../docs/hotel-inventory.md)',
   ...(daily ? ['[Son otomasyon kaydı](daily/'+daily+')'] : []),
+  '## İlk öncelik aşaması (Tayland ve Türkiye)',
+  selectionMode === 'priority'
+    ? 'Bangkok, İstanbul ve Phuket önce işlenir. En fazla 12 aday/gün, şehir başına 4; hedefe, deneme sınırına veya aday havuzunun sonuna ulaşıldığında diğer bölgelere geçilir.'
+    : 'Dünya rotasyonu aktif. İlk öncelik aşaması tamamlandı ya da işlenebilir aday kalmadı.',
+  table(['Bölge','İlk hedef (toplam)','Katalog','Denenen kimlik','Deneme sınırı','Durum'],
+    phaseProgress.map(p=>[p.slug,p.target,p.ready,p.used,p.attemptCap,p.status])),
   '## Sıradaki otomatik grup (' + candidates.length + ' aday)',
-  'Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.',
+  'Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.',
   table(['Bölge','Kimlik','Otel','Durum'],candidates.map(r=>[r.slug,r.id,r.name,r.state])),
   '## İlk etap',
   table(['Bölge','Hedef','Katalog','Kalan','İş listesi','Bekleyen','Okunan','Sonraki offset','Şehir sayfası'],summaries),

@@ -1,0 +1,39 @@
+{
+  "id": "lp1f5ed",
+  "name": "InterContinental Barcelona",
+  "address": "Avenida Rius y Taulet, 1-3",
+  "city": "Barcelona",
+  "country": "es",
+  "image": "https://static.cupid.travel/hotels/324341139.jpg",
+  "destination": "barcelona",
+  "descriptions": {
+    "en": "Barcelona · Facilities at InterContinental Barcelona include outdoor pool, Turkish bath, sauna, spa, and gym. Compare views and in-room amenities for the room type you select.",
+    "de": "Barcelona · Zur Ausstattung von InterContinental Barcelona gehören unter anderem Außenpool, Hamam, Sauna, Spa und Fitnessraum. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Barcelone · Parmi les prestations de InterContinental Barcelona figurent les options suivantes — piscine extérieure, hammam, sauna, spa et salle de sport. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Барселона · В числе удобств отеля InterContinental Barcelona — открытый бассейн, хаммам, сауна, спа и тренажёрный зал. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Barcelona · En InterContinental Barcelona encontrarás opciones como piscina exterior, baño turco, sauna, spa y gimnasio. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "برشلونة · تشمل مرافق وخدمات InterContinental Barcelona ما يلي — مسبح خارجي وحمام تركي وساونا وسبا وصالة رياضية. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Barselona · InterContinental Barcelona bünyesinde açık havuz, hamam, sauna, spa ve spor salonu bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Barcelona · Em InterContinental Barcelona você encontra opções como piscina externa, banho turco, sauna, spa e academia. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Barcellona · Tra i servizi di InterContinental Barcelona figurano piscina all’aperto, bagno turco, sauna, spa e palestra. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "巴塞罗那 · InterContinental Barcelona 的设施和服务包括室外泳池、土耳其浴、桑拿、水疗中心和健身房。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Barcelona · Bij InterContinental Barcelona vind je onder meer buitenzwembad, hamam, sauna, spa en fitnessruimte. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Barcelona · På InterContinental Barcelona finner du blant annet utendørsbasseng, tyrkisk bad, badstue, spa og treningsrom. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Barcelona · På InterContinental Barcelona finns bland annat utomhuspool, hamam, bastu, spa och gym. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Barcelona · På InterContinental Barcelona finder du blandt andet udendørs pool, tyrkisk bad, sauna, spa og fitnessrum. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Barcelona · Majoituspaikan InterContinental Barcelona palveluihin ja varusteluun kuuluvat muun muassa ulkoallas, turkkilainen sauna, sauna, kylpylä ja kuntosali. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "バルセロナ · InterContinental Barcelona では屋外プール、トルコ式風呂、サウナ、スパ、ジムなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "바르셀로나 · InterContinental Barcelona의 주요 시설과 서비스에는 야외 수영장, 터키식 목욕탕, 사우나, 스파 및 피트니스 센터 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Barcelona · Wśród udogodnień w InterContinental Barcelona są między innymi basen odkryty, łaźnia turecka, sauna, spa i siłownia. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:51:06.992Z",
+    "description": "Located 656 feet from Barcelona’s Magic Fountain, the elegant InterContinental Barcelona, an IHG Hotel offers spacious rooms with a flat-screen TV and hydromassage shower. Offering fantastic views over Barcelona, the hotel’s 173 Rooftop Terrace features an outdoor pool, sun loungers, and a dining area where guests can enjoy Mediterranean cuisine and a selection of drinks and cocktails. Arrel Restaurant pays homage to the land and the produce it provides throughout all seasons of the year. The restaurant features an open kitchen serving small portions to share, buffet breakfasts and lunch and dinner service. Quirat Restaurant is an exclusive space that will offer an interpretation of the land and its products through a menu of dishes that responds to the different seasons, designed exclusively for the restaurant by a Chef with 1 Michelin Star. Enjoy an unforgettable dinner in the most exclusive of our restaurants. Gebre Cocktails and More and, in addition to the cocktail classics, it will offer a menu of artisan signature cocktails that will try to convey a very specific sensory experience connected to the world of the land that surrounds us. There is free WiFi available in public areas and in rooms and the lobby area at InterContinental Barcelona, an IHG Hotel features a free internet point. The spa has a water circuit, a dry sauna, a hammam, hot tub, gym, and 6 treatment cabins. From the hotel, Barcelona’s historic center can be easily reached by bus or metro. Poble Sec and Espanya Metro Stations are both 1640 feet away. Poble Espanyol and the Joan Miró Foundation are 656 feet away.",
+    "descriptionHash": "c2b329e8677606007f14d03f1ad50c56200543d2a8e686fc03a187fefb073131",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

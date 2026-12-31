@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-31",
+  "tag": "AUTO-2026-12-31",
+  "results": [
+    {
+      "id": "lp1b30d1",
+      "area": "dubai",
+      "reason": "Yeterli doğrulanabilir özellik yok"
+    },
+    {
+      "id": "lpaa0d7",
+      "area": "dubai",
+      "reason": "Yeterli doğrulanabilir özellik yok"
+    },
+    {
+      "id": "lp41ec6",
+      "area": "phuket",
+      "reason": "Yeterli doğrulanabilir özellik yok"
+    },
+    {
+      "id": "lp86c7c",
+      "area": "paris",
+      "reason": "Fotoğraf kontrolü"
+    },
+    {
+      "id": "lp97ae1",
+      "area": "phuket",
+      "profile": true
+    },
+    {
+      "id": "lp39ce1",
+      "area": "maldives",
+      "profile": true
+    },
+    {
+      "id": "lp3d2ee",
+      "area": "barcelona",
+      "profile": true
+    },
+    {
+      "id": "lp19f1f",
+      "area": "paris",
+      "profile": true
+    },
+    {
+      "id": "lp84dda",
+      "area": "phuket",
+      "profile": true
+    },
+    {
+      "id": "lp597e5",
+      "area": "maldives",
+      "profile": true
+    },
+    {
+      "id": "lp6554375a",
+      "area": "barcelona",
+      "profile": true
+    },
+    {
+      "id": "lp47406",
+      "area": "paris",
+      "profile": true
+    },
+    {
+      "id": "lp6557454e",
+      "area": "dubai",
+      "reason": "Destinasyon eşiği"
+    },
+    {
+      "id": "lp685b1",
+      "area": "maldives",
+      "profile": true
+    },
+    {
+      "id": "lp1c589",
+      "area": "barcelona",
+      "profile": true
+    },
+    {
+      "id": "lp65577b77",
+      "area": "dubai",
+      "reason": "Destinasyon eşiği"
+    },
+    {
+      "id": "lp6563a440",
+      "area": "phuket",
+      "profile": true
+    },
+    {
+      "id": "lpc8489",
+      "area": "maldives",
+      "profile": true
+    },
+    {
+      "id": "lp1f5ed",
+      "area": "barcelona",
+      "profile": true
+    },
+    {
+      "id": "lp1c140",
+      "area": "paris",
+      "profile": true
+    }
+  ]
+}

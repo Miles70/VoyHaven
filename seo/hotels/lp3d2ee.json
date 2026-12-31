@@ -1,0 +1,39 @@
+{
+  "id": "lp3d2ee",
+  "name": "Sofitel Barcelona Skipper",
+  "address": "Av del Litoral 10, HB004318",
+  "city": "Barcelona",
+  "country": "es",
+  "image": "https://static.cupid.travel/hotels/614895389.jpg",
+  "destination": "barcelona",
+  "descriptions": {
+    "en": "Barcelona · Facilities at Sofitel Barcelona Skipper include outdoor pool, terrace, Wi-Fi, and bar. Compare views and in-room amenities for the room type you select.",
+    "de": "Barcelona · Zur Ausstattung von Sofitel Barcelona Skipper gehören unter anderem Außenpool, Terrasse, WLAN und Bar. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Barcelone · Parmi les prestations de Sofitel Barcelona Skipper figurent les options suivantes — piscine extérieure, terrasse, Wi-Fi et bar. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Барселона · В числе удобств отеля Sofitel Barcelona Skipper — открытый бассейн, терраса, Wi-Fi и бар. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Barcelona · En Sofitel Barcelona Skipper encontrarás opciones como piscina exterior, terraza, wifi y bar. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "برشلونة · تشمل مرافق وخدمات Sofitel Barcelona Skipper ما يلي — مسبح خارجي وتراس وواي فاي وبار. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Barselona · Sofitel Barcelona Skipper bünyesinde açık havuz, teras, Wi-Fi ve bar bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Barcelona · Em Sofitel Barcelona Skipper você encontra opções como piscina externa, terraço, Wi-Fi e bar. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Barcellona · Tra i servizi di Sofitel Barcelona Skipper figurano piscina all’aperto, terrazza, Wi-Fi e bar. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "巴塞罗那 · Sofitel Barcelona Skipper 的设施和服务包括室外泳池、露台、无线网络和酒吧。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Barcelona · Bij Sofitel Barcelona Skipper vind je onder meer buitenzwembad, terras, wifi en bar. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Barcelona · På Sofitel Barcelona Skipper finner du blant annet utendørsbasseng, terrasse, Wi-Fi og bar. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Barcelona · På Sofitel Barcelona Skipper finns bland annat utomhuspool, terrass, wifi och bar. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Barcelona · På Sofitel Barcelona Skipper finder du blandt andet udendørs pool, terrasse, wi-fi og bar. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Barcelona · Majoituspaikan Sofitel Barcelona Skipper palveluihin ja varusteluun kuuluvat muun muassa ulkoallas, terassi, Wi-Fi ja baari. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "バルセロナ · Sofitel Barcelona Skipper では屋外プール、テラス、Wi-Fi、バーなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "바르셀로나 · Sofitel Barcelona Skipper의 주요 시설과 서비스에는 야외 수영장, 테라스, 와이파이 및 바 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Barcelona · Wśród udogodnień w Sofitel Barcelona Skipper są między innymi basen odkryty, taras, Wi-Fi i bar. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:50:29.814Z",
+    "description": "The Sofitel Barcelona Skipper offers 5-star luxury next to Barcelona’s Olympic Port. It is just 328 feet from the beach, with free Wi-Fi and 2 outdoor pools. This modern hotel has spacious bedrooms, with 55' Smart TVs and DVD players. They have an elegant bathroom with rain shower. The Sofitel Barcelona Skipper has a rooftop pool, with impressive views of the city and sea; and a large seasonal terrace with sun loungers. The hotel has 2 seasonal cocktail bars; while the Tendiez Bar, a modern bar with an outdoor terrace, is open all year round. The hotel is 5 minutes’ walk from Ciutadella Vila Olimpica Metro Station, just 2 stops from the historic city center. Barcelona Zoo and the pretty Ciutadella Park are also nearby.",
+    "descriptionHash": "61d1389ea930e1b0a80ac153839d441a27e2651bd70b8bc50e76f3d354576f39",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

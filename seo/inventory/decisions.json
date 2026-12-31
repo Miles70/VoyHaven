@@ -1,1 +1,26 @@
-{}
+{
+  "lp1b30d1": {
+    "state": "bekle",
+    "reason": "AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok"
+  },
+  "lpaa0d7": {
+    "state": "bekle",
+    "reason": "AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok"
+  },
+  "lp41ec6": {
+    "state": "bekle",
+    "reason": "AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok"
+  },
+  "lp86c7c": {
+    "state": "bekle",
+    "reason": "AUTO-2026-12-31 · Fotoğraf kontrolü"
+  },
+  "lp6557454e": {
+    "state": "bekle",
+    "reason": "AUTO-2026-12-31 · Destinasyon için en az üç profil gerekli"
+  },
+  "lp65577b77": {
+    "state": "bekle",
+    "reason": "AUTO-2026-12-31 · Destinasyon için en az üç profil gerekli"
+  }
+}

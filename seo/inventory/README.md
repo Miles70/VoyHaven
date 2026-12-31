@@ -1,12 +1,12 @@
 # VoyHaven · Otel SEO takibi
 
-**33 / 400 katalogda** · 367 eksik · 594 uygun dil sayfası · 1000 farklı tesis kimliği
+**47 / 400 katalogda** · 353 eksik · 846 uygun dil sayfası · 1000 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
 İşlenen partiler — VH-002 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
 
-[Son otomasyon kaydı](daily/2026-12-30.json)
+[Son otomasyon kaydı](daily/2026-12-31.json)
 
 ## Sıradaki otomatik grup (20 aday)
 
@@ -14,26 +14,26 @@ Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday se
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| dubai | lp1b30d1 | Millennium Atria Business Bay | Sırada |
-| phuket | lp97ae1 | Novotel Phuket City Phokeethra Hotel | Sırada |
-| maldives | lp39ce1 | Baros Maldives | Sırada |
-| barcelona | lp3d2ee | Sofitel Barcelona Skipper | Sırada |
-| paris | lp19f1f | InterContinental Paris Le Grand by IHG | Sırada |
-| dubai | lpaa0d7 | The Retreat Palm Dubai MGallery by Sofitel | Sırada |
-| phuket | lp84dda | Blu Monkey Hub and Hotel Phuket | Sırada |
-| maldives | lp597e5 | Constance Moofushi Maldives - All Inclusive | Sırada |
-| barcelona | lp6554375a | ME by Meliá Barcelona | Sırada |
-| paris | lp47406 | Hôtel Elysia by Inwood Hotels | Sırada |
-| dubai | lp6557454e | Hilton Dubai Palm Jumeirah | Sırada |
-| phuket | lp41ec6 | Bhukitta Boutique Hotel | Sırada |
-| maldives | lp685b1 | Sun Siyam Vilu Reef - All Inclusive | Sırada |
-| barcelona | lp1c589 | Majestic Hotel & Spa Barcelona | Sırada |
-| paris | lp86c7c | Grand Hôtel Du Palais Royal | Sırada |
-| dubai | lp65577b77 | The Dubai EDITION | Sırada |
-| phuket | lp6563a440 | Elegant 3BR Private Pool Villa Sara near Naiharn | Sırada |
-| maldives | lpc8489 | Emerald Maldives Resort & Spa - All Inclusive | Sırada |
-| barcelona | lp1f5ed | InterContinental Barcelona | Sırada |
-| paris | lp1c140 | Hôtel du Louvre, in The Unbound Collection by Hyatt | Sırada |
+| rome | lp88f00 | NH Collection Palazzo Cinquecento | Sırada |
+| london | lp19e0b | Royal Lancaster London | Sırada |
+| new-york | lp76357 | The Knickerbocker Hotel | Sırada |
+| istanbul | lp6a87c | Hilton Istanbul Bomonti | Sırada |
+| dubai | lp32a09 | Grand Hyatt Dubai Resort & Waterpark | Sırada |
+| rome | lp1fba94 | NH Collection Roma Fori Imperiali | Sırada |
+| london | lp99719 | Montcalm Royal London House, Autograph Collection | Sırada |
+| new-york | lp729d2 | Royalton Park Avenue | Sırada |
+| istanbul | lp1f85b | Conrad Istanbul Bosphorus | Sırada |
+| dubai | lpb2c3c | Al Bandar Rotana – Dubai Creek | Sırada |
+| rome | lp4ca71 | Palazzo Ripetta | Sırada |
+| london | lp1cb71 | The Dilly | Sırada |
+| new-york | lp27fd2 | The Iroquois Times Square, a Small Luxury Hotel | Sırada |
+| istanbul | lp834af | Crowne Plaza Florya Istanbul by IHG | Sırada |
+| dubai | lp52347 | Ramada by Wyndham Downtown Dubai | Sırada |
+| rome | lp6557b133 | Umiltà 36 | Sırada |
+| london | lp6f715 | Shangri-La The Shard, London | Sırada |
+| new-york | lp1aaab | The Evelyn NoMad | Sırada |
+| istanbul | lp6f3c8 | Sura Hagia Sophia Hotel | Sırada |
+| dubai | lp336a28 | Paramount Hotel Dubai | Sırada |
 
 ## İlk etap
 
@@ -41,13 +41,13 @@ Antalya otomatik seçim dışında. En fazla beş destinasyondan dörder aday se
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | antalya | 50 | 33 | 17 | 17 | 0 | 100 | 100 | Hazır |
 | istanbul | 50 | 0 | 50 | 50 | 0 | 100 | 100 | 3 profil gerekli |
-| dubai | 50 | 0 | 50 | 50 | 0 | 100 | 100 | 3 profil gerekli |
-| paris | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
+| dubai | 50 | 0 | 50 | 50 | 4 | 100 | 100 | 3 profil gerekli |
+| paris | 40 | 3 | 37 | 37 | 1 | 100 | 100 | Hazır |
 | london | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
-| phuket | 40 | 0 | 40 | 40 | 22 | 100 | 100 | 3 profil gerekli |
-| maldives | 30 | 0 | 30 | 30 | 9 | 100 | 100 | 3 profil gerekli |
+| phuket | 40 | 3 | 37 | 37 | 23 | 100 | 100 | Hazır |
+| maldives | 30 | 4 | 26 | 26 | 9 | 100 | 100 | Hazır |
 | rome | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
-| barcelona | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
+| barcelona | 30 | 4 | 26 | 26 | 0 | 100 | 100 | Hazır |
 | new-york | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
 
 ## Otel kayıtları
@@ -268,10 +268,6 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
-| lp1b30d1 | Millennium Atria Business Bay | 5 | Sırada | — | VH-002 | — |
-| lpaa0d7 | The Retreat Palm Dubai MGallery by Sofitel | 5 | Sırada | — | VH-002 | — |
-| lp6557454e | Hilton Dubai Palm Jumeirah | 5 | Sırada | — | VH-002 | — |
-| lp65577b77 | The Dubai EDITION | 5 | Sırada | — | VH-002 | — |
 | lp32a09 | Grand Hyatt Dubai Resort & Waterpark | 5 | Sırada | — | VH-002 | — |
 | lpb2c3c | Al Bandar Rotana – Dubai Creek | 5 | Sırada | — | VH-002 | — |
 | lp52347 | Ramada by Wyndham Downtown Dubai | 5 | Sırada | — | VH-002 | — |
@@ -318,10 +314,10 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp218c56 | Hotel Indigo Dubai Downtown by IHG | 5 | Sırada | — | VH-002 | — |
 | lp3e86a | Raffles Dubai | 5 | Sırada | — | VH-002 | — |
 | lp6556647e | Address Beach Resort | 5 | Sırada | — | VH-002 | — |
-| lp6559119d | Al Jaddaf Rotana Dubai | 5 | Yedek | — | VH-002 | — |
-| lp1c7229 | Waldorf Astoria Dubai International Financial Centre | 5 | Yedek | — | VH-002 | — |
-| lp34c40 | Jumeirah Mina Al Salam Dubai | 5 | Yedek | — | VH-002 | — |
-| lp656d39b9 | FIVE LUXE | 5 | Yedek | — | VH-002 | — |
+| lp6559119d | Al Jaddaf Rotana Dubai | 5 | Sırada | — | VH-002 | — |
+| lp1c7229 | Waldorf Astoria Dubai International Financial Centre | 5 | Sırada | — | VH-002 | — |
+| lp34c40 | Jumeirah Mina Al Salam Dubai | 5 | Sırada | — | VH-002 | — |
+| lp656d39b9 | FIVE LUXE | 5 | Sırada | — | VH-002 | — |
 | lp56cfa | Oaks Ibn Battuta Gate Dubai | 5 | Yedek | — | VH-002 | — |
 | lpbc3d4 | The St. Regis Downtown, Dubai | 5 | Yedek | — | VH-002 | — |
 | lp72e2c | Four Seasons Resort Dubai at Jumeirah Beach | 5 | Yedek | — | VH-002 | — |
@@ -368,15 +364,18 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp6556acf7 | Atlantis The Royal | — | Yedek | — | VH-002 | — |
 | lp6557a818 | Taj Exotica Resort & Spa, The Palm, Dubai | — | Yedek | — | VH-002 | — |
 | lp6555335d | URBAN Al Khoory Hotel | — | Yedek | — | VH-002 | — |
+| lp1b30d1 | Millennium Atria Business Bay | 5 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok |
+| lpaa0d7 | The Retreat Palm Dubai MGallery by Sofitel | 5 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok |
+| lp6557454e | Hilton Dubai Palm Jumeirah | 5 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Destinasyon için en az üç profil gerekli |
+| lp65577b77 | The Dubai EDITION | 5 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Destinasyon için en az üç profil gerekli |
 
 ### paris
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
-| lp19f1f | InterContinental Paris Le Grand by IHG | 5 | Sırada | — | VH-002 | — |
-| lp47406 | Hôtel Elysia by Inwood Hotels | 5 | Sırada | — | VH-002 | — |
-| lp86c7c | Grand Hôtel Du Palais Royal | 5 | Sırada | — | VH-002 | — |
-| lp1c140 | Hôtel du Louvre, in The Unbound Collection by Hyatt | 5 | Sırada | — | VH-002 | — |
+| lp19f1f | InterContinental Paris Le Grand by IHG | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp1c140 | Hôtel du Louvre, in The Unbound Collection by Hyatt | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp47406 | Hôtel Elysia by Inwood Hotels | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp2aea8 | Sofitel Le Scribe Paris Opera | 5 | Sırada | — | VH-002 | — |
 | lp1c0f6 | Castille Paris – Starhotels Collezione | 5 | Sırada | — | VH-002 | — |
 | lp74fda | Hôtel Plaza Athénée - Dorchester Collection | 5 | Sırada | — | VH-002 | — |
@@ -413,7 +412,7 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp20c5b | Hôtel Aiglon | 4 | Sırada | — | VH-002 | — |
 | lp44f45 | Lord Byron | 4 | Sırada | — | VH-002 | — |
 | lp1c8f6 | Novotel Paris Centre Tour Eiffel | 4 | Sırada | — | VH-002 | — |
-| lp231ba | Novotel Paris Gare De Lyon | 4 | Yedek | — | VH-002 | — |
+| lp231ba | Novotel Paris Gare De Lyon | 4 | Sırada | — | VH-002 | — |
 | lp1c67a | Hôtel Le Marquis by Inwood Hotels | 4 | Yedek | — | VH-002 | — |
 | lp4b36b | Hidden Hotel | 4 | Yedek | — | VH-002 | — |
 | lp44f27 | Rochester Champs Elysees | 4 | Yedek | — | VH-002 | — |
@@ -473,6 +472,7 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp5313f | Hôtel Eiffel Saint Charles | 3 | Yedek | — | VH-002 | — |
 | lp410ee | Holiday Inn Express Paris-Canal De La Villette by IHG | 3 | Yedek | — | VH-002 | — |
 | lp1d8fa | Hôtel Mondial | 3 | Yedek | — | VH-002 | — |
+| lp86c7c | Grand Hôtel Du Palais Royal | 5 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Fotoğraf kontrolü |
 
 ### london
 
@@ -583,10 +583,9 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
-| lp97ae1 | Novotel Phuket City Phokeethra Hotel | 5 | Sırada | — | VH-002 | — |
-| lp84dda | Blu Monkey Hub and Hotel Phuket | 4 | Sırada | — | VH-002 | — |
-| lp41ec6 | Bhukitta Boutique Hotel | 4 | Sırada | — | VH-002 | — |
-| lp6563a440 | Elegant 3BR Private Pool Villa Sara near Naiharn | 4 | Sırada | — | VH-002 | — |
+| lp6563a440 | Elegant 3BR Private Pool Villa Sara near Naiharn | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp84dda | Blu Monkey Hub and Hotel Phuket | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp97ae1 | Novotel Phuket City Phokeethra Hotel | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp6563ab17 | Kata SeaView Apartment 0910 | 4 | Sırada | — | VH-002 | — |
 | lpa0e33 | ibis Styles Phuket City Hotel | 3 | Sırada | — | VH-002 | — |
 | lp6f194 | The Tint at Phuket town | 3 | Sırada | — | VH-002 | — |
@@ -623,7 +622,7 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp219c69 | Little Bird Phuket | 3 | Sırada | — | VH-002 | — |
 | lp824a0 | Sabaidee Residence | 3 | Sırada | — | VH-002 | — |
 | lp97f40 | The Rommanee Boutique Guesthouse | 3 | Sırada | — | VH-002 | — |
-| lpd6f22 | Befine Guesthouse | 3 | Yedek | — | VH-002 | — |
+| lpd6f22 | Befine Guesthouse | 3 | Sırada | — | VH-002 | — |
 | lpda287 | Baan Rachapuek | 3 | Yedek | — | VH-002 | — |
 | lp65575676 | TP House @town | 3 | Yedek | — | VH-002 | — |
 | lpa1fe8 | The urban room | 3 | Yedek | — | VH-002 | — |
@@ -663,6 +662,7 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp41f89 | the hill resort 希尔度假屋 | — | Yedek | — | VH-002 | — |
 | lp65866b09 | Lalynn Resort & Villas | 5 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
 | lp658796c6 | OYA International Resort Phuket | 5 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
+| lp41ec6 | Bhukitta Boutique Hotel | 4 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok |
 | lp65882042 | Phuket Five Fortune Holiday Hotel | 4 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
 | lp6587a194 | The Taksim Royal Beach Hotel | 4 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
 | lp65876e49 | Baan Bua Bt17 By Villacarte | 4 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
@@ -688,10 +688,10 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
-| lp39ce1 | Baros Maldives | 5 | Sırada | — | VH-002 | — |
-| lp597e5 | Constance Moofushi Maldives - All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lp685b1 | Sun Siyam Vilu Reef - All Inclusive | 5 | Sırada | — | VH-002 | — |
-| lpc8489 | Emerald Maldives Resort & Spa - All Inclusive | 5 | Sırada | — | VH-002 | — |
+| lp39ce1 | Baros Maldives | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp597e5 | Constance Moofushi Maldives - All Inclusive | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp685b1 | Sun Siyam Vilu Reef - All Inclusive | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lpc8489 | Emerald Maldives Resort & Spa - All Inclusive | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp3a8a1 | Meeru Maldives Resort Island | 5 | Sırada | — | VH-002 | — |
 | lp36afa | Kurumba Maldives | 5 | Sırada | — | VH-002 | — |
 | lp9060c | Atmosphere Kanifushi - Premium All Inclusive with Free Transfers | 5 | Sırada | — | VH-002 | — |
@@ -898,10 +898,10 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
-| lp3d2ee | Sofitel Barcelona Skipper | 5 | Sırada | — | VH-002 | — |
-| lp6554375a | ME by Meliá Barcelona | 5 | Sırada | — | VH-002 | — |
-| lp1c589 | Majestic Hotel & Spa Barcelona | 5 | Sırada | — | VH-002 | — |
-| lp1f5ed | InterContinental Barcelona | 5 | Sırada | — | VH-002 | — |
+| lp1c589 | Majestic Hotel & Spa Barcelona | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp1f5ed | InterContinental Barcelona | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp3d2ee | Sofitel Barcelona Skipper | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
+| lp6554375a | ME by Meliá Barcelona | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp4c163 | W Barcelona | 5 | Sırada | — | VH-002 | — |
 | lp32181 | Grand Hotel Central, Small Luxury Hotels | 5 | Sırada | — | VH-002 | — |
 | lp1d618 | Lamaro Hotel | 5 | Sırada | — | VH-002 | — |

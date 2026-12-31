@@ -1,0 +1,39 @@
+{
+  "id": "lp39ce1",
+  "name": "Baros Maldives",
+  "address": "PO Box 2015, North Male Atoll",
+  "city": "Male City",
+  "country": "mv",
+  "image": "https://static.cupid.travel/hotels/440909107.jpg",
+  "destination": "maldives",
+  "descriptions": {
+    "en": "Male City, Maldives · Facilities at Baros Maldives include spa, restaurant, and bar. Compare views and in-room amenities for the room type you select.",
+    "de": "Male City, Malediven · Zur Ausstattung von Baros Maldives gehören unter anderem Spa, Restaurant und Bar. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Male City, Maldives · Parmi les prestations de Baros Maldives figurent les options suivantes — spa, restaurant et bar. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Male City, Мальдивы · В числе удобств отеля Baros Maldives — спа, ресторан и бар. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Male City, Maldivas · En Baros Maldives encontrarás opciones como spa, restaurante y bar. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "Male City, المالديف · تشمل مرافق وخدمات Baros Maldives ما يلي — سبا ومطعم وبار. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Male City, Maldivler · Baros Maldives bünyesinde spa, restoran ve bar bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Male City, Maldivas · Em Baros Maldives você encontra opções como spa, restaurante e bar. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Male City, Maldive · Tra i servizi di Baros Maldives figurano spa, ristorante e bar. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "Male City, 马尔代夫 · Baros Maldives 的设施和服务包括水疗中心、餐厅和酒吧。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Male City, Maldiven · Bij Baros Maldives vind je onder meer spa, restaurant en bar. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Male City, Maldivene · På Baros Maldives finner du blant annet spa, restaurant og bar. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Male City, Maldiverna · På Baros Maldives finns bland annat spa, restaurang och bar. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Male City, Maldiverne · På Baros Maldives finder du blandt andet spa, restaurant og bar. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Male City, Malediivit · Majoituspaikan Baros Maldives palveluihin ja varusteluun kuuluvat muun muassa kylpylä, ravintola ja baari. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "Male City, モルディブ · Baros Maldives ではスパ、レストラン、バーなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "Male City, 몰디브 · Baros Maldives의 주요 시설과 서비스에는 스파, 레스토랑 및 바 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Male City, Malediwy · Wśród udogodnień w Baros Maldives są między innymi spa, restauracja i bar. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:50:27.428Z",
+    "description": "Luxurious Villas with Private Pools and Stunning Views Baros Maldives offers elegant villas nestled in palm-shaded glades by a white sandy beach or perched over-water with a private sun deck. Many villas feature a plunge pool and spa bath, providing the ultimate relaxation experience. Exceptional Amenities and Services Each villa boasts an espresso machine, wine, and a mini-bar, along with in-villa entertainment options like a flat-screen TV and iPod dock. Guests can indulge in the Spa, relax at the overwater infinity pool, enjoy water sports, or unwind with yoga sessions. The Villa Host ensures personalized service around the clock for a hassle-free stay. Culinary Delights and Dining Experiences With three restaurants offering fine dining, seafood, and Asian delicacies, guests can savor a variety of flavors. Private dining options include in-villa meals, secluded sandbank dinners, or lagoon deck experiences. The Sails Bar and the sea-view cocktail lounge provide perfect settings for unwinding with drinks. Experience luxury and relaxation at Baros Maldives – book your stay now for an unforgettable getaway.",
+    "descriptionHash": "41bc7cbb21da9a48167281212e156049a6c92ae50545e2c00e2c133b5023cacb",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

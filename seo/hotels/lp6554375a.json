@@ -1,0 +1,39 @@
+{
+  "id": "lp6554375a",
+  "name": "ME by Meliá Barcelona",
+  "address": "Carrer de Casp 1-13",
+  "city": "Barcelona",
+  "country": "es",
+  "image": "https://static.cupid.travel/hotels/334168794.jpg",
+  "destination": "barcelona",
+  "descriptions": {
+    "en": "Barcelona · Facilities at ME by Meliá Barcelona include outdoor pool, spa, restaurant, Wi-Fi, and bar. Compare views and in-room amenities for the room type you select.",
+    "de": "Barcelona · Zur Ausstattung von ME by Meliá Barcelona gehören unter anderem Außenpool, Spa, Restaurant, WLAN und Bar. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Barcelone · Parmi les prestations de ME by Meliá Barcelona figurent les options suivantes — piscine extérieure, spa, restaurant, Wi-Fi et bar. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Барселона · В числе удобств отеля ME by Meliá Barcelona — открытый бассейн, спа, ресторан, Wi-Fi и бар. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Barcelona · En ME by Meliá Barcelona encontrarás opciones como piscina exterior, spa, restaurante, wifi y bar. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "برشلونة · تشمل مرافق وخدمات ME by Meliá Barcelona ما يلي — مسبح خارجي وسبا ومطعم وواي فاي وبار. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Barselona · ME by Meliá Barcelona bünyesinde açık havuz, spa, restoran, Wi-Fi ve bar bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Barcelona · Em ME by Meliá Barcelona você encontra opções como piscina externa, spa, restaurante, Wi-Fi e bar. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Barcellona · Tra i servizi di ME by Meliá Barcelona figurano piscina all’aperto, spa, ristorante, Wi-Fi e bar. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "巴塞罗那 · ME by Meliá Barcelona 的设施和服务包括室外泳池、水疗中心、餐厅、无线网络和酒吧。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Barcelona · Bij ME by Meliá Barcelona vind je onder meer buitenzwembad, spa, restaurant, wifi en bar. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Barcelona · På ME by Meliá Barcelona finner du blant annet utendørsbasseng, spa, restaurant, Wi-Fi og bar. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Barcelona · På ME by Meliá Barcelona finns bland annat utomhuspool, spa, restaurang, wifi och bar. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Barcelona · På ME by Meliá Barcelona finder du blandt andet udendørs pool, spa, restaurant, wi-fi og bar. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Barcelona · Majoituspaikan ME by Meliá Barcelona palveluihin ja varusteluun kuuluvat muun muassa ulkoallas, kylpylä, ravintola, Wi-Fi ja baari. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "バルセロナ · ME by Meliá Barcelona では屋外プール、スパ、レストラン、Wi-Fi、バーなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "바르셀로나 · ME by Meliá Barcelona의 주요 시설과 서비스에는 야외 수영장, 스파, 레스토랑, 와이파이 및 바 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Barcelona · Wśród udogodnień w ME by Meliá Barcelona są między innymi basen odkryty, spa, restauracja, Wi-Fi i bar. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:50:42.176Z",
+    "description": "Elegant Accommodations ME by Meliá Barcelona offers a 5-star hotel experience in Barcelona city center. Guests enjoy a spa and wellness center, a year-round outdoor swimming pool, and a rooftop pool with stunning city views. Dining and Leisure The hotel features a family-friendly restaurant serving Italian and Mediterranean cuisine, a modern bar, and a coffee shop. Additional amenities include a yoga studio, outdoor seating areas, and free WiFi throughout the property. Prime Location Located a few steps from Tivoli Theater and a 7-minute walk to Casa Batllo, the hotel is close to attractions such as Picasso Museum and Barceloneta Beach. Barcelona El Prat Airport is 8.1 mi away, and boating is available in the surroundings. Exceptional Service Highly rated for its attentive staff and excellent service support, the hotel provides a convenient location and excellent facilities, ensuring a memorable stay.",
+    "descriptionHash": "8560bc79c6a96cb5cfbadf987cac70b5e8c145cea58372c6b7e8c92c229ec5c1",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

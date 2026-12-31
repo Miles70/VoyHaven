@@ -1,0 +1,39 @@
+{
+  "id": "lp47406",
+  "name": "Hôtel Elysia by Inwood Hotels",
+  "address": "35 Rue De Berri",
+  "city": "Paris",
+  "country": "fr",
+  "image": "https://static.cupid.travel/hotels/385221902.jpg",
+  "destination": "paris",
+  "descriptions": {
+    "en": "Paris · Facilities at Hôtel Elysia by Inwood Hotels include restaurant, Wi-Fi, and bar. Compare views and in-room amenities for the room type you select.",
+    "de": "Paris · Zur Ausstattung von Hôtel Elysia by Inwood Hotels gehören unter anderem Restaurant, WLAN und Bar. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Paris · Parmi les prestations de Hôtel Elysia by Inwood Hotels figurent les options suivantes — restaurant, Wi-Fi et bar. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Париж · В числе удобств отеля Hôtel Elysia by Inwood Hotels — ресторан, Wi-Fi и бар. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "París · En Hôtel Elysia by Inwood Hotels encontrarás opciones como restaurante, wifi y bar. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "باريس · تشمل مرافق وخدمات Hôtel Elysia by Inwood Hotels ما يلي — مطعم وواي فاي وبار. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Paris · Hôtel Elysia by Inwood Hotels bünyesinde restoran, Wi-Fi ve bar bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Paris · Em Hôtel Elysia by Inwood Hotels você encontra opções como restaurante, Wi-Fi e bar. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Parigi · Tra i servizi di Hôtel Elysia by Inwood Hotels figurano ristorante, Wi-Fi e bar. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "巴黎 · Hôtel Elysia by Inwood Hotels 的设施和服务包括餐厅、无线网络和酒吧。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Parijs · Bij Hôtel Elysia by Inwood Hotels vind je onder meer restaurant, wifi en bar. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Paris · På Hôtel Elysia by Inwood Hotels finner du blant annet restaurant, Wi-Fi og bar. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Paris · På Hôtel Elysia by Inwood Hotels finns bland annat restaurang, wifi och bar. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Paris · På Hôtel Elysia by Inwood Hotels finder du blandt andet restaurant, wi-fi og bar. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Pariisi · Majoituspaikan Hôtel Elysia by Inwood Hotels palveluihin ja varusteluun kuuluvat muun muassa ravintola, Wi-Fi ja baari. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "パリ · Hôtel Elysia by Inwood Hotels ではレストラン、Wi-Fi、バーなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "파리 · Hôtel Elysia by Inwood Hotels의 주요 시설과 서비스에는 레스토랑, 와이파이 및 바 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Paryż · Wśród udogodnień w Hôtel Elysia by Inwood Hotels są między innymi restauracja, Wi-Fi i bar. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:50:44.615Z",
+    "description": "The luxurious Hôtel Elysia is an exclusive Haussmannian-style mansion located in the Champs-Élysées district. Most of the rooms feature a spa bath and a marble fireplace The spacious guest rooms feature high ceilings and stylish furnishings. Each soundproofed room is equipped with a flat-screen TV, a a Malongo coffee machine. The private bathrooms have an art-deco design. Guests can use the hotel’s library, and free Wi-Fi access is available. The restaurant Le Bayadère is elegantly decorated and has a skylight, where a buffet breakfast is served every morning. Guests can relax while enjoying a drink at the bar. The Hôtel Elysia has a central Parisian location close to the famous Champs Élysées, the Galeries LaFayette and Printemps department stores. Private parking is available nearby and the hotel provides a valet parking service. There is also an airport shuttle available Pets are welcome throughout the hotel. An extra cost of 30€ per day per animal will be requested for pets weighing up to 10kg or a surcharge of 60€ for pets weighing more than 10kg.",
+    "descriptionHash": "a42f5d471b04db87bcb8851b19effa6885180903ef448dd8148c15627ad8491e",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

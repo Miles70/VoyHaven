@@ -1,0 +1,39 @@
+{
+  "id": "lp19f1f",
+  "name": "InterContinental Paris Le Grand by IHG",
+  "address": "2 Rue Scribe",
+  "city": "Paris",
+  "country": "fr",
+  "image": "https://static.cupid.travel/hotels/245795558.jpg",
+  "destination": "paris",
+  "descriptions": {
+    "en": "Paris · Facilities at InterContinental Paris Le Grand by IHG include sauna, restaurant, and massage treatments. Compare views and in-room amenities for the room type you select.",
+    "de": "Paris · Zur Ausstattung von InterContinental Paris Le Grand by IHG gehören unter anderem Sauna, Restaurant und Massagen. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Paris · Parmi les prestations de InterContinental Paris Le Grand by IHG figurent les options suivantes — sauna, restaurant et massages. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Париж · В числе удобств отеля InterContinental Paris Le Grand by IHG — сауна, ресторан и массаж. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "París · En InterContinental Paris Le Grand by IHG encontrarás opciones como sauna, restaurante y masajes. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "باريس · تشمل مرافق وخدمات InterContinental Paris Le Grand by IHG ما يلي — ساونا ومطعم وجلسات تدليك. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Paris · InterContinental Paris Le Grand by IHG bünyesinde sauna, restoran ve masaj hizmeti bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Paris · Em InterContinental Paris Le Grand by IHG você encontra opções como sauna, restaurante e massagens. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Parigi · Tra i servizi di InterContinental Paris Le Grand by IHG figurano sauna, ristorante e massaggi. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "巴黎 · InterContinental Paris Le Grand by IHG 的设施和服务包括桑拿、餐厅和按摩服务。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Parijs · Bij InterContinental Paris Le Grand by IHG vind je onder meer sauna, restaurant en massages. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Paris · På InterContinental Paris Le Grand by IHG finner du blant annet badstue, restaurant og massasje. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Paris · På InterContinental Paris Le Grand by IHG finns bland annat bastu, restaurang och massage. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Paris · På InterContinental Paris Le Grand by IHG finder du blandt andet sauna, restaurant og massage. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Pariisi · Majoituspaikan InterContinental Paris Le Grand by IHG palveluihin ja varusteluun kuuluvat muun muassa sauna, ravintola ja hieronta. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "パリ · InterContinental Paris Le Grand by IHG ではサウナ、レストラン、マッサージなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "파리 · InterContinental Paris Le Grand by IHG의 주요 시설과 서비스에는 사우나, 레스토랑 및 마사지 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Paryż · Wśród udogodnień w InterContinental Paris Le Grand by IHG są między innymi sauna, restauracja i masaże. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:50:32.208Z",
+    "description": "Intercontinental Paris Le Grand is located just 100 ft from the Opéra Garnier and Opera Metro Station. It offers 2 restaurants and a health club with sauna and massage treatments. Guest rooms at Le Grand come with satellite and cable TV and internet access. Some rooms also boast a view of the Opera House. Every morning a continental breakfast is served at the Restaurant La Verriere. Cafe de la Paix serves seasonal and traditional cuisine. The hotel is less than a 5 minute walk from the famous department store, Galeries Lafayette. The Avenue des Champs-Elysees is just half a mile away.",
+    "descriptionHash": "40b84ab9f427c55a8cb29bf9438c4e77bfa87ff55375aca25356040183a3c638",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

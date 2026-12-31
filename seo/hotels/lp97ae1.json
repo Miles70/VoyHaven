@@ -1,0 +1,39 @@
+{
+  "id": "lp97ae1",
+  "name": "Novotel Phuket City Phokeethra Hotel",
+  "address": "40/5 Chanajaroen Road, Tambon Talad Yai, Amphur Muang, Phuket, 83000",
+  "city": "Phuket",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/ex_3eafab1d_z.jpg",
+  "destination": "phuket",
+  "descriptions": {
+    "en": "Phuket · Facilities at Novotel Phuket City Phokeethra Hotel include outdoor pool, spa, gym, air conditioning, and restaurant. Compare views and in-room amenities for the room type you select.",
+    "de": "Phuket · Zur Ausstattung von Novotel Phuket City Phokeethra Hotel gehören unter anderem Außenpool, Spa, Fitnessraum, Klimaanlage und Restaurant. Vergleiche Aussicht und Ausstattung der einzelnen Zimmerkategorien.",
+    "fr": "Phuket · Parmi les prestations de Novotel Phuket City Phokeethra Hotel figurent les options suivantes — piscine extérieure, spa, salle de sport, climatisation et restaurant. Comparez la vue et les équipements de chaque catégorie de chambre.",
+    "ru": "Пхукет · В числе удобств отеля Novotel Phuket City Phokeethra Hotel — открытый бассейн, спа, тренажёрный зал, кондиционер и ресторан. Сравните вид из окна и оснащение номеров разных категорий.",
+    "es": "Phuket · En Novotel Phuket City Phokeethra Hotel encontrarás opciones como piscina exterior, spa, gimnasio, aire acondicionado y restaurante. Compara las vistas y el equipamiento de cada tipo de habitación.",
+    "ar": "بوكيت · تشمل مرافق وخدمات Novotel Phuket City Phokeethra Hotel ما يلي — مسبح خارجي وسبا وصالة رياضية وتكييف ومطعم. قارن بين الإطلالات والتجهيزات حسب فئة الغرفة.",
+    "tr": "Phuket · Novotel Phuket City Phokeethra Hotel bünyesinde açık havuz, spa, spor salonu, klima ve restoran bulunuyor. Oda tiplerini karşılaştırırken manzara ve donanım ayrıntılarına bak.",
+    "pt": "Phuket · Em Novotel Phuket City Phokeethra Hotel você encontra opções como piscina externa, spa, academia, ar-condicionado e restaurante. Compare a vista e os itens disponíveis em cada tipo de quarto.",
+    "it": "Phuket · Tra i servizi di Novotel Phuket City Phokeethra Hotel figurano piscina all’aperto, spa, palestra, aria condizionata e ristorante. Confronta la vista e le dotazioni delle varie camere.",
+    "zh": "普吉岛 · Novotel Phuket City Phokeethra Hotel 的设施和服务包括室外泳池、水疗中心、健身房、空调和餐厅。 比较不同房型时，请查看窗外景观、室内设备和所选客房的具体说明。",
+    "nl": "Phuket · Bij Novotel Phuket City Phokeethra Hotel vind je onder meer buitenzwembad, spa, fitnessruimte, airconditioning en restaurant. Vergelijk het uitzicht en de voorzieningen per kamertype.",
+    "nb": "Phuket · På Novotel Phuket City Phokeethra Hotel finner du blant annet utendørsbasseng, spa, treningsrom, klimaanlegg og restaurant. Sammenlign utsikt og fasiliteter for hver romtype.",
+    "sv": "Phuket · På Novotel Phuket City Phokeethra Hotel finns bland annat utomhuspool, spa, gym, luftkonditionering och restaurang. Jämför utsikt och utrustning för varje rumstyp.",
+    "da": "Phuket · På Novotel Phuket City Phokeethra Hotel finder du blandt andet udendørs pool, spa, fitnessrum, aircondition og restaurant. Sammenlign udsigt og faciliteter for hver værelsestype.",
+    "fi": "Phuket · Majoituspaikan Novotel Phuket City Phokeethra Hotel palveluihin ja varusteluun kuuluvat muun muassa ulkoallas, kylpylä, kuntosali, ilmastointi ja ravintola. Vertaa eri huonetyyppien näkymiä ja varustelua.",
+    "ja": "プーケット · Novotel Phuket City Phokeethra Hotel では屋外プール、スパ、ジム、エアコン、レストランなどを利用できます。 客室タイプごとに眺望や室内設備が異なる場合がありますので、予約前にご確認ください。",
+    "ko": "푸껫 · Novotel Phuket City Phokeethra Hotel의 주요 시설과 서비스에는 야외 수영장, 스파, 피트니스 센터, 에어컨 및 레스토랑 등이 있습니다. 객실 유형별로 전망과 실내 편의 시설을 비교해 보세요.",
+    "pl": "Phuket · Wśród udogodnień w Novotel Phuket City Phokeethra Hotel są między innymi basen odkryty, spa, siłownia, klimatyzacja i restauracja. Porównaj widoki i wyposażenie poszczególnych typów pokoi."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2026-12-31T10:50:24.865Z",
+    "description": "Luxurious Spa and Fitness Center : Indulge in massages and body treatments in our full-service spa, or stay active at the 24-hour fitness center and outdoor pool. Dining and Entertainment : Enjoy local and international cuisine with garden views at Amor restaurant. Unwind at one of the 2 stylish bars/lounges with a drink, or opt for 24-hour room service for a cozy night in. Convenience and Comfort : Stay connected with complimentary Wi-Fi, and make use of amenities like concierge services and wedding facilities. Relax in air-conditioned rooms with flat-screen TVs and cozy beds. Experience luxury and comfort at Novotel Phuket City Phokeethra Hotel. Book your stay now for a memorable getaway.",
+    "descriptionHash": "10108d8e9a9db50a6894e9f9f914e7dcdcb8b86ebd009349af7c161164dc1ee5",
+    "reviewBatch": "AUTO-2026-12-31"
+  },
+  "reviewedAt": "2026-12-31",
+  "published": true
+}

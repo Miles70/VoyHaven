@@ -63,7 +63,7 @@ export function buildPages(hotels) {
   }
   for (const h of catalog) {
    const hotel = Object.fromEntries(Object.entries(h).filter(([key]) => !["source", "descriptions"].includes(key)));
-   add(`travel/hotels/${h.id}`, { kind: 'hotel', title: h.name, description: h.descriptions[lang], intro: h.descriptions[lang], hotel, cards: hotelCards.filter((card, i) => catalog[i].destination === h.destination && !card.href.endsWith(`/${h.id}`)).slice(0, 6), cta: { href: `/travel/hotels/${h.id}?lang=${lang}`, title: c.hotelCta }, modified: h.reviewedAt });
+   add(`travel/hotels/${h.id}`, { kind: 'hotel', title: h.name, description: h.descriptions[lang], intro: h.descriptions[lang], hotel, destinationLinks: worldLinks, cards: hotelCards.filter((card, i) => catalog[i].destination === h.destination && !card.href.endsWith(`/${h.id}`)).slice(0, 6), cta: { href: `/travel/hotels/${h.id}?lang=${lang}`, title: c.hotelCta }, modified: h.reviewedAt });
   }
   for (const r of routes) {
    const from = airports[r.from], to = airports[r.to];

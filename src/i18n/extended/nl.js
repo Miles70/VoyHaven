@@ -806,7 +806,7 @@ export default {
       "related": "Andere routes",
       "home": "Home",
       "theme": "Licht / donker",
-      "sourceNote": "De hotelinformatie is afkomstig van de aanbieder. Diensten en extra kosten kunnen per kameraanbieding verschillen.",
+      "sourceNote": "Diensten en extra kosten kunnen per kameraanbieding verschillen.",
       "destinationIntro": "Bekijk hotels in {city} en vergelijk hun ligging en hotelinformatie. Kies je datums om actuele kamerprijzen en voorwaarden te controleren.",
       "airports": "Luchthavens",
       "outbound": "Uitgaande richting",

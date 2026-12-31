@@ -73,11 +73,38 @@ for (const page of pages) {
    assert.ok(withoutScripts.includes(topic.body.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   }
  }
- if (page.kind === 'hotel') assert.ok(withoutScripts.includes(visibleText(page.hotel.address)));
+ if (page.kind === 'hotel') {
+  assert.ok(withoutScripts.includes(visibleText(page.hotel.address)));
+  assert.ok(withoutScripts.includes(visibleText(page.intro)));
+  assert.ok(withoutScripts.includes(visibleText(copy[page.lang].sourceNote)));
+  assert.ok(!/sağlayıcıdan|from the provider|vom Anbieter|du fournisseur|поставщиком|من المورد|del proveedor|do fornecedor|dal fornitore|来自供应商|afkomstig van de aanbieder|leverandøren|leverantören|palveluntarjoajalta|提供元|제공업체/.test(copy[page.lang].sourceNote));
+  assert.ok(page.destinationLinks.length >= 9);
+  assert.ok(page.routeLinks.length >= 10);
+  assert.equal(new Set(page.destinationLinks.map(link=>link.href)).size,page.destinationLinks.length);
+  assert.equal(new Set(page.routeLinks.map(link=>link.href)).size,page.routeLinks.length);
+  for (const link of page.destinationLinks) {
+   const parsed = new URL(link.href, SITE_URL);
+   if (parsed.pathname === '/hotels') {
+    assert.equal(parsed.searchParams.get('lang'),page.lang);
+    assert.ok(parsed.searchParams.get('cityName') && /^[A-Z]{2}$/.test(parsed.searchParams.get('countryCode')));
+   } else assert.ok(paths.has(link.href) && link.href.startsWith('/'+page.lang+'/hotels/'));
+   assert.ok(withoutScripts.includes(`href="${escapeHtml(link.href)}"`));
+  }
+  for(const link of page.routeLinks){
+   assert.ok(paths.has(link.href) && link.href.startsWith('/'+page.lang+'/flights/'));
+   assert.ok(withoutScripts.includes(`href="${link.href}"`));
+  }
+  for(const route of ['lhr-cdg','cdg-bcn','dxb-lhr','ist-fco']) assert.ok(page.routeLinks.some(l=>l.href===`/${page.lang}/flights/${route}`));
+ }
  if (page.kind === 'route') assert.ok(withoutScripts.includes(page.route.from) && withoutScripts.includes(page.route.to));
 }
 assert.equal(await readFile('dist/google2fd19590f23b16c5.html', 'utf8'), await readFile('public/google2fd19590f23b16c5.html', 'utf8'));
 assert.equal(SITE_URL, 'https://voyhaven.com');
+assert.equal(copy.tr.sourceNote,'Hizmetlerin kapsamı ve ek ücretler oda teklifine göre değişebilir.');
+assert.equal(copy.en.sourceNote,'Services and additional charges may vary by room offer.');
+const baros = hotels.find(h=>h.id==='lp39ce1');
+assert.match(baros.descriptions.tr,/su üstü villa seçenekleri.*bazı villalarda küçük havuzlar.*sonsuzluk havuzu/);
+assert.match(baros.descriptions.en,/overwater villas.*some villas.*infinity pool/);
 const shell = await readFile('index.html', 'utf8');
 assert.ok(!/rotavoy/i.test(shell));
 assert.ok(shell.includes('property="og:site_name" content="VoyHaven"'));

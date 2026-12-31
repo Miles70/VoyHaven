@@ -806,7 +806,7 @@ export default {
       "related": "Andre ruter",
       "home": "Hjem",
       "theme": "Lys / mørk",
-      "sourceNote": "Hotellinformasjonen kommer fra leverandøren. Tjenester og tilleggskostnader kan variere mellom romtilbud.",
+      "sourceNote": "Tjenester og tilleggskostnader kan variere mellom romtilbud.",
       "destinationIntro": "Utforsk hoteller i {city} og sammenlign beliggenhet og hotellinformasjon. Velg datoer for å kontrollere aktuelle rompriser og vilkår.",
       "airports": "Flyplasser",
       "outbound": "Utgående retning",

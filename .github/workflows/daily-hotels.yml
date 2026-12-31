@@ -1,7 +1,10 @@
 name: Daily hotel inventory
 on:
   schedule:
+    # Europe/Istanbul: 06:17 primary, 08:37 and 11:47 recovery
     - cron: '17 3 * * *'
+    - cron: '37 5 * * *'
+    - cron: '47 8 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # A queued retry may predate the previous run’s published receipt.
+          ref: master
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -25,6 +30,13 @@ jobs:
       - id: batch
         run: |
           test "$GITHUB_RUN_ATTEMPT" -eq 1 || { echo "Use a fresh dispatch against current master"; exit 1; }
+          today=$(TZ=Europe/Istanbul date +%F)
+          if test -f "seo/inventory/daily/$today.json"; then
+            echo "$today already recorded. No hotel queries or publication." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Keep the prepared patch on the same revision as validation and publication.
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "Stale trigger. Use current master."; exit 1; }
           node scripts/daily-hotel-input.mjs --check
           node scripts/daily-hotel-batch.mjs --check
           node scripts/hotel-progress.mjs

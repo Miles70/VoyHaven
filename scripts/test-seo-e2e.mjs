@@ -63,7 +63,7 @@ try {
   }
   if(width === 1280) {
    await page.goto(`${server.base}/tr/travel/hotels/lp39ce1`);
-   assert.ok(await page.getByText(/su üstü villa seçenekleri.*bazı villalarda küçük havuzlar/).isVisible());
+   assert.ok(await page.getByText(/Beyaz kumlu plaj.*suyun üzerinde.*bazı villalarda küçük havuzlar/).isVisible());
    assert.equal(await page.getByText('Otel bilgileri sağlayıcıdan alınmıştır;', {exact:false}).count(),0);
    const citySearch=page.locator('.seoLinkColumns a[href*="cityName=New+York"], .seoLinkColumns a[href="/tr/hotels/new-york"]');
    const cityHref=await citySearch.getAttribute('href');

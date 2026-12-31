@@ -808,7 +808,7 @@ export default {
       "related": "Inne trasy",
       "home": "Strona główna",
       "theme": "Jasny / ciemny",
-      "sourceNote": "Informacje dotyczą obiektu. Zakres usług i dodatkowe opłaty mogą zależeć od wybranej oferty pokoju.",
+      "sourceNote": "Zakres usług i dodatkowe opłaty mogą zależeć od wybranej oferty pokoju.",
       "destinationIntro": "Poznaj hotele w lokalizacji {city} i porównaj ich położenie oraz opis. Wybierz daty, aby sprawdzić aktualne ceny pokoi i warunki rezerwacji.",
       "airports": "Lotniska",
       "outbound": "Kierunek podróży",

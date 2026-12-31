@@ -685,13 +685,519 @@ export function amenities(description) {
   const ids = evidence.flatMap((pattern,i)=> parts.some(s=>pattern.test(s)) ? [i] : []);
   const first=[26,20,19,1,2,3,0];
   const ordered=[...first.filter(i=>ids.includes(i)),...ids.filter(i=>!first.includes(i))];
-  return ordered.filter(i=>i!==22 || !ids.some(x=>[4,5].includes(x))).slice(0,5);
+  return ordered.filter(i=>i!==22 || !ids.some(x=>[4,5].includes(x))).slice(0,7);
 }
-export function summary(lang, name, area, ids) {
+// Additional detail candidates require explicit supporting source text. These are
+// descriptions of available features, never a promise that every room includes them.
+const detailEvidence = [
+  /\bover[- ]?water villas?\b|\bvillas?\b.{0,150}\b(?:perched|built|set|situated|located) over[- ]?water\b/i, // overwaterVillas
+  /\b(?:some|many|select(?:ed)?|certain) villas? (?:feature|have|include|offer)\s+(?:a\s+)?(?:private |individual )?plunge pools?\b/i, // villaPlunge
+  /\brooftop (?:swimming |unheated |plunge[- ]?)*pool\b|\b(?:swimming |unheated |plunge[- ]?)*pool on the rooftop\b/i, // rooftopPool
+  /\binfinity pool\b/i, // infinityPool
+  /\brooftop terrace\b/i, // rooftopTerrace
+  /\b(?:kids[’']? club|mini club|children[’']?s club|entertainment club for children)\b/i, // kidsClub
+  /\bwater sports\b/i, // waterSports
+  /\b(?:enjoy|go|offers?|activities (?:such as|including))\s+diving\b|\bdiving,\s*and\b/i, // diving
+  /\byoga (?:studio|sessions?|classes|pavilion)\b/i, // yoga
+  /\bbuffet(?:-style)? breakfast\b/i, // buffetBreakfast
+  /\bcoffee shop\b|\bcaf[eé]\b/i, // cafe
+  /\bgames? room\b|\barcade room\b/i, // gamesRoom
+  /\bbowling alley\b/i, // bowling
+  /\b(?:meeting rooms?|conference space)\b/i, // meeting
+  /\bairport shuttle\b|\bshuttle service to the airport\b|\bairport transfers\b/i, // shuttle
+  /\bconcierge(?: services?)?\b/i, // concierge
+  /\b(?:some|certain|selected) rooms? (?:also )?(?:have|feature|offer|boast)\b[^.!?;]{0,70}\b(?:sea|ocean) views?\b|\b(?:some|certain|selected) rooms? (?:also )?(?:have|feature|offer|boast)\b[^.!?;]{0,70}\bviews? of the (?:sea|ocean)\b/i, // seaRoom
+  /\b(?:by|on|along) a white sandy beach\b/i, // beachSetting
+  /\b(?:your own|its own) private outdoor swimming pool\b/i, // villaPrivateOutdoor
+  /\brevolving annex\b/i,
+  /\bseasonal outdoor (?:swimming )?pool\b/i,
+  /\b(?:some|certain|selected) rooms? (?:even )?(?:feature|have|offer)\s+balcon(?:y|ies) or pool views\b/i,
+];
+const detailLabels = {
+  "en": [
+    "overwater villas",
+    "plunge pools in some villas",
+    "a rooftop pool",
+    "an infinity pool",
+    "a rooftop terrace",
+    "a children’s club",
+    "water sports",
+    "diving",
+    "yoga facilities or sessions",
+    "buffet breakfast",
+    "a café",
+    "a games room",
+    "bowling",
+    "meeting or conference facilities",
+    "airport transfers",
+    "concierge service",
+    "sea views in some rooms",
+    "a white sandy beach setting",
+    "a private outdoor pool for the villa",
+    "a revolving annex building",
+    "a seasonal outdoor pool",
+    "balconies or pool views in some rooms"
+  ],
+  "tr": [
+    "su üstü villa seçenekleri",
+    "bazı villalarda küçük havuzlar",
+    "çatı havuzu",
+    "sonsuzluk havuzu",
+    "çatı terası",
+    "çocuk kulübü",
+    "su sporları",
+    "dalış",
+    "yoga alanı veya seansları",
+    "açık büfe kahvaltı",
+    "kafe",
+    "oyun odası",
+    "bowling",
+    "toplantı veya konferans olanakları",
+    "havalimanı transferi",
+    "konsiyerj hizmeti",
+    "bazı odalarda deniz manzarası",
+    "beyaz kumlu plaj çevresi",
+    "villaya ait özel açık havuz",
+    "dönen ek bina",
+    "sezonluk açık havuz",
+    "bazı odalarda balkon veya havuz manzarası"
+  ],
+  "de": [
+    "Wasservillen",
+    "kleine Tauchbecken in einigen Villen",
+    "ein Dachpool",
+    "ein Infinity-Pool",
+    "eine Dachterrasse",
+    "ein Kinderclub",
+    "Wassersport",
+    "Tauchen",
+    "Yoga-Angebote",
+    "Frühstücksbuffet",
+    "ein Café",
+    "ein Spielzimmer",
+    "Bowling",
+    "Tagungs- oder Konferenzräume",
+    "Flughafentransfers",
+    "Concierge-Service",
+    "Meerblick in einigen Zimmern",
+    "eine Lage am weißen Sandstrand",
+    "ein privater Außenpool zur Villa",
+    "ein sich drehendes Nebengebäude",
+    "ein saisonaler Außenpool",
+    "Balkone oder Poolblick in einigen Zimmern"
+  ],
+  "fr": [
+    "des villas sur l’eau",
+    "de petits bassins dans certaines villas",
+    "une piscine sur le toit",
+    "une piscine à débordement",
+    "une terrasse sur le toit",
+    "un club pour enfants",
+    "des sports nautiques",
+    "la plongée",
+    "des espaces ou séances de yoga",
+    "un petit-déjeuner buffet",
+    "un café",
+    "une salle de jeux",
+    "le bowling",
+    "des espaces de réunion ou de conférence",
+    "des transferts aéroport",
+    "un service de conciergerie",
+    "une vue sur la mer dans certaines chambres",
+    "un cadre de plage de sable blanc",
+    "une piscine extérieure privée pour la villa",
+    "un bâtiment annexe rotatif",
+    "une piscine extérieure saisonnière",
+    "des balcons ou une vue sur la piscine dans certaines chambres"
+  ],
+  "es": [
+    "villas sobre el agua",
+    "pequeñas piscinas en algunas villas",
+    "piscina en la azotea",
+    "piscina infinita",
+    "terraza en la azotea",
+    "club infantil",
+    "deportes acuáticos",
+    "buceo",
+    "espacios o sesiones de yoga",
+    "desayuno bufé",
+    "cafetería",
+    "sala de juegos",
+    "bolera",
+    "instalaciones para reuniones o conferencias",
+    "traslados al aeropuerto",
+    "servicio de conserjería",
+    "vistas al mar en algunas habitaciones",
+    "entorno de playa de arena blanca",
+    "piscina exterior privada de la villa",
+    "un edificio anexo giratorio",
+    "piscina exterior de temporada",
+    "balcones o vistas a la piscina en algunas habitaciones"
+  ],
+  "it": [
+    "ville sull’acqua",
+    "piccole piscine in alcune ville",
+    "piscina sul tetto",
+    "piscina a sfioro",
+    "terrazza sul tetto",
+    "miniclub",
+    "sport acquatici",
+    "immersioni",
+    "spazi o sessioni di yoga",
+    "colazione a buffet",
+    "caffetteria",
+    "sala giochi",
+    "bowling",
+    "spazi per riunioni o conferenze",
+    "trasferimenti aeroportuali",
+    "servizio concierge",
+    "vista mare in alcune camere",
+    "un contesto di spiaggia di sabbia bianca",
+    "una piscina all’aperto privata della villa",
+    "un edificio annesso rotante",
+    "piscina all’aperto stagionale",
+    "balconi o vista piscina in alcune camere"
+  ],
+  "pt": [
+    "villas sobre a água",
+    "pequenas piscinas em algumas villas",
+    "piscina na cobertura",
+    "piscina de borda infinita",
+    "terraço na cobertura",
+    "clube infantil",
+    "esportes aquáticos",
+    "mergulho",
+    "espaços ou sessões de ioga",
+    "café da manhã em bufê",
+    "cafeteria",
+    "salão de jogos",
+    "boliche",
+    "espaços para reuniões ou conferências",
+    "traslados ao aeroporto",
+    "serviço de concierge",
+    "vista para o mar em alguns quartos",
+    "ambiente de praia de areia branca",
+    "piscina externa privativa da villa",
+    "um edifício anexo giratório",
+    "piscina externa sazonal",
+    "varandas ou vista da piscina em alguns quartos"
+  ],
+  "ru": [
+    "виллы над водой",
+    "небольшие бассейны в некоторых виллах",
+    "бассейн на крыше",
+    "бассейн-инфинити",
+    "терраса на крыше",
+    "детский клуб",
+    "водные виды спорта",
+    "дайвинг",
+    "зоны или занятия йогой",
+    "завтрак «шведский стол»",
+    "кафе",
+    "игровая комната",
+    "боулинг",
+    "помещения для встреч или конференций",
+    "трансфер из аэропорта или в аэропорт",
+    "услуги консьержа",
+    "вид на море в некоторых номерах",
+    "расположение у белоснежного песчаного пляжа",
+    "частный открытый бассейн при вилле",
+    "вращающийся корпус",
+    "сезонный открытый бассейн",
+    "балконы или вид на бассейн в некоторых номерах"
+  ],
+  "ar": [
+    "فلل فوق الماء",
+    "مسابح صغيرة في بعض الفلل",
+    "مسبح على السطح",
+    "مسبح لا متناهٍ",
+    "تراس على السطح",
+    "نادٍ للأطفال",
+    "رياضات مائية",
+    "غوص",
+    "مرافق أو جلسات يوغا",
+    "إفطار بنظام البوفيه",
+    "مقهى",
+    "غرفة ألعاب",
+    "بولينغ",
+    "مرافق للاجتماعات أو المؤتمرات",
+    "خدمة نقل من وإلى المطار",
+    "خدمة الكونسيرج",
+    "إطلالات على البحر في بعض الغرف",
+    "موقع على شاطئ رملي أبيض",
+    "مسبح خارجي خاص بالفيلا",
+    "مبنى ملحق دوار",
+    "مسبح خارجي موسمي",
+    "شرفات أو إطلالات على المسبح في بعض الغرف"
+  ],
+  "zh": [
+    "水上别墅",
+    "部分别墅配有小型浸水池",
+    "屋顶泳池",
+    "无边泳池",
+    "屋顶露台",
+    "儿童俱乐部",
+    "水上运动",
+    "潜水",
+    "瑜伽场地或课程",
+    "自助早餐",
+    "咖啡馆",
+    "游戏室",
+    "保龄球",
+    "会议设施",
+    "机场接送",
+    "礼宾服务",
+    "部分客房可欣赏海景",
+    "白色沙滩环境",
+    "别墅专属室外泳池",
+    "旋转附楼",
+    "季节性室外泳池",
+    "部分客房设有阳台或泳池景观"
+  ],
+  "ja": [
+    "水上ヴィラ",
+    "一部のヴィラの小型プール",
+    "屋上プール",
+    "インフィニティプール",
+    "屋上テラス",
+    "キッズクラブ",
+    "ウォータースポーツ",
+    "ダイビング",
+    "ヨガの施設やセッション",
+    "ビュッフェ式朝食",
+    "カフェ",
+    "ゲームルーム",
+    "ボウリング",
+    "会議・カンファレンス施設",
+    "空港送迎",
+    "コンシェルジュサービス",
+    "一部客室からの海の眺め",
+    "白い砂浜のロケーション",
+    "ヴィラ専用屋外プール",
+    "回転する別館",
+    "季節営業の屋外プール",
+    "一部客室のバルコニーやプールの眺め"
+  ],
+  "ko": [
+    "수상 빌라",
+    "일부 빌라의 소형 수영장",
+    "루프탑 수영장",
+    "인피니티 풀",
+    "루프탑 테라스",
+    "키즈 클럽",
+    "수상 스포츠",
+    "다이빙",
+    "요가 시설 또는 세션",
+    "조식 뷔페",
+    "카페",
+    "게임룸",
+    "볼링",
+    "회의 또는 콘퍼런스 시설",
+    "공항 이동 서비스",
+    "컨시어지 서비스",
+    "일부 객실의 바다 전망",
+    "백사장 해변 주변 환경",
+    "빌라 전용 야외 수영장",
+    "회전하는 별관 건물",
+    "계절 운영 야외 수영장",
+    "일부 객실의 발코니 또는 수영장 전망"
+  ],
+  "nl": [
+    "watervilla’s",
+    "kleine dompelbaden bij sommige villa’s",
+    "een zwembad op het dak",
+    "een infinitypool",
+    "een dakterras",
+    "een kinderclub",
+    "watersport",
+    "duiken",
+    "yogafaciliteiten of -sessies",
+    "ontbijtbuffet",
+    "een café",
+    "een speelruimte",
+    "bowling",
+    "vergader- of conferentiefaciliteiten",
+    "luchthaventransfers",
+    "conciërgeservice",
+    "zeezicht in sommige kamers",
+    "een ligging aan een wit zandstrand",
+    "een privébuitenzwembad bij de villa",
+    "een draaiend bijgebouw",
+    "een seizoensgebonden buitenzwembad",
+    "balkons of zwembadzicht in sommige kamers"
+  ],
+  "nb": [
+    "villaer over vannet",
+    "små basseng i enkelte villaer",
+    "basseng på taket",
+    "evighetsbasseng",
+    "takterrasse",
+    "barneklubb",
+    "vannsport",
+    "dykking",
+    "yogafasiliteter eller økter",
+    "frokostbuffé",
+    "kafé",
+    "spillrom",
+    "bowling",
+    "møte- eller konferansefasiliteter",
+    "flyplasstransport",
+    "conciergetjeneste",
+    "sjøutsikt fra enkelte rom",
+    "beliggenhet ved en hvit sandstrand",
+    "privat utendørsbasseng ved villaen",
+    "et roterende tilbygg",
+    "sesongåpent utendørsbasseng",
+    "balkong eller bassengutsikt fra enkelte rom"
+  ],
+  "sv": [
+    "villor över vattnet",
+    "små pooler i vissa villor",
+    "pool på taket",
+    "infinitypool",
+    "takterrass",
+    "barnklubb",
+    "vattensporter",
+    "dykning",
+    "yogafaciliteter eller pass",
+    "frukostbuffé",
+    "kafé",
+    "spelrum",
+    "bowling",
+    "mötes- eller konferenslokaler",
+    "flygplatstransfer",
+    "conciergeservice",
+    "havsutsikt från vissa rum",
+    "läge vid en vit sandstrand",
+    "privat utomhuspool vid villan",
+    "en roterande annexbyggnad",
+    "en säsongsöppen utomhuspool",
+    "balkonger eller poolutsikt i vissa rum"
+  ],
+  "da": [
+    "villaer over vandet",
+    "små pools ved nogle villaer",
+    "pool på taget",
+    "infinitypool",
+    "tagterrasse",
+    "børneklub",
+    "vandsport",
+    "dykning",
+    "yogafaciliteter eller sessioner",
+    "morgenmadsbuffet",
+    "café",
+    "spillerum",
+    "bowling",
+    "møde- eller konferencefaciliteter",
+    "lufthavnstransport",
+    "conciergeservice",
+    "havudsigt fra nogle værelser",
+    "beliggenhed ved en hvid sandstrand",
+    "privat udendørs pool ved villaen",
+    "en roterende anneksbygning",
+    "en sæsonåben udendørs pool",
+    "balkoner eller pooludsigt fra nogle værelser"
+  ],
+  "fi": [
+    "veden päällä sijaitsevat huvilat",
+    "pienet altaat joissakin huviloissa",
+    "kattouima-allas",
+    "infinity-allas",
+    "kattoterassi",
+    "lastenkerho",
+    "vesiurheilu",
+    "sukellus",
+    "joogatilat tai -tunnit",
+    "buffetaamiainen",
+    "kahvila",
+    "pelihuone",
+    "keilailu",
+    "kokous- tai konferenssitilat",
+    "lentokenttäkuljetukset",
+    "concierge-palvelu",
+    "merinäköala joistakin huoneista",
+    "sijainti valkoisen hiekkarannan äärellä",
+    "huvilan yksityinen ulkoallas",
+    "pyörivä sivurakennus",
+    "kausiluonteinen ulkoallas",
+    "parveke tai allasnäköala joissakin huoneissa"
+  ],
+  "pl": [
+    "wille nad wodą",
+    "małe baseny w niektórych willach",
+    "basen na dachu",
+    "basen infinity",
+    "taras na dachu",
+    "klub dla dzieci",
+    "sporty wodne",
+    "nurkowanie",
+    "miejsca lub zajęcia jogi",
+    "śniadanie w formie bufetu",
+    "kawiarnia",
+    "pokój gier",
+    "kręgle",
+    "zaplecze spotkań lub konferencji",
+    "transfery lotniskowe",
+    "usługi concierge",
+    "widok na morze w niektórych pokojach",
+    "położenie przy białej, piaszczystej plaży",
+    "prywatny basen zewnętrzny przy willi",
+    "obrotowy budynek aneksu",
+    "sezonowy basen odkryty",
+    "balkony lub widok na basen w niektórych pokojach"
+  ]
+};
+const detailFormats = {
+  "en": "Other highlights include %.",
+  "tr": "Öne çıkan diğer özellikler: %.",
+  "de": "Weitere Besonderheiten sind %.",
+  "fr": "Autres atouts : %.",
+  "es": "Otros aspectos destacados: %.",
+  "it": "Altri punti di interesse: %.",
+  "pt": "Outros destaques: %.",
+  "ru": "Другие особенности: %.",
+  "ar": "ومن المزايا الأخرى: %.",
+  "zh": "其他特色包括%。",
+  "ja": "その他の特徴には%があります。",
+  "ko": "그 밖의 특징으로는 % 등이 있습니다.",
+  "nl": "Andere pluspunten zijn %.",
+  "nb": "Andre høydepunkter: %.",
+  "sv": "Övriga höjdpunkter: %.",
+  "da": "Andre højdepunkter: %.",
+  "fi": "Muita kohokohtia: %.",
+  "pl": "Inne atuty: %."
+};
+const exclusions = /\b(?:not|no|without|closed|unavailable|off.site|renovation|external|public|nearby|near|opposite|adjacent|away|minutes?|miles?)\b/i;
+export function hotelHighlights(description) {
+  const parts = description.replace(/&amp;/gi, '&').split(/[.!?;\n]/);
+  return detailEvidence.flatMap((pattern,i) => parts.some(s => {
+    if (exclusions.test(s) || !pattern.test(s)) return false;
+    // Room-limited claims keep their source qualifier. Other details do not
+    // generalize mentions restricted to only selected room types.
+    if (![1,16,21].includes(i) && /\b(?:some|certain|selected|only)\b/i.test(s)) return false;
+    if (i === 18 && !/\bvilla\b/i.test(description)) return false;
+    return true;
+  }) ? [i] : []);
+}
+export function highlightSentence(lang, ids) {
+  if (!detailLabels[lang] || detailLabels[lang].length !== detailEvidence.length || ids.some(i => !detailLabels[lang][i])) throw Error('Missing hotel highlight translation '+lang);
+  if (!ids.length) return '';
+  return detailFormats[lang].replace('%',()=>new Intl.ListFormat(lang).format(ids.slice(0,3).map(i=>detailLabels[lang][i])));
+}
+
+export function amenitySentence(lang, ids) {
+  const {terms}=locales[lang];
+  if (!ids.length || ids.some(i=>!terms[i])) throw Error('Missing amenity translation '+lang);
+  return detailFormats[lang].replace('%',()=>new Intl.ListFormat(lang).format(ids.slice(0,3).map(i=>terms[i])));
+}
+
+export function summary(lang, name, area, ids, description = '') {
   const {format,tips,terms} = locales[lang];
   if (terms.length !== evidence.length || ids.some(i=>!terms[i])) throw Error('Missing hotel translation '+lang);
-  const options = new Intl.ListFormat(lang).format(ids.map(i=>terms[i]));
+  const highlights = hotelHighlights(description);
+  // Keep summaries concise and avoid a long generic amenities list when specific details are available.
+  const options = new Intl.ListFormat(lang).format(ids.slice(0, highlights.length ? 5 : 7).map(i=>terms[i]));
   const tip = ids.includes(0) && ids.some(i=>[4,5,22].includes(i)) ? 0 :
     ids.some(i=>[17,21].includes(i)) ? 2 : 1;
-  return area+' · '+format.replace('%',()=>options).replace('@',()=>name)+' '+tips[tip];
+  return area+' · '+format.replace('%',()=>options).replace('@',()=>name)+' '+(highlightSentence(lang, highlights) || tips[tip]);
 }

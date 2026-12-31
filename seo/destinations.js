@@ -53,6 +53,14 @@ const namesByLanguage = {
 regions.forEach(([slug,country],i) => destinations.push({slug,country,
   names:Object.fromEntries(Object.entries(namesByLanguage).map(([lang,line])=>[lang,line.split('|')[i]]))}));
 
+// These well-known airport pairs open date-specific searches; no direct-flight or schedule claims.
+for (const [code,slug,airport] of [['CDG','paris','Paris Charles de Gaulle Airport'],
+  ['BCN','barcelona','Josep Tarradellas Barcelona–El Prat Airport'], ['FCO','rome','Rome Fiumicino Airport']]) {
+  airports[code] = {names:destinations.find(d=>d.slug===slug).names,airport};
+}
+routes.push({from:'FRA',to:'AYT'},{from:'DXB',to:'IST'},{from:'AYT',to:'LHR'},
+  {from:'LHR',to:'CDG'},{from:'CDG',to:'BCN'},{from:'DXB',to:'LHR'},{from:'IST',to:'FCO'});
+
 // Always allow searches by city. A permanent landing page still requires reviewed profiles.
 export function worldCities(language) {
   return destinations.filter(d => d.slug !== 'maldives').map(d => ({

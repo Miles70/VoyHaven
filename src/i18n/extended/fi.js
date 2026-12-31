@@ -806,7 +806,7 @@ export default {
       "related": "Muut reitit",
       "home": "Etusivu",
       "theme": "Valkoinen / pimeä",
-      "sourceNote": "Hotellitiedot ovat palveluntarjoajalta. Palvelut ja lisämaksut voivat vaihdella huonetarjouksittain.",
+      "sourceNote": "Palvelut ja lisämaksut voivat vaihdella huonetarjouksittain.",
       "destinationIntro": "Tutustu kohteen {city} hotelleihin ja vertaa sijaintia sekä hotellitietoja. Valitse päivät tarkistaaksesi ajantasaiset huonehinnat ja ehdot.",
       "airports": "Lentokentät",
       "outbound": "Ulkopuolinen suunta",

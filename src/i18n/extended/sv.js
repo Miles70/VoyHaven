@@ -806,7 +806,7 @@ export default {
       "related": "Andra vägar",
       "home": "Hem",
       "theme": "Ljus / mörkt",
-      "sourceNote": "Hotellinformationen kommer från leverantören. Tjänster och extra avgifter kan variera mellan rumserbjudanden.",
+      "sourceNote": "Tjänster och extra avgifter kan variera mellan rumserbjudanden.",
       "destinationIntro": "Utforska hotell i {city} och jämför lägen och hotellinformation. Välj datum för att kontrollera aktuella rumspriser och villkor.",
       "airports": "Flygplatser",
       "outbound": "Utgående riktning",

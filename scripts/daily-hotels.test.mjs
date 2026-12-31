@@ -1,7 +1,7 @@
 import {dailySelection} from './hotel-rotation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {amenities,summary} from './hotel-copy.mjs';
+import {amenities,summary,hotelHighlights,highlightSentence} from './hotel-copy.mjs';
 import {supportedLanguages} from '../shared/languages.js';
 import {destinations} from '../seo/destinations.js';
 import {readFileSync} from 'node:fs';
@@ -38,4 +38,19 @@ test('Daily rotation respects destination caps, pauses Antalya and rotates after
   const few=tasks.filter(r=>r.slug==='dubai').slice(0,2);
   assert.deepEqual(dailySelection(few,new Map()),[]);
   assert.deepEqual(dailySelection(few,new Map([['dubai',3]])),few);
+});
+
+test('Hotel detail claims are explicit, qualified and localized',()=>{
+  assert.deepEqual(hotelHighlights('No rooftop pool. A nearby cafe. There is a closed kids club. Some rooms feature a rooftop pool.'),[]);
+  const source='Villas perched over-water with private sun decks. Many villas feature a plunge pool and spa bath. Enjoy an infinity pool.';
+  const ids=hotelHighlights(source);
+  assert.deepEqual(ids,[0,1,3]);
+  assert.match(highlightSentence('tr',ids),/su üstü villa seçenekleri.*bazı villalarda küçük havuzlar.*sonsuzluk havuzu/);
+  assert.match(highlightSentence('en',ids),/overwater villas.*some villas.*infinity pool/);
+  assert.match(highlightSentence('en',hotelHighlights('A seasonal outdoor swimming pool. Some rooms even feature balconies or pool views.')),/seasonal.*some rooms/);
+  for(const lang of supportedLanguages){
+    const t=summary(lang,'Test Hotel','Location',[9,15,23],source);
+    assert(t.includes('Test Hotel') && !/undefined|%|@/.test(t));
+    assert(t.includes(highlightSentence(lang,ids)));
+  }
 });

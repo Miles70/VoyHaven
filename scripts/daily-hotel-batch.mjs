@@ -46,7 +46,7 @@ for(const [index,raw] of input.entries()) {
   if (facts.length<3) {hold('Yeterli doğrulanabilir özellik yok');continue;}
   const descriptions = Object.fromEntries(languagesForBuild.map(lang=>{
     const location=area.slug==='maldives' ? city+', '+area.names[lang] : area.names[lang];
-    return [lang,summary(lang,name,location,facts)];
+    return [lang,summary(lang,name,location,facts,description.replaceAll(name,''))];
   }));
   const source={provider:'Nuitee/LiteAPI',environment:'production',fetchedAt,description,
     descriptionHash:createHash('sha256').update(description).digest('hex'),reviewBatch:tag};

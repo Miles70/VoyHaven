@@ -61,6 +61,24 @@ try {
    await page.waitForURL(url => url.pathname === '/hotels' && url.searchParams.get('countryCode') === 'AE');
    await page.locator('.travelSearchGrid input[value="Dubai"]').first().waitFor({ state: 'visible' });
   }
+  if(width === 1280) {
+   await page.goto(`${server.base}/tr/travel/hotels/lp39ce1`);
+   assert.ok(await page.getByText(/su üstü villa seçenekleri.*bazı villalarda küçük havuzlar/).isVisible());
+   assert.equal(await page.getByText('Otel bilgileri sağlayıcıdan alınmıştır;', {exact:false}).count(),0);
+   const citySearch=page.locator('.seoLinkColumns a[href*="cityName=New+York"], .seoLinkColumns a[href="/tr/hotels/new-york"]');
+   const cityHref=await citySearch.getAttribute('href');
+   await citySearch.click();
+   if(cityHref.includes('?')) {
+    await page.waitForURL(url=>url.pathname === '/hotels' && url.searchParams.get('countryCode') === 'US' && url.searchParams.get('lang') === 'tr');
+    await page.locator('.travelSearchGrid input[value="New York"]').first().waitFor({state:'visible'});
+   } else await page.waitForURL('**/tr/hotels/new-york');
+   await page.goto(`${server.base}/tr/travel/hotels/lp39ce1`);
+   await page.locator('.seoLinkColumns a[href="/tr/flights/lhr-cdg"]').click();
+   assert.ok((await page.locator('h1').innerText()).includes('Paris'));
+   await page.locator('.seoCta').click();
+   await page.waitForURL(url=>url.pathname === '/flights' && url.searchParams.get('origin') === 'LHR' && url.searchParams.get('destination') === 'CDG' && url.searchParams.get('lang') === 'tr');
+   await page.locator('.flightSearchForm').waitFor();
+  }
   await page.goto(`${server.base}/tr/travel/hotels/lp55de7`);
   await page.getByRole('button', { name: copy.tr.theme }).click();
   await page.locator('.seoDark').waitFor();

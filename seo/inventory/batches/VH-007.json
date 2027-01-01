@@ -1,0 +1,55 @@
+{
+  "batch": "VH-007",
+  "fetchedAt": "2027-01-01",
+  "pages": [],
+  "phuketCoastalResorts": [
+    {
+      "query": "Katathani Phuket Beach Resort",
+      "id": "lp36162",
+      "name": "Katathani Phuket Beach Resort - SHA Extra Plus",
+      "city": "Kata Beach",
+      "country": "th",
+      "address": "14 Kata Noi Road",
+      "latitude": 7.807103,
+      "longitude": 98.299747,
+      "main_photo": "https://static.cupid.travel/hotels/251169832.jpg",
+      "stars": 5,
+      "primaryHotelId": null,
+      "deletedAt": null,
+      "beach": "Kata Noi",
+      "officialSource": "https://www.katathani.com/"
+    },
+    {
+      "query": "The Nai Harn",
+      "id": "lp80ccb",
+      "name": "The Nai Harn",
+      "city": "Nai Harn Beach",
+      "country": "th",
+      "address": "23/3 Vises Road",
+      "latitude": 7.778346,
+      "longitude": 98.303073,
+      "main_photo": "https://static.cupid.travel/hotels/304535249.jpg",
+      "stars": 5,
+      "primaryHotelId": null,
+      "deletedAt": null,
+      "beach": "Nai Harn",
+      "officialSource": "https://www.thenaiharn.com/"
+    },
+    {
+      "query": "Angsana Laguna Phuket",
+      "id": "lp2276a",
+      "name": "Angsana Laguna Phuket",
+      "city": "Bang Tao Beach",
+      "country": "th",
+      "address": "10 Moo 4 Srisoonthorn Road",
+      "latitude": 8.005161,
+      "longitude": 98.297853,
+      "main_photo": "https://static.cupid.travel/hotels/592320419.jpg",
+      "stars": 5,
+      "primaryHotelId": null,
+      "deletedAt": null,
+      "beach": "Bang Tao",
+      "officialSource": "https://www.angsana.com/thailand/laguna-phuket"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {supportedLanguages as languagesForBuild} from '../shared/languages.js';
 import {eligibleHotel} from '../seo/model.js';
 import {destinations} from '../seo/destinations.js';
 import {candidates,catalog,selectionMode} from './hotel-progress.mjs';
+import {verifiedResortLocation} from './hotel-rotation.mjs';
 import {amenities,summary} from './hotel-copy.mjs';
 
 const read = async file => JSON.parse(await readFile(file,'utf8'));
@@ -35,7 +36,7 @@ for(const [index,raw] of input.entries()) {
     results.push({id,area:c.slug,reason});
   };
   if(raw.missing || raw.deleted || (raw.primary && raw.primary!==id)) {hold('Silinmiş veya başka kimliğe bağlı');continue;}
-  if(!area || !city || country?.toUpperCase()!==area.country || normalize(city)!==normalize(c.city)
+  if(!area || (c.coastalResort && !verifiedResortLocation(c,raw)) || !city || country?.toUpperCase()!==area.country || normalize(city)!==normalize(c.city)
       || normalize(name)!==normalize(c.name) || !address?.trim() || !description || description.length<100
       || /[<>\r\n]/.test(name+address+city) || /https?:|www\./i.test(name+address+city)) {
     hold('Kaynak bilgisi, ad veya konum incelemesi');continue;

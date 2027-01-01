@@ -1,10 +1,10 @@
 # VoyHaven · Otel SEO takibi
 
-**58 / 484 katalogda** · 426 eksik · 1044 uygun dil sayfası · 1120 farklı tesis kimliği
+**58 / 484 katalogda** · 426 eksik · 1044 uygun dil sayfası · 1123 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
-İşlenen partiler — VH-002, VH-006 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
+İşlenen partiler — VH-002, VH-006, VH-007 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
 
 [Son otomasyon kaydı](daily/2027-01-01.json)
 
@@ -26,16 +26,16 @@ Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyo
 | --- | --- | --- | --- |
 | bangkok | lp1c0bc | Shangri-La Bangkok | Sırada |
 | istanbul | lp65572390 | Address Istanbul | Sırada |
-| phuket | lp6556d527 | Ratri Hotel Phuket Old Town | Sırada |
+| phuket | lp36162 | Katathani Phuket Beach Resort - SHA Extra Plus | Sırada |
 | bangkok | lp7b7ae | Amara Bangkok Hotel | Sırada |
 | istanbul | lp6a1c2 | Radisson Blu Hotel, Istanbul Sisli | Sırada |
-| phuket | lpc6dfd | Grand Supicha City Hotel | Sırada |
+| phuket | lp80ccb | The Nai Harn | Sırada |
 | bangkok | lp1f491 | Banyan Tree Bangkok | Sırada |
 | istanbul | lp9db20 | Fairmont Quasar Istanbul Hotel | Sırada |
-| phuket | lp65580a2b | Bedline Hotel | Sırada |
+| phuket | lp2276a | Angsana Laguna Phuket | Sırada |
 | bangkok | lp65555e4f | Sindhorn Kempinski Hotel Bangkok | Sırada |
 | istanbul | lp62fbd | Rixos Pera Istanbul - Nickelodeon Play Access | Sırada |
-| phuket | lp657b2693 | Arco Phuket Town | Sırada |
+| phuket | lp6556d527 | Ratri Hotel Phuket Old Town | Sırada |
 
 ## İlk etap
 
@@ -596,6 +596,9 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp84dda | Blu Monkey Hub and Hotel Phuket | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp97ae1 | Novotel Phuket City Phokeethra Hotel | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lpa0e33 | ibis Styles Phuket City Hotel | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
+| lp36162 | Katathani Phuket Beach Resort - SHA Extra Plus | 5 | Sırada | — | VH-007 | — |
+| lp80ccb | The Nai Harn | 5 | Sırada | — | VH-007 | — |
+| lp2276a | Angsana Laguna Phuket | 5 | Sırada | — | VH-007 | — |
 | lp6556d527 | Ratri Hotel Phuket Old Town | 3 | Sırada | — | VH-002 | — |
 | lpc6dfd | Grand Supicha City Hotel | 3 | Sırada | — | VH-002 | — |
 | lp65580a2b | Bedline Hotel | 3 | Sırada | — | VH-002 | — |
@@ -626,9 +629,9 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp656c56ab | Chamemon Bed Phuket Town | 3 | Sırada | — | VH-002 | — |
 | lpf5d1d | Nine Inn at Town | 3 | Sırada | — | VH-002 | — |
 | lp219c69 | Little Bird Phuket | 3 | Sırada | — | VH-002 | — |
-| lp824a0 | Sabaidee Residence | 3 | Sırada | — | VH-002 | — |
-| lp97f40 | The Rommanee Boutique Guesthouse | 3 | Sırada | — | VH-002 | — |
-| lpd6f22 | Befine Guesthouse | 3 | Sırada | — | VH-002 | — |
+| lp824a0 | Sabaidee Residence | 3 | Yedek | — | VH-002 | — |
+| lp97f40 | The Rommanee Boutique Guesthouse | 3 | Yedek | — | VH-002 | — |
+| lpd6f22 | Befine Guesthouse | 3 | Yedek | — | VH-002 | — |
 | lpda287 | Baan Rachapuek | 3 | Yedek | — | VH-002 | — |
 | lp65575676 | TP House @town | 3 | Yedek | — | VH-002 | — |
 | lpa1fe8 | The urban room | 3 | Yedek | — | VH-002 | — |

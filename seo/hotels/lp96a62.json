@@ -1,0 +1,39 @@
+{
+  "id": "lp96a62",
+  "name": "SKYVIEW Hotel Bangkok - Sukhumvit",
+  "address": "12 Sukhumvit Soi 24 Klongton",
+  "city": "Bangkok",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/80440988.jpg",
+  "destination": "bangkok",
+  "descriptions": {
+    "en": "Between outings in Bangkok, make SKYVIEW Hotel Bangkok - Sukhumvit your base and take advantage of a bar and a terrace. The hotel also offers a fitness room and a swimming pool.",
+    "de": "Entdecke Bangkok in deinem Tempo und nutze bei deinem Aufenthalt in SKYVIEW Hotel Bangkok - Sukhumvit Bar und Terrasse. Das Hotel bietet zudem Fitnessraum und Pool.",
+    "fr": "Explore Bangkok à ton rythme et profite de services tels que bar et terrasse lors de ton séjour chez SKYVIEW Hotel Bangkok - Sukhumvit. L’hôtel dispose aussi de services tels que salle de sport et piscine.",
+    "ru": "Исследуй Бангкок в своём темпе, остановившись в SKYVIEW Hotel Bangkok - Sukhumvit, где есть бар и терраса. В отеле также доступны тренажёрный зал и бассейн.",
+    "es": "Explora Bangkok a tu ritmo y aprovecha bar y terraza durante tu estancia en SKYVIEW Hotel Bangkok - Sukhumvit. El hotel ofrece además gimnasio y piscina.",
+    "ar": "استكشف بانكوك على وتيرتك الخاصة واستفد خلال إقامتك في SKYVIEW Hotel Bangkok - Sukhumvit من مرافق مثل بار وتراس. يقدم الفندق أيضًا خيارات مثل صالة رياضية ومسبح.",
+    "tr": "Bangkok gezisinde konaklamanı SKYVIEW Hotel Bangkok - Sukhumvit ile planlayabilir, bar ve teras gibi olanaklardan yararlanabilirsin. Bunun yanında spor salonu ve yüzme havuzu gibi olanaklar da sunuluyor.",
+    "pt": "Explore Bangkok no seu ritmo e aproveite bar e terraço durante a estadia em SKYVIEW Hotel Bangkok - Sukhumvit. O hotel oferece ainda academia e piscina.",
+    "it": "Esplora Bangkok come preferisci e approfitta di bar e terrazza durante il soggiorno da SKYVIEW Hotel Bangkok - Sukhumvit. La struttura offre inoltre palestra e piscina.",
+    "zh": "把SKYVIEW Hotel Bangkok - Sukhumvit作为探索曼谷时的住宿选择，在旅途中还可利用酒吧和露台等设施。 另外，住宿还提供健身房和游泳池等设施。",
+    "nl": "Verken Bangkok op je eigen tempo en maak tijdens je verblijf bij SKYVIEW Hotel Bangkok - Sukhumvit gebruik van bar en terras. Het hotel biedt bovendien fitnessruimte en zwembad.",
+    "nb": "Utforsk Bangkok i ditt eget tempo og benytt bar og terrasse under oppholdet på SKYVIEW Hotel Bangkok - Sukhumvit. Hotellet tilbyr også treningsrom og basseng.",
+    "sv": "Utforska Bangkok i din egen takt och ta del av bar och terrass under vistelsen på SKYVIEW Hotel Bangkok - Sukhumvit. Hotellet erbjuder även gym och pool.",
+    "da": "Udforsk Bangkok i dit eget tempo, og benyt bar og terrasse under opholdet på SKYVIEW Hotel Bangkok - Sukhumvit. Hotellet tilbyder også fitnessrum og pool.",
+    "fi": "Tutustu kohteeseen Bangkok omaan tahtiisi ja hyödynnä majoituspaikan SKYVIEW Hotel Bangkok - Sukhumvit tarjoamat mukavuudet, kuten baari ja terassi. Hotelli tarjoaa lisäksi esimerkiksi kuntosali ja uima-allas.",
+    "ja": "バンコクを自分のペースで巡りながら、SKYVIEW Hotel Bangkok - Sukhumvitでバー、テラスなどを利用できる滞在を計画してみてください。 ホテルにはジム、プールなどもあります。",
+    "ko": "방콕을 여유롭게 둘러보며 SKYVIEW Hotel Bangkok - Sukhumvit에 머무는 동안 바 및 테라스 등의 시설을 이용할 수 있습니다. 호텔에서는 피트니스 센터 및 수영장 등도 제공합니다.",
+    "pl": "Zwiedzaj Bangkok we własnym tempie, korzystając w SKYVIEW Hotel Bangkok - Sukhumvit z udogodnień takich jak bar i taras. Hotel oferuje również takie udogodnienia jak siłownia i basen."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:10.709Z",
+    "description": "Luxurious Accommodation with Stunning Views Located just a short walk from Phrom Phong BTS Station and The Emporium Shopping Mall, SKYVIEW Hotel Bangkok offers a luxurious stay with breathtaking views of the city skyline or a lush park. Each room is equipped with modern amenities, key card access, and personalized temperature control. Some rooms even feature a living room and fully-fitted kitchen for added comfort. Relaxation and Recreation Guests can unwind at Liquid, a stylish pool bar offering a variety of drinks and cocktails, or take a dip in the outdoor salt water swimming pool. The sunbathing terrace is perfect for soaking up the sun. For fitness enthusiasts, the 24-hour gym is equipped with top-notch machines to keep you in shape during your stay. Convenient Location and Exceptional Service With easy access to transportation services, guests can explore Bangkok effortlessly. The hotel's proximity to shopping centers and attractions makes it an ideal choice for travelers. Plus, the attentive staff, available 24/7, ensures a seamless and enjoyable stay. Book your stay at SKYVIEW Hotel Bangkok for a memorable experience!",
+    "descriptionHash": "9e73bd7c4ede85064d91151e008915824b50ab3bdb58d4266218ab066ea40bb3",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

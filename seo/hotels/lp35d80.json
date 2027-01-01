@@ -1,0 +1,39 @@
+{
+  "id": "lp35d80",
+  "name": "lebua at State Tower",
+  "address": "State Tower 1055 Silom Road, Bangrak",
+  "city": "Bangkok",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/494994218.jpg",
+  "destination": "bangkok",
+  "descriptions": {
+    "en": "Between outings in Bangkok, make lebua at State Tower your base and take advantage of a restaurant and Wi-Fi. The hotel also offers balconies.",
+    "de": "Entdecke Bangkok in deinem Tempo und nutze bei deinem Aufenthalt in lebua at State Tower Restaurant und WLAN. Das Hotel bietet zudem Balkon.",
+    "fr": "Explore Bangkok à ton rythme et profite de services tels que restaurant et Wi-Fi lors de ton séjour chez lebua at State Tower. L’hôtel dispose aussi de services tels que balcon.",
+    "ru": "Исследуй Бангкок в своём темпе, остановившись в lebua at State Tower, где есть ресторан и Wi-Fi. В отеле также доступны балкон.",
+    "es": "Explora Bangkok a tu ritmo y aprovecha restaurante y wifi durante tu estancia en lebua at State Tower. El hotel ofrece además balcón.",
+    "ar": "استكشف بانكوك على وتيرتك الخاصة واستفد خلال إقامتك في lebua at State Tower من مرافق مثل مطعم وواي فاي. يقدم الفندق أيضًا خيارات مثل شرفة.",
+    "tr": "Bangkok gezisinde konaklamanı lebua at State Tower ile planlayabilir, restoran ve Wi-Fi gibi olanaklardan yararlanabilirsin. Bunun yanında balkon gibi olanaklar da sunuluyor.",
+    "pt": "Explore Bangkok no seu ritmo e aproveite restaurante e Wi-Fi durante a estadia em lebua at State Tower. O hotel oferece ainda varanda.",
+    "it": "Esplora Bangkok come preferisci e approfitta di ristorante e Wi-Fi durante il soggiorno da lebua at State Tower. La struttura offre inoltre balcone.",
+    "zh": "把lebua at State Tower作为探索曼谷时的住宿选择，在旅途中还可利用餐厅和无线网络等设施。 另外，住宿还提供阳台等设施。",
+    "nl": "Verken Bangkok op je eigen tempo en maak tijdens je verblijf bij lebua at State Tower gebruik van restaurant en wifi. Het hotel biedt bovendien balkon.",
+    "nb": "Utforsk Bangkok i ditt eget tempo og benytt restaurant og Wi-Fi under oppholdet på lebua at State Tower. Hotellet tilbyr også balkong.",
+    "sv": "Utforska Bangkok i din egen takt och ta del av restaurang och wifi under vistelsen på lebua at State Tower. Hotellet erbjuder även balkong.",
+    "da": "Udforsk Bangkok i dit eget tempo, og benyt restaurant og wi-fi under opholdet på lebua at State Tower. Hotellet tilbyder også altan.",
+    "fi": "Tutustu kohteeseen Bangkok omaan tahtiisi ja hyödynnä majoituspaikan lebua at State Tower tarjoamat mukavuudet, kuten ravintola ja Wi-Fi. Hotelli tarjoaa lisäksi esimerkiksi parveke.",
+    "ja": "バンコクを自分のペースで巡りながら、lebua at State Towerでレストラン、Wi-Fiなどを利用できる滞在を計画してみてください。 ホテルにはバルコニーなどもあります。",
+    "ko": "방콕을 여유롭게 둘러보며 lebua at State Tower에 머무는 동안 레스토랑 및 와이파이 등의 시설을 이용할 수 있습니다. 호텔에서는 발코니 등도 제공합니다.",
+    "pl": "Zwiedzaj Bangkok we własnym tempie, korzystając w lebua at State Tower z udogodnień takich jak restauracja i Wi-Fi. Hotel oferuje również takie udogodnienia jak balkon."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:34.574Z",
+    "description": "Luxurious Accommodation with Stunning Views Experience 5-star luxury at lebua at State Tower in Bangkok. Enjoy city views from your private balcony and unwind in rooms equipped with modern amenities like flat-screen TVs and free WiFi. World-Class Dining Options Savor a variety of cuisines at our on-site restaurant, offering Chinese, French, and Indian dishes. Special dietary needs? We've got you covered with vegetarian, vegan, and gluten-free options available upon request. Convenient Location and Exceptional Services Located near top attractions like Gaysorn Village and Lumpini Park, our hotel also offers a range of services including airport transfers, a fitness center, and a 24-hour front desk. Book your stay at lebua at State Tower for a truly unforgettable experience.",
+    "descriptionHash": "b2606bc28fe3692709819a807c9bbb19e1eae18f4066dc82ac0639e06d5fd8ea",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

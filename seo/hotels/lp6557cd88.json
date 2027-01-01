@@ -1,0 +1,39 @@
+{
+  "id": "lp6557cd88",
+  "name": "Ascott Thonglor Bangkok",
+  "address": "1, Soi Sukhumvit 59 (Boonchana) Klong Tan Nua, Wattana",
+  "city": "Bangkok",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/353173521.jpg",
+  "destination": "bangkok",
+  "descriptions": {
+    "en": "Make time for yourself on your Bangkok trip at Ascott Thonglor Bangkok, where a sauna and an outdoor pool can be part of your day. During your stay, you can also enjoy a fitness room and air conditioning.",
+    "de": "Nimm dir auf deiner Reise nach Bangkok Zeit für dich: Bei Ascott Thonglor Bangkok stehen dir Sauna und Außenpool zur Verfügung. Während deines Aufenthalts kannst du auch Angebote wie Fitnessraum und Klimaanlage nutzen.",
+    "fr": "Lors de ton voyage à Bangkok, prends le temps de souffler chez Ascott Thonglor Bangkok, avec des options comme sauna et piscine extérieure. Durant ton séjour, profite aussi des possibilités telles que salle de sport et climatisation.",
+    "ru": "Во время поездки в Бангкок найди время для отдыха в Ascott Thonglor Bangkok: здесь есть сауна и открытый бассейн. Во время отдыха можно воспользоваться такими возможностями, как тренажёрный зал и кондиционер.",
+    "es": "En tu viaje a Bangkok, reserva un momento para desconectar en Ascott Thonglor Bangkok, con sauna y piscina exterior. Durante tu estancia, podrás disfrutar de opciones como gimnasio y aire acondicionado.",
+    "ar": "خصص وقتًا للاسترخاء خلال رحلتك إلى بانكوك في Ascott Thonglor Bangkok، مع خيارات مثل ساونا ومسبح خارجي. يمكنك خلال إقامتك الاستمتاع كذلك بخيارات مثل صالة رياضية وتكييف.",
+    "tr": "Sauna ve açık havuz gibi olanaklar sunan Ascott Thonglor Bangkok, Bangkok gezisinin ardından dinlenmek isteyenler için hoş bir seçenek. Konaklaman boyunca spor salonu ve klima gibi olanaklardan da yararlanabilirsin.",
+    "pt": "Na sua viagem a Bangkok, reserve um momento para relaxar em Ascott Thonglor Bangkok, com sauna e piscina externa. Durante a estadia, aproveite também opções como academia e ar-condicionado.",
+    "it": "Durante il viaggio a Bangkok, concediti un momento di pausa da Ascott Thonglor Bangkok, con sauna e piscina all’aperto. Durante il soggiorno puoi usufruire anche di opzioni come palestra e aria condizionata.",
+    "zh": "在曼谷旅行时，不妨在Ascott Thonglor Bangkok放慢节奏，体验桑拿和室外泳池等休闲选择。 入住期间，还可体验健身房和空调等选择。",
+    "nl": "Neem tijdens je reis naar Bangkok even tijd voor jezelf bij Ascott Thonglor Bangkok, met sauna en buitenzwembad. Tijdens je verblijf kun je ook gebruikmaken van mogelijkheden zoals fitnessruimte en airconditioning.",
+    "nb": "Ta deg tid til å koble av på reisen til Bangkok på Ascott Thonglor Bangkok, med badstue og utendørsbasseng. Under oppholdet kan du dessuten benytte muligheter som treningsrom og klimaanlegg.",
+    "sv": "Ta en paus under resan till Bangkok på Ascott Thonglor Bangkok, där du hittar bastu och utomhuspool. Under vistelsen kan du även ta del av alternativ som gym och luftkonditionering.",
+    "da": "Tag dig tid til at slappe af på rejsen til Bangkok på Ascott Thonglor Bangkok, med sauna og udendørs pool. Under opholdet kan du desuden benytte muligheder som fitnessrum og aircondition.",
+    "fi": "Varaa matkallasi kohteeseen Bangkok hetki rentoutumiselle majoituspaikassa Ascott Thonglor Bangkok, jossa on esimerkiksi sauna ja ulkoallas. Loman aikana voit nauttia myös mukavuuksista, kuten kuntosali ja ilmastointi.",
+    "ja": "バンコクへの旅では、Ascott Thonglor Bangkokのサウナ、屋外プールなどを利用して、ひと息つく時間も作れます。 滞在中はジム、エアコンなども楽しめます。",
+    "ko": "방콕 여행 중 잠시 쉬어가고 싶다면, Ascott Thonglor Bangkok의 사우나 및 야외 수영장 등을 이용해 여유를 즐길 수 있습니다. 숙박 중 피트니스 센터 및 에어컨 등도 이용할 수 있습니다.",
+    "pl": "W czasie podróży do Bangkok znajdź chwilę na odpoczynek w Ascott Thonglor Bangkok, gdzie są dostępne takie udogodnienia jak sauna i basen odkryty. Podczas pobytu możesz też skorzystać z możliwości takich jak siłownia i klimatyzacja."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:18.692Z",
+    "description": "Discover the epitome of luxury at Ascott Thonglor Bangkok, where modern elegance meets exceptional service. Exquisite Accommodation Each room offers breathtaking city views with air conditioning, a flat-screen TV, and a private bathroom. Select rooms come with fully-equipped kitchens for the ultimate convenience. Top-notch Amenities Relax by the outdoor swimming pool or unwind in the sauna. Our fitness centre ensures you can maintain your fitness regime even while on vacation. Delicious Dining Options Start your day with a sumptuous buffet, continental, or American breakfast, available right on the property for your enjoyment. Your perfect getaway in Bangkok awaits. Don't miss your chance to book your stay at Ascott Thonglor Bangkok!",
+    "descriptionHash": "e004815cb6320255ce6a524ac4e01dc07d44ba792eb9d844c21cdcdda250837f",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

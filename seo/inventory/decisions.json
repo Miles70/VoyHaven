@@ -22,5 +22,9 @@
   "lp65577b77": {
     "state": "bekle",
     "reason": "AUTO-2026-12-31 · Destinasyon için en az üç profil gerekli"
+  },
+  "lp3964e": {
+    "state": "bekle",
+    "reason": "AUTO-2027-01-01 · Yeterli doğrulanabilir özellik yok"
   }
 }

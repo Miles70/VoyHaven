@@ -1,0 +1,39 @@
+{
+  "id": "lp6a87c",
+  "name": "Hilton Istanbul Bomonti",
+  "address": "Silahsor Cad. No: 42 Bomonti-Sisli",
+  "city": "Istanbul",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/483737377.jpg",
+  "destination": "istanbul",
+  "descriptions": {
+    "en": "Make time for yourself on your Istanbul trip at Hilton Istanbul Bomonti, where a spa and a Turkish bath can be part of your day. During your stay, you can also enjoy a sauna, an indoor pool, an outdoor pool, and a fitness room. The hotel also offers air conditioning.",
+    "de": "Nimm dir auf deiner Reise nach Istanbul Zeit für dich: Bei Hilton Istanbul Bomonti stehen dir Spa und Hamam zur Verfügung. Während deines Aufenthalts kannst du auch Angebote wie Sauna, Hallenbad, Außenpool und Fitnessraum nutzen. Das Hotel bietet zudem Klimaanlage.",
+    "fr": "Lors de ton voyage à Istanbul, prends le temps de souffler chez Hilton Istanbul Bomonti, avec des options comme spa et hammam. Durant ton séjour, profite aussi des possibilités telles que sauna, piscine intérieure, piscine extérieure et salle de sport. L’hôtel dispose aussi de services tels que climatisation.",
+    "ru": "Во время поездки в Стамбул найди время для отдыха в Hilton Istanbul Bomonti: здесь есть спа и хаммам. Во время отдыха можно воспользоваться такими возможностями, как сауна, крытый бассейн, открытый бассейн и тренажёрный зал. В отеле также доступны кондиционер.",
+    "es": "En tu viaje a Estambul, reserva un momento para desconectar en Hilton Istanbul Bomonti, con spa y baño turco. Durante tu estancia, podrás disfrutar de opciones como sauna, piscina cubierta, piscina exterior y gimnasio. El hotel ofrece además aire acondicionado.",
+    "ar": "خصص وقتًا للاسترخاء خلال رحلتك إلى إسطنبول في Hilton Istanbul Bomonti، مع خيارات مثل سبا وحمام تركي. يمكنك خلال إقامتك الاستمتاع كذلك بخيارات مثل ساونا ومسبح داخلي ومسبح خارجي وصالة رياضية. يقدم الفندق أيضًا خيارات مثل تكييف.",
+    "tr": "Spa ve hamam gibi olanaklar sunan Hilton Istanbul Bomonti, İstanbul gezisinin ardından dinlenmek isteyenler için hoş bir seçenek. Konaklaman boyunca sauna, kapalı havuz, açık havuz ve spor salonu gibi olanaklardan da yararlanabilirsin. Bunun yanında klima gibi olanaklar da sunuluyor.",
+    "pt": "Na sua viagem a Istambul, reserve um momento para relaxar em Hilton Istanbul Bomonti, com spa e banho turco. Durante a estadia, aproveite também opções como sauna, piscina coberta, piscina externa e academia. O hotel oferece ainda ar-condicionado.",
+    "it": "Durante il viaggio a Istanbul, concediti un momento di pausa da Hilton Istanbul Bomonti, con spa e bagno turco. Durante il soggiorno puoi usufruire anche di opzioni come sauna, piscina coperta, piscina all’aperto e palestra. La struttura offre inoltre aria condizionata.",
+    "zh": "在伊斯坦布尔旅行时，不妨在Hilton Istanbul Bomonti放慢节奏，体验水疗中心和土耳其浴等休闲选择。 入住期间，还可体验桑拿、室内泳池、室外泳池和健身房等选择。 另外，住宿还提供空调等设施。",
+    "nl": "Neem tijdens je reis naar Istanbul even tijd voor jezelf bij Hilton Istanbul Bomonti, met spa en hamam. Tijdens je verblijf kun je ook gebruikmaken van mogelijkheden zoals sauna, binnenzwembad, buitenzwembad en fitnessruimte. Het hotel biedt bovendien airconditioning.",
+    "nb": "Ta deg tid til å koble av på reisen til Istanbul på Hilton Istanbul Bomonti, med spa og tyrkisk bad. Under oppholdet kan du dessuten benytte muligheter som badstue, innendørsbasseng, utendørsbasseng og treningsrom. Hotellet tilbyr også klimaanlegg.",
+    "sv": "Ta en paus under resan till Istanbul på Hilton Istanbul Bomonti, där du hittar spa och hamam. Under vistelsen kan du även ta del av alternativ som bastu, inomhuspool, utomhuspool och gym. Hotellet erbjuder även luftkonditionering.",
+    "da": "Tag dig tid til at slappe af på rejsen til Istanbul på Hilton Istanbul Bomonti, med spa og tyrkisk bad. Under opholdet kan du desuden benytte muligheder som sauna, indendørs pool, udendørs pool og fitnessrum. Hotellet tilbyder også aircondition.",
+    "fi": "Varaa matkallasi kohteeseen Istanbul hetki rentoutumiselle majoituspaikassa Hilton Istanbul Bomonti, jossa on esimerkiksi kylpylä ja turkkilainen sauna. Loman aikana voit nauttia myös mukavuuksista, kuten sauna, sisäallas, ulkoallas ja kuntosali. Hotelli tarjoaa lisäksi esimerkiksi ilmastointi.",
+    "ja": "イスタンブールへの旅では、Hilton Istanbul Bomontiのスパ、トルコ式風呂などを利用して、ひと息つく時間も作れます。 滞在中はサウナ、屋内プール、屋外プール、ジムなども楽しめます。 ホテルにはエアコンなどもあります。",
+    "ko": "이스탄불 여행 중 잠시 쉬어가고 싶다면, Hilton Istanbul Bomonti의 스파 및 터키식 목욕탕 등을 이용해 여유를 즐길 수 있습니다. 숙박 중 사우나, 실내 수영장, 야외 수영장 및 피트니스 센터 등도 이용할 수 있습니다. 호텔에서는 에어컨 등도 제공합니다.",
+    "pl": "W czasie podróży do Stambuł znajdź chwilę na odpoczynek w Hilton Istanbul Bomonti, gdzie są dostępne takie udogodnienia jak spa i łaźnia turecka. Podczas pobytu możesz też skorzystać z możliwości takich jak sauna, basen kryty, basen odkryty i siłownia. Hotel oferuje również takie udogodnienia jak klimatyzacja."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:07.889Z",
+    "description": "Luxurious Rooms with Panoramic Views Experience the elegance of Hilton Istanbul Bomonti with spacious rooms offering breathtaking views of the city or Bosphorus. Enjoy the luxurious furnishings, air conditioning, and floor-to-ceiling windows in every room. Upgrade to an Executive room for exclusive access to the Executive Lounge and indulge in a residential feel with top-notch amenities. Culinary Delights and Dining Experiences Savor a variety of international cuisines and Turkish specialties at The Globe restaurant. Treat yourself to hot and cold mezzes made from high-quality ingredients. Unwind at the Executive Lounge on the 34th floor with a stunning view while enjoying continental breakfast and evening buffets. Relaxation and Wellness Indulge in relaxation at Eforea Spa with an indoor pool, sauna, Turkish hammam, and fitness center. Pamper yourself with spa treatments and private facilities for couples. Don't miss out on the outdoor pool and hairdresser services for a complete rejuvenating experience. Book your stay at Hilton Istanbul Bomonti now for an unforgettable blend of luxury, culinary delights, and relaxation.",
+    "descriptionHash": "50c5abe502e8120584aac7facfb431b16a59fc285e7ee0c4513089ea12f9139c",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

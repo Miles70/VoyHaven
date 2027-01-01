@@ -1,0 +1,39 @@
+{
+  "id": "lp3b948",
+  "name": "Sino House Phuket Hotel",
+  "address": "1 Montree Rd., Talad Yai, Phuket, Phuket, 83000",
+  "city": "Phuket",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/ex_d3b9cffb_z.jpg",
+  "destination": "phuket",
+  "descriptions": {
+    "en": "Make time for yourself on your Phuket trip at Sino House Phuket Hotel, where a spa and a sauna can be part of your day. During your stay, you’ll find a fitness room, a garden, and a restaurant. The hotel also offers meeting or conference facilities and concierge service.",
+    "de": "Nimm dir auf deiner Reise nach Phuket Zeit für dich: Bei Sino House Phuket Hotel stehen dir Spa und Sauna zur Verfügung. Außerdem findest du Fitnessraum, Garten und Restaurant. Das Hotel bietet zudem Tagungs- oder Konferenzräume und Concierge-Service.",
+    "fr": "Lors de ton voyage à Phuket, prends le temps de souffler chez Sino House Phuket Hotel, avec des options comme spa et sauna. Tu trouveras également des options comme salle de sport, jardin et restaurant. L’hôtel dispose aussi de services tels que des espaces de réunion ou de conférence et un service de conciergerie.",
+    "ru": "Во время поездки в Пхукет найди время для отдыха в Sino House Phuket Hotel: здесь есть спа и сауна. Здесь также есть тренажёрный зал, сад и ресторан. В отеле также доступны помещения для встреч или конференций и услуги консьержа.",
+    "es": "En tu viaje a Phuket, reserva un momento para desconectar en Sino House Phuket Hotel, con spa y sauna. También encontrarás gimnasio, jardín y restaurante. El hotel ofrece además instalaciones para reuniones o conferencias y servicio de conserjería.",
+    "ar": "خصص وقتًا للاسترخاء خلال رحلتك إلى بوكيت في Sino House Phuket Hotel، مع خيارات مثل سبا وساونا. تتوفر أيضًا مرافق مثل صالة رياضية وحديقة ومطعم. يقدم الفندق أيضًا خيارات مثل مرافق للاجتماعات أو المؤتمرات وخدمة الكونسيرج.",
+    "tr": "Spa ve sauna gibi olanaklar sunan Sino House Phuket Hotel, Phuket gezisinin ardından dinlenmek isteyenler için hoş bir seçenek. Otelde spor salonu, bahçe ve restoran bulunuyor. Bunun yanında toplantı veya konferans olanakları ve konsiyerj hizmeti gibi olanaklar da sunuluyor.",
+    "pt": "Na sua viagem a Phuket, reserve um momento para relaxar em Sino House Phuket Hotel, com spa e sauna. Você também encontra academia, jardim e restaurante. O hotel oferece ainda espaços para reuniões ou conferências e serviço de concierge.",
+    "it": "Durante il viaggio a Phuket, concediti un momento di pausa da Sino House Phuket Hotel, con spa e sauna. Troverai anche palestra, giardino e ristorante. La struttura offre inoltre spazi per riunioni o conferenze e servizio concierge.",
+    "zh": "在普吉岛旅行时，不妨在Sino House Phuket Hotel放慢节奏，体验水疗中心和桑拿等休闲选择。 酒店还设有健身房、花园和餐厅等设施。 另外，住宿还提供会议设施和礼宾服务等设施。",
+    "nl": "Neem tijdens je reis naar Phuket even tijd voor jezelf bij Sino House Phuket Hotel, met spa en sauna. Je vindt er ook fitnessruimte, tuin en restaurant. Het hotel biedt bovendien vergader- of conferentiefaciliteiten en conciërgeservice.",
+    "nb": "Ta deg tid til å koble av på reisen til Phuket på Sino House Phuket Hotel, med spa og badstue. Her finner du også treningsrom, hage og restaurant. Hotellet tilbyr også møte- eller konferansefasiliteter og conciergetjeneste.",
+    "sv": "Ta en paus under resan till Phuket på Sino House Phuket Hotel, där du hittar spa och bastu. Här finns också gym, trädgård och restaurang. Hotellet erbjuder även mötes- eller konferenslokaler och conciergeservice.",
+    "da": "Tag dig tid til at slappe af på rejsen til Phuket på Sino House Phuket Hotel, med spa og sauna. Her finder du også fitnessrum, have og restaurant. Hotellet tilbyder også møde- eller konferencefaciliteter og conciergeservice.",
+    "fi": "Varaa matkallasi kohteeseen Phuket hetki rentoutumiselle majoituspaikassa Sino House Phuket Hotel, jossa on esimerkiksi kylpylä ja sauna. Hotellissa on myös esimerkiksi kuntosali, puutarha ja ravintola. Hotelli tarjoaa lisäksi esimerkiksi kokous- tai konferenssitilat ja concierge-palvelu.",
+    "ja": "プーケットへの旅では、Sino House Phuket Hotelのスパ、サウナなどを利用して、ひと息つく時間も作れます。 ジム、庭園、レストランなどの設備もあります。 ホテルには会議・カンファレンス施設、コンシェルジュサービスなどもあります。",
+    "ko": "푸껫 여행 중 잠시 쉬어가고 싶다면, Sino House Phuket Hotel의 스파 및 사우나 등을 이용해 여유를 즐길 수 있습니다. 피트니스 센터, 정원 및 레스토랑 등의 편의 시설도 있습니다. 호텔에서는 회의 또는 콘퍼런스 시설 및 컨시어지 서비스 등도 제공합니다.",
+    "pl": "W czasie podróży do Phuket znajdź chwilę na odpoczynek w Sino House Phuket Hotel, gdzie są dostępne takie udogodnienia jak spa i sauna. Na miejscu znajdziesz również takie udogodnienia jak siłownia, ogród i restauracja. Hotel oferuje również takie udogodnienia jak zaplecze spotkań lub konferencji i usługi concierge."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:37.898Z",
+    "description": "Indulge in Spa and Fitness Activities Experience relaxation at our spa with massages and facials, unwind in the sauna, and stay fit at the fitness center. Convenient Amenities and Entertainment Enjoy complimentary Wi-Fi, concierge services, and an arcade. Take our shuttle to go shopping. Dine at the garden-view restaurant, order room service, and have a drink at the bar. Business Facilities and Event Spaces Benefit from our business center, laundry services, and 24-hour front desk. Host events in our conference center or meeting rooms. Airport and bus station shuttles are available. For a luxurious and convenient stay in Phuket, book your room at Sino House Phuket Hotel. Unwind at the spa, enjoy the amenities, and explore the nearby attractions.",
+    "descriptionHash": "4100a32ba68e302168b22bf2adb5f73aef0110650445cba03770edf6b5992bc2",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

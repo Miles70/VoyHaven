@@ -1,0 +1,39 @@
+{
+  "id": "lp6563ab17",
+  "name": "Kata SeaView Apartment 0910",
+  "address": "Soi Kataburi",
+  "city": "Phuket",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/375389419.jpg",
+  "destination": "phuket",
+  "descriptions": {
+    "en": "At Kata SeaView Apartment 0910 in Phuket, an outdoor pool and Wi-Fi make for a convenient stay between outings. During your stay, you’ll find balconies, air conditioning, and private parking.",
+    "de": "Bei Kata SeaView Apartment 0910 in Phuket sorgen Außenpool und WLAN für einen angenehmen Aufenthalt zwischen Ausflügen. Außerdem findest du Balkon, Klimaanlage und Privatparkplatz.",
+    "fr": "Chez Kata SeaView Apartment 0910 à Phuket, tu peux profiter de services tels que piscine extérieure et Wi-Fi entre tes sorties. Tu trouveras également des options comme balcon, climatisation et parking privé.",
+    "ru": "В Kata SeaView Apartment 0910 во время поездки в Пхукет можно воспользоваться такими удобствами, как открытый бассейн и Wi-Fi. Здесь также есть балкон, кондиционер и частная парковка.",
+    "es": "En Kata SeaView Apartment 0910, en Phuket, puedes aprovechar opciones como piscina exterior y wifi entre tus salidas. También encontrarás balcón, aire acondicionado y aparcamiento privado.",
+    "ar": "بين جولاتك في بوكيت، يمكنك الاستفادة من مرافق مثل مسبح خارجي وواي فاي في Kata SeaView Apartment 0910. تتوفر أيضًا مرافق مثل شرفة وتكييف وموقف خاص.",
+    "tr": "Kata SeaView Apartment 0910, Phuket seyahatinde açık havuz ve Wi-Fi ile konaklamanı daha rahat planlamana yardımcı oluyor. Otelde balkon, klima ve özel otopark bulunuyor.",
+    "pt": "Em Kata SeaView Apartment 0910, em Phuket, aproveite opções como piscina externa e Wi-Fi entre os passeios. Você também encontra varanda, ar-condicionado e estacionamento privativo.",
+    "it": "Da Kata SeaView Apartment 0910 a Phuket, puoi usufruire di servizi come piscina all’aperto e Wi-Fi tra un’uscita e l’altra. Troverai anche balcone, aria condizionata e parcheggio privato.",
+    "zh": "在普吉岛游览之余，可以利用Kata SeaView Apartment 0910的室外泳池和无线网络等便利设施安排休息。 酒店还设有阳台、空调和私人停车场等设施。",
+    "nl": "Bij Kata SeaView Apartment 0910 in Phuket kun je tussen uitstapjes gebruikmaken van voorzieningen zoals buitenzwembad en wifi. Je vindt er ook balkon, airconditioning en privéparkeerplaats.",
+    "nb": "På Kata SeaView Apartment 0910 i Phuket kan du benytte fasiliteter som utendørsbasseng og Wi-Fi mellom utfluktene. Her finner du også balkong, klimaanlegg og privat parkering.",
+    "sv": "På Kata SeaView Apartment 0910 i Phuket kan du använda faciliteter som utomhuspool och wifi mellan utflykterna. Här finns också balkong, luftkonditionering och privat parkering.",
+    "da": "På Kata SeaView Apartment 0910 i Phuket kan du benytte faciliteter som udendørs pool og wi-fi mellem udflugterne. Her finder du også altan, aircondition og privat parkering.",
+    "fi": "Majoituspaikassa Kata SeaView Apartment 0910 voit hyödyntää retkien välissä kohteessa Phuket mukavuuksia, kuten ulkoallas ja Wi-Fi. Hotellissa on myös esimerkiksi parveke, ilmastointi ja yksityinen pysäköinti.",
+    "ja": "プーケットを訪れる際は、Kata SeaView Apartment 0910の屋外プール、Wi-Fiなどを利用しながら滞在を計画できます。 バルコニー、エアコン、専用駐車場などの設備もあります。",
+    "ko": "푸껫을 여행하면서 Kata SeaView Apartment 0910의 야외 수영장 및 와이파이 등의 편의 시설을 이용할 수 있습니다. 발코니, 에어컨 및 전용 주차장 등의 편의 시설도 있습니다.",
+    "pl": "W Kata SeaView Apartment 0910 podczas podróży do Phuket możesz korzystać z takich udogodnień jak basen odkryty i Wi-Fi. Na miejscu znajdziesz również takie udogodnienia jak balkon, klimatyzacja i prywatny parking."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:13.241Z",
+    "description": "Discover your perfect retreat at Kata SeaView Apartment 0910, a serene sanctuary nestled in Ban Kata. Spacious Accommodations This elegant apartment features two generously-sized bedrooms, each designed for your utmost comfort. Enjoy breathtaking sea views from your own balcony, along with a cozy living space equipped with a flat-screen TV and air conditioning. Prime Location Just moments away from the sandy shores of Kata Beach, Kata SeaView Apartment is ideally situated near local attractions, including Phuket Simon Cabaret and Chalong Pier. The vibrant Jungceylon Shopping Center is also within easy reach, ensuring you’ll never run out of experiences to explore. Resort-Style Amenities Unwind in our year-round outdoor pool, or take advantage of complimentary Wi-Fi and private parking. With a fully-stocked kitchen and two bathrooms, you’ll have everything you need for a stress-free stay. Your unforgettable getaway awaits; secure your booking at Kata SeaView Apartment 0910 today!",
+    "descriptionHash": "098cac53850568776c312b81d6130fedef22fb77125da4e41bbd4e03a66d3047",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

@@ -1,0 +1,39 @@
+{
+  "id": "lpa0e33",
+  "name": "ibis Styles Phuket City Hotel",
+  "address": "23 Thawornwongwong Road, Talad Yai Muang, Amphur Muang, Phuket, Phuket, 83000",
+  "city": "Phuket",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/ex_26fe4b7c_z.jpg",
+  "destination": "phuket",
+  "descriptions": {
+    "en": "At ibis Styles Phuket City Hotel in Phuket, a restaurant and a bar make for a convenient stay between outings. During your stay, you’ll find Wi-Fi, a garden, a café, and concierge service.",
+    "de": "Bei ibis Styles Phuket City Hotel in Phuket sorgen Restaurant und Bar für einen angenehmen Aufenthalt zwischen Ausflügen. Außerdem findest du WLAN, Garten, ein Café und Concierge-Service.",
+    "fr": "Chez ibis Styles Phuket City Hotel à Phuket, tu peux profiter de services tels que restaurant et bar entre tes sorties. Tu trouveras également des options comme Wi-Fi, jardin, un café et un service de conciergerie.",
+    "ru": "В ibis Styles Phuket City Hotel во время поездки в Пхукет можно воспользоваться такими удобствами, как ресторан и бар. Здесь также есть Wi-Fi, сад, кафе и услуги консьержа.",
+    "es": "En ibis Styles Phuket City Hotel, en Phuket, puedes aprovechar opciones como restaurante y bar entre tus salidas. También encontrarás wifi, jardín, cafetería y servicio de conserjería.",
+    "ar": "بين جولاتك في بوكيت، يمكنك الاستفادة من مرافق مثل مطعم وبار في ibis Styles Phuket City Hotel. تتوفر أيضًا مرافق مثل واي فاي وحديقة ومقهى وخدمة الكونسيرج.",
+    "tr": "İbis Styles Phuket City Hotel, Phuket seyahatinde restoran ve bar ile konaklamanı daha rahat planlamana yardımcı oluyor. Otelde Wi-Fi, bahçe, kafe ve konsiyerj hizmeti bulunuyor.",
+    "pt": "Em ibis Styles Phuket City Hotel, em Phuket, aproveite opções como restaurante e bar entre os passeios. Você também encontra Wi-Fi, jardim, cafeteria e serviço de concierge.",
+    "it": "Da ibis Styles Phuket City Hotel a Phuket, puoi usufruire di servizi come ristorante e bar tra un’uscita e l’altra. Troverai anche Wi-Fi, giardino, caffetteria e servizio concierge.",
+    "zh": "在普吉岛游览之余，可以利用ibis Styles Phuket City Hotel的餐厅和酒吧等便利设施安排休息。 酒店还设有无线网络、花园、咖啡馆和礼宾服务等设施。",
+    "nl": "Bij ibis Styles Phuket City Hotel in Phuket kun je tussen uitstapjes gebruikmaken van voorzieningen zoals restaurant en bar. Je vindt er ook wifi, tuin, een café en conciërgeservice.",
+    "nb": "På ibis Styles Phuket City Hotel i Phuket kan du benytte fasiliteter som restaurant og bar mellom utfluktene. Her finner du også Wi-Fi, hage, kafé og conciergetjeneste.",
+    "sv": "På ibis Styles Phuket City Hotel i Phuket kan du använda faciliteter som restaurang och bar mellan utflykterna. Här finns också wifi, trädgård, kafé och conciergeservice.",
+    "da": "På ibis Styles Phuket City Hotel i Phuket kan du benytte faciliteter som restaurant og bar mellem udflugterne. Her finder du også wi-fi, have, café og conciergeservice.",
+    "fi": "Majoituspaikassa ibis Styles Phuket City Hotel voit hyödyntää retkien välissä kohteessa Phuket mukavuuksia, kuten ravintola ja baari. Hotellissa on myös esimerkiksi Wi-Fi, puutarha, kahvila ja concierge-palvelu.",
+    "ja": "プーケットを訪れる際は、ibis Styles Phuket City Hotelのレストラン、バーなどを利用しながら滞在を計画できます。 Wi-Fi、庭園、カフェ、コンシェルジュサービスなどの設備もあります。",
+    "ko": "푸껫을 여행하면서 ibis Styles Phuket City Hotel의 레스토랑 및 바 등의 편의 시설을 이용할 수 있습니다. 와이파이, 정원, 카페 및 컨시어지 서비스 등의 편의 시설도 있습니다.",
+    "pl": "W ibis Styles Phuket City Hotel podczas podróży do Phuket możesz korzystać z takich udogodnień jak restauracja i bar. Na miejscu znajdziesz również takie udogodnienia jak Wi-Fi, ogród, kawiarnia i usługi concierge."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:21.336Z",
+    "description": "Garden Views and Modern Amenities - Immerse yourself in the serenity of a garden oasis while enjoying complimentary Wi-Fi and convenient concierge services. Delicious Dining Options - Indulge in international cuisine at Harmony restaurant overlooking the garden, grab a snack at the on-site cafe, and unwind with a drink at the bar/lounge. Convenient Location and Featured Amenities - Take advantage of the hotel's business center, express check-in/out services, and optional airport and ferry shuttle services. Relax in one of the 137 well-equipped guestrooms with modern comforts and beautiful garden views. Escape to the heart of Phuket and make ibis Styles Phuket City Hotel your home away from home.",
+    "descriptionHash": "fc253444bef3a29dfb8d7f96858591de7c524e143f1a704569f87f3c8e46054d",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

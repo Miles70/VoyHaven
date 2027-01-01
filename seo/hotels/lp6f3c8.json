@@ -1,0 +1,39 @@
+{
+  "id": "lp6f3c8",
+  "name": "Sura Hagia Sophia Hotel",
+  "address": "Divanyolu Cd. Alemdar Mh. Ticarethane Sk. No:10 Sultanahmet",
+  "city": "Istanbul",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/224034800.jpg",
+  "destination": "istanbul",
+  "descriptions": {
+    "en": "After time exploring Istanbul, unwind at Sura Hagia Sophia Hotel with a spa and a Turkish bath. During your stay, you’ll find a sauna, an outdoor pool, and a fitness room. The hotel also offers buffet breakfast and concierge service.",
+    "de": "Nach Ausflügen in Istanbul kannst du bei Sura Hagia Sophia Hotel mit Spa und Hamam entspannen. Außerdem findest du Sauna, Außenpool und Fitnessraum. Das Hotel bietet zudem Frühstücksbuffet und Concierge-Service.",
+    "fr": "Après avoir découvert Istanbul, détends-toi chez Sura Hagia Sophia Hotel avec des options comme spa et hammam. Tu trouveras également des options comme sauna, piscine extérieure et salle de sport. L’hôtel dispose aussi de services tels que un petit-déjeuner buffet et un service de conciergerie.",
+    "ru": "После прогулок по Стамбул отдохни в Sura Hagia Sophia Hotel: здесь есть такие возможности, как спа и хаммам. Здесь также есть сауна, открытый бассейн и тренажёрный зал. В отеле также доступны завтрак «шведский стол» и услуги консьержа.",
+    "es": "Después de explorar Estambul, relájate en Sura Hagia Sophia Hotel con opciones como spa y baño turco. También encontrarás sauna, piscina exterior y gimnasio. El hotel ofrece además desayuno bufé y servicio de conserjería.",
+    "ar": "بعد استكشاف إسطنبول، يمكنك الاسترخاء في Sura Hagia Sophia Hotel مع خيارات مثل سبا وحمام تركي. تتوفر أيضًا مرافق مثل ساونا ومسبح خارجي وصالة رياضية. يقدم الفندق أيضًا خيارات مثل إفطار بنظام البوفيه وخدمة الكونسيرج.",
+    "tr": "Sura Hagia Sophia Hotel, İstanbul gezisinin temposuna ara vermek isteyenleri spa ve hamam gibi dinlenme seçenekleriyle karşılıyor. Otelde sauna, açık havuz ve spor salonu bulunuyor. Bunun yanında açık büfe kahvaltı ve konsiyerj hizmeti gibi olanaklar da sunuluyor.",
+    "pt": "Depois de explorar Istambul, descanse em Sura Hagia Sophia Hotel com opções como spa e banho turco. Você também encontra sauna, piscina externa e academia. O hotel oferece ainda café da manhã em bufê e serviço de concierge.",
+    "it": "Dopo aver esplorato Istanbul, rilassati da Sura Hagia Sophia Hotel con possibilità come spa e bagno turco. Troverai anche sauna, piscina all’aperto e palestra. La struttura offre inoltre colazione a buffet e servizio concierge.",
+    "zh": "探索伊斯坦布尔之余，可以在Sura Hagia Sophia Hotel利用水疗中心和土耳其浴等设施放松身心。 酒店还设有桑拿、室外泳池和健身房等设施。 另外，住宿还提供自助早餐和礼宾服务等设施。",
+    "nl": "Na een dag Istanbul verkennen kun je bij Sura Hagia Sophia Hotel ontspannen met opties zoals spa en hamam. Je vindt er ook sauna, buitenzwembad en fitnessruimte. Het hotel biedt bovendien ontbijtbuffet en conciërgeservice.",
+    "nb": "Etter å ha utforsket Istanbul kan du slappe av på Sura Hagia Sophia Hotel med muligheter som spa og tyrkisk bad. Her finner du også badstue, utendørsbasseng og treningsrom. Hotellet tilbyr også frokostbuffé og conciergetjeneste.",
+    "sv": "Efter att ha utforskat Istanbul kan du koppla av på Sura Hagia Sophia Hotel med möjligheter som spa och hamam. Här finns också bastu, utomhuspool och gym. Hotellet erbjuder även frukostbuffé och conciergeservice.",
+    "da": "Efter at have udforsket Istanbul kan du slappe af på Sura Hagia Sophia Hotel med muligheder som spa og tyrkisk bad. Her finder du også sauna, udendørs pool og fitnessrum. Hotellet tilbyder også morgenmadsbuffet og conciergeservice.",
+    "fi": "Kun olet tutustunut kohteeseen Istanbul, voit rentoutua majoituspaikan Sura Hagia Sophia Hotel mukavuuksien, kuten kylpylä ja turkkilainen sauna, parissa. Hotellissa on myös esimerkiksi sauna, ulkoallas ja kuntosali. Hotelli tarjoaa lisäksi esimerkiksi buffetaamiainen ja concierge-palvelu.",
+    "ja": "イスタンブールを巡った後は、Sura Hagia Sophia Hotelのスパ、トルコ式風呂などでひと息ついてみてください。 サウナ、屋外プール、ジムなどの設備もあります。 ホテルにはビュッフェ式朝食、コンシェルジュサービスなどもあります。",
+    "ko": "이스탄불을 둘러본 뒤에는 Sura Hagia Sophia Hotel의 스파 및 터키식 목욕탕 등을 이용해 잠시 쉬어갈 수 있습니다. 사우나, 야외 수영장 및 피트니스 센터 등의 편의 시설도 있습니다. 호텔에서는 조식 뷔페 및 컨시어지 서비스 등도 제공합니다.",
+    "pl": "Po zwiedzaniu Stambuł odpocznij w Sura Hagia Sophia Hotel, korzystając z takich udogodnień jak spa i łaźnia turecka. Na miejscu znajdziesz również takie udogodnienia jak sauna, basen odkryty i siłownia. Hotel oferuje również takie udogodnienia jak śniadanie w formie bufetu i usługi concierge."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-01T11:00:32.138Z",
+    "description": "Centrally located in Sultanahmet, Sura Hagia Sophia Hotel is just a 2-minute walk from Sultanahmet Tram Stop. Boasting traditional Ottoman-style architecture, the hotel has an outdoor swimming pool and a peaceful botanic garden offering various flower species. Free WiFi is available throughout the property. Featuring soundproofing for a calm and quiet atmosphere, all rooms of Sura Hagia Sophia Hotel have air conditioning, an LCD TV with satellite channels, a mini-bar fully stocked with soft drinks, an espresso machine, and an electric kettle. Each has a private bathroom including a hairdryer, free toiletries, and slippers. Some rooms offer city views whereas others overlook Hagia Sophia. Daily rich buffet breakfast is served with a wide range of local specialties. You can enjoy the variety of selective dishes of Ottoman cuisine at elegantly decorated Deraliye Restaurant. Traditional kebabs are also served at Galeyan Restaurant, where all organic vegetables and meat are provided from the hotel's own farm. After a busy day in the city, you can sip your coffee and relax at the lounge in the spacious garden offering a peaceful ambiance or at Khaldi Café. After a busy day in the city, you can treat yourself at the hotel's pampering spa facilities offering a Turkish bath, sauna, and massage sessions upon request. Selective beauty and wellness treatments are offered. There is a fully-equipped fitness center at the property. A tour desk, ticket service, and luggage storage are also available. Multilingual concierge service is offered for your daily needs.",
+    "descriptionHash": "e54e20cfce9cafd778b00979f6c9aa141aae3dade5d9295347927674cead0897",
+    "reviewBatch": "AUTO-2027-01-01"
+  },
+  "reviewedAt": "2027-01-01",
+  "published": true
+}

@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-01",
+  "tag": "AUTO-2027-01-01",
+  "selectionMode": "priority",
+  "results": [
+    {
+      "id": "lp3964e",
+      "area": "bangkok",
+      "reason": "Yeterli doğrulanabilir özellik yok"
+    },
+    {
+      "id": "lp6a87c",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp96a62",
+      "area": "bangkok",
+      "profile": true
+    },
+    {
+      "id": "lp6563ab17",
+      "area": "phuket",
+      "profile": true
+    },
+    {
+      "id": "lp1f85b",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp6557cd88",
+      "area": "bangkok",
+      "profile": true
+    },
+    {
+      "id": "lpa0e33",
+      "area": "phuket",
+      "profile": true
+    },
+    {
+      "id": "lp834af",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp6f194",
+      "area": "phuket",
+      "profile": true
+    },
+    {
+      "id": "lp6f3c8",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp35d80",
+      "area": "bangkok",
+      "profile": true
+    },
+    {
+      "id": "lp3b948",
+      "area": "phuket",
+      "profile": true
+    }
+  ]
+}

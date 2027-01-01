@@ -1,4 +1,4 @@
-import {dailySelection,inventorySelection} from './hotel-rotation.mjs';
+import {dailySelection,inventorySelection,verifiedResortLocation} from './hotel-rotation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {amenities,summary,hotelHighlights,highlightSentence} from './hotel-copy.mjs';
@@ -139,4 +139,16 @@ test('Priority failure and depleted inventory do not stall the global queue',()=
   assert.equal(stillAvailable.selectionMode,'priority');
   assert.equal(stillAvailable.candidates.length,4);
   assert(stillAvailable.candidates.every(r=>r.slug==='bangkok' && Number(r.id.slice(7))>=20));
+});
+
+test('Reviewed Phuket resort locations require matching ID, locality, country and nearby coordinates',()=>{
+  const {phuketCoastalResorts} = JSON.parse(readFileSync('seo/inventory/batches/VH-007.json','utf8'));
+  for (const resort of phuketCoastalResorts) {
+    const candidate = {slug:'phuket', coastalResort:resort};
+    assert.ok(verifiedResortLocation(candidate,resort));
+    for (const change of [{id:'lpother'},{city:'Phuket'},{country:'MY'},{latitude:null},{longitude:99}]) {
+      assert.ok(!verifiedResortLocation(candidate,{...resort,...change}));
+    }
+    assert.ok(!verifiedResortLocation({...candidate,slug:'bangkok'},resort));
+  }
 });

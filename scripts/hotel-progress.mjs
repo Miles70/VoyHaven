@@ -1,4 +1,4 @@
-import { inventorySelection } from './hotel-rotation.mjs';
+import { verifiedResortLocation, inventorySelection } from './hotel-rotation.mjs';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { supportedLanguages as languages } from '../shared/languages.js';
@@ -21,6 +21,14 @@ for (const file of await list('seo/hotels')) {
   catalog.set(h.id, h);
   rows.set(h.id, {id:h.id, name:h.name, slug:h.destination, batch:h.source?.reviewBatch || 'Katalog', stars:h.stars});
 }
+function addCandidate(item) {
+  const previous = rows.get(item.id);
+  if (previous) {
+    if (previous.slug !== item.slug) previous.conflict = true;
+    return;
+  }
+  rows.set(item.id, item);
+}
 const batches = [];
 for (const file of await list(dir + 'batches')) {
   const batch = await json(dir + 'batches/' + file);
@@ -34,13 +42,16 @@ for (const file of await list(dir + 'batches')) {
     area.cursor = page.received < page.limit ? null : page.offset + page.limit;
     for (const [id,name,city,stars,complete,country] of page.rows) {
       assert(/^lp[a-z0-9]+$/.test(id) && name);
-      const previous = rows.get(id);
-      if (previous) {
-        if (previous.slug !== area.slug) previous.conflict = true;
-        continue;
-      }
-      rows.set(id,{id,name,city,stars,complete,country,slug:area.slug,batch:batch.batch});
+      addCandidate({id,name,city,stars,complete,country,slug:area.slug,batch:batch.batch});
     }
+  }
+  // Exact-name lookups are independent of the paginated Phuket city catalog.
+  for (const resort of batch.phuketCoastalResorts || []) {
+    const {id,name,city,stars,country} = resort;
+    assert(/^lp[a-z0-9]+$/.test(id) && name && resort.beach && resort.officialSource?.startsWith('https://'));
+    const complete = Boolean(resort.address?.trim() && resort.main_photo?.startsWith('https://static.cupid.travel/hotels/')
+      && !resort.deletedAt && (!resort.primaryHotelId || resort.primaryHotelId === id));
+    addCandidate({id,name,city,stars,country,complete,slug:'phuket',batch:batch.batch,coastalResort:resort});
   }
 }
 for (const [id,d] of Object.entries(decisions)) {
@@ -65,8 +76,9 @@ for (const item of rows.values()) {
     item.state = eligibleHotel(h) ? 'Katalog' : h.deletedAt ? 'Kaldırıldı' : 'Yeniden incele';
     item.reason = h.reviewedAt || '—';
   } else {
+    const coastalLocation = item.coastalResort && verifiedResortLocation(item, item.coastalResort);
     const invalid = !item.complete || item.country?.toUpperCase() !== area.country ||
-      (area.city && item.city.toLowerCase() !== area.city.toLowerCase());
+      (item.coastalResort ? !coastalLocation : area.city && item.city.toLowerCase() !== area.city.toLowerCase());
     const promo = /percent off|\d+\s*%\s*off|for stays (from|of)|valid for stays/i.test(item.name);
     const hold = promo ? 'Otel adında kampanya metni' : item.conflict ? 'Bölge çakışması' : invalid ? 'Konum, görsel veya adres kontrolü' :
       duplicate ? 'Benzer ad kontrolü' : '';
@@ -81,7 +93,7 @@ for (const area of areas.values()) {
   const ready = items.filter(r => r.state === 'Katalog').length;
   const active = items.filter(r => ['İncelemede','Yeniden incele'].includes(r.state));
   const slots = Math.max(0,area.target-ready);
-  const picks = items.filter(r => r.state === 'Aday').sort((a,b) => b.stars-a.stars)
+  const picks = items.filter(r => r.state === 'Aday').sort((a,b) => Number(Boolean(b.coastalResort)) - Number(Boolean(a.coastalResort)) || b.stars-a.stars)
     .slice(0,Math.max(0,slots-active.length));
   for (const r of picks) r.state = slug === 'antalya' ? 'Duraklatıldı' : 'Sırada';
   tasks.push(...active,...picks);

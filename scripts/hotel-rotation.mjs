@@ -61,3 +61,17 @@ export function inventorySelection(tasks, counts, history = []) {
     ? {selectionMode: 'priority', candidates: priorityCandidates, phaseProgress}
     : {selectionMode: 'worldwide', candidates: dailySelection(tasks, counts, previous), phaseProgress};
 }
+
+// Only the individually reviewed Phuket records may use their coastal locality.
+// Recheck the detail coordinates against the catalog pin before creating a profile.
+export function verifiedResortLocation(candidate, hotel) {
+  const source = candidate.coastalResort;
+  return candidate.slug === 'phuket' && source && hotel.id === source.id
+    && hotel.country?.toUpperCase() === 'TH' && hotel.city === source.city
+    && ['Kata Beach', 'Nai Harn Beach', 'Bang Tao Beach'].includes(source.city)
+    && Number.isFinite(hotel.latitude) && Number.isFinite(hotel.longitude)
+    && source.latitude >= 7.75 && source.latitude <= 8.03
+    && source.longitude >= 98.27 && source.longitude <= 98.33
+    && Math.abs(hotel.latitude - source.latitude) < 0.005
+    && Math.abs(hotel.longitude - source.longitude) < 0.005;
+}

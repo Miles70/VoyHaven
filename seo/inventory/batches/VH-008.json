@@ -1,0 +1,39 @@
+{
+  "batch": "VH-008",
+  "fetchedAt": "2027-01-02",
+  "pages": [],
+  "antalyaCoastalResorts": [
+    {
+      "query": "Regnum Carya",
+      "id": "lp6c266",
+      "name": "Regnum Carya",
+      "city": "Belek",
+      "country": "tr",
+      "address": "Uckumtepesi Mevki",
+      "latitude": 36.862832,
+      "longitude": 31.003139,
+      "main_photo": "https://static.cupid.travel/hotels/291028855.jpg",
+      "stars": 5,
+      "primaryHotelId": null,
+      "deletedAt": null,
+      "beach": "Kadriye",
+      "officialSource": "https://www.regnumhotels.com/en/hotels/regnum-carya/beaches-pools/"
+    },
+    {
+      "query": "Barut Hemera",
+      "id": "lp34f1a",
+      "name": "Barut Hemera - Ultra All Inclusive",
+      "city": "Side",
+      "country": "tr",
+      "address": "Selimiye Mahallesi, Süleyman Demirel BLV",
+      "latitude": 36.787174,
+      "longitude": 31.380869,
+      "main_photo": "https://static.cupid.travel/hotels/222474013.jpg",
+      "stars": 5,
+      "primaryHotelId": null,
+      "deletedAt": null,
+      "beach": "Side",
+      "officialSource": "https://baruthemera.com/en/pools-beach"
+    }
+  ]
+}

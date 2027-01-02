@@ -42,4 +42,4 @@ Before an agent navigates a browser to Rotavoy for testing, seed an analytics te
 
 Daily hotel inventory aktifken elle ikinci bir otel grubu başlatma. Önce son çalışma, günlük kayıt ve bekleyen nedenleri incele. Günlük üst sınır 20 adaydır. Kullanıcı onaylamadan artırma. Planlı işin kapsamı ve duraklatma yöntemi docs/hotel-inventory.md içindedir.
 
-Antalya için yeni otomatik profil üretimi duraklatıldı. Eski profilleri koru. scripts/hotel-rotation.mjs ile seçilen günlük grupta en fazla beş destinasyondan dörder aday işlenir. Aynı bölgeyle kotayı doldurma.
+Antalya’da yalnızca konumu doğrulanmış kıyı resortları otomatik seçime girer. Eski profilleri koru. scripts/hotel-rotation.mjs ile seçilen günlük grupta en fazla beş destinasyondan dörder aday işlenir. Aynı bölgeyle kotayı doldurma.

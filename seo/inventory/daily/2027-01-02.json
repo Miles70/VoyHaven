@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-02",
+  "tag": "AUTO-2027-01-02",
+  "selectionMode": "priority",
+  "results": [
+    {
+      "id": "lp36162",
+      "area": "phuket",
+      "reason": "Kaynak bilgisi, ad veya konum incelemesi"
+    },
+    {
+      "id": "lp80ccb",
+      "area": "phuket",
+      "reason": "Kaynak bilgisi, ad veya konum incelemesi"
+    },
+    {
+      "id": "lp2276a",
+      "area": "phuket",
+      "reason": "Kaynak bilgisi, ad veya konum incelemesi"
+    },
+    {
+      "id": "lp65555e4f",
+      "area": "bangkok",
+      "reason": "Fotoğraf kontrolü"
+    },
+    {
+      "id": "lp1c0bc",
+      "area": "bangkok",
+      "profile": true
+    },
+    {
+      "id": "lp65572390",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp7b7ae",
+      "area": "bangkok",
+      "profile": true
+    },
+    {
+      "id": "lp6a1c2",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp1f491",
+      "area": "bangkok",
+      "profile": true
+    },
+    {
+      "id": "lp9db20",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp62fbd",
+      "area": "istanbul",
+      "profile": true
+    },
+    {
+      "id": "lp6556d527",
+      "area": "phuket",
+      "profile": true
+    }
+  ]
+}

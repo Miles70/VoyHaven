@@ -1,0 +1,39 @@
+{
+  "id": "lp7b7ae",
+  "name": "Amara Bangkok Hotel",
+  "address": "180/1 Surawong Road, Sipraya, Bangrak",
+  "city": "Bangkok",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/77528467.jpg",
+  "destination": "bangkok",
+  "descriptions": {
+    "en": "At Amara Bangkok Hotel in Bangkok, a restaurant and an outdoor pool make for a convenient stay between outings. During your stay, you’ll find air conditioning, room service, private parking, and buffet breakfast.",
+    "de": "Bei Amara Bangkok Hotel in Bangkok sorgen Restaurant und Außenpool für einen angenehmen Aufenthalt zwischen Ausflügen. Außerdem findest du Klimaanlage, Zimmerservice, Privatparkplatz und Frühstücksbuffet.",
+    "fr": "Chez Amara Bangkok Hotel à Bangkok, tu peux profiter de services tels que restaurant et piscine extérieure entre tes sorties. Tu trouveras également des options comme climatisation, service en chambre, parking privé et un petit-déjeuner buffet.",
+    "ru": "В Amara Bangkok Hotel во время поездки в Бангкок можно воспользоваться такими удобствами, как ресторан и открытый бассейн. Здесь также есть кондиционер, обслуживание номеров, частная парковка и завтрак «шведский стол».",
+    "es": "En Amara Bangkok Hotel, en Bangkok, puedes aprovechar opciones como restaurante y piscina exterior entre tus salidas. También encontrarás aire acondicionado, servicio de habitaciones, aparcamiento privado y desayuno bufé.",
+    "ar": "بين جولاتك في بانكوك، يمكنك الاستفادة من مرافق مثل مطعم ومسبح خارجي في Amara Bangkok Hotel. تتوفر أيضًا مرافق مثل تكييف وخدمة الغرف وموقف خاص وإفطار بنظام البوفيه.",
+    "tr": "Amara Bangkok Hotel, Bangkok seyahatinde restoran ve açık havuz ile konaklamanı daha rahat planlamana yardımcı oluyor. Otelde klima, oda servisi, özel otopark ve açık büfe kahvaltı bulunuyor.",
+    "pt": "Em Amara Bangkok Hotel, em Bangkok, aproveite opções como restaurante e piscina externa entre os passeios. Você também encontra ar-condicionado, serviço de quarto, estacionamento privativo e café da manhã em bufê.",
+    "it": "Da Amara Bangkok Hotel a Bangkok, puoi usufruire di servizi come ristorante e piscina all’aperto tra un’uscita e l’altra. Troverai anche aria condizionata, servizio in camera, parcheggio privato e colazione a buffet.",
+    "zh": "在曼谷游览之余，可以利用Amara Bangkok Hotel的餐厅和室外泳池等便利设施安排休息。 酒店还设有空调、客房送餐服务、私人停车场和自助早餐等设施。",
+    "nl": "Bij Amara Bangkok Hotel in Bangkok kun je tussen uitstapjes gebruikmaken van voorzieningen zoals restaurant en buitenzwembad. Je vindt er ook airconditioning, roomservice, privéparkeerplaats en ontbijtbuffet.",
+    "nb": "På Amara Bangkok Hotel i Bangkok kan du benytte fasiliteter som restaurant og utendørsbasseng mellom utfluktene. Her finner du også klimaanlegg, romservice, privat parkering og frokostbuffé.",
+    "sv": "På Amara Bangkok Hotel i Bangkok kan du använda faciliteter som restaurang och utomhuspool mellan utflykterna. Här finns också luftkonditionering, rumsservice, privat parkering och frukostbuffé.",
+    "da": "På Amara Bangkok Hotel i Bangkok kan du benytte faciliteter som restaurant og udendørs pool mellem udflugterne. Her finder du også aircondition, roomservice, privat parkering og morgenmadsbuffet.",
+    "fi": "Majoituspaikassa Amara Bangkok Hotel voit hyödyntää retkien välissä kohteessa Bangkok mukavuuksia, kuten ravintola ja ulkoallas. Hotellissa on myös esimerkiksi ilmastointi, huonepalvelu, yksityinen pysäköinti ja buffetaamiainen.",
+    "ja": "バンコクを訪れる際は、Amara Bangkok Hotelのレストラン、屋外プールなどを利用しながら滞在を計画できます。 エアコン、ルームサービス、専用駐車場、ビュッフェ式朝食などの設備もあります。",
+    "ko": "방콕을 여행하면서 Amara Bangkok Hotel의 레스토랑 및 야외 수영장 등의 편의 시설을 이용할 수 있습니다. 에어컨, 룸서비스, 전용 주차장 및 조식 뷔페 등의 편의 시설도 있습니다.",
+    "pl": "W Amara Bangkok Hotel podczas podróży do Bangkok możesz korzystać z takich udogodnień jak restauracja i basen odkryty. Na miejscu znajdziesz również takie udogodnienia jak klimatyzacja, obsługa pokojowa, prywatny parking i śniadanie w formie bufetu."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-02T10:19:27.816Z",
+    "description": "Luxurious Accommodation Amara Bangkok Hotel, a 5-star property in Bangkok, offers elegant guest rooms equipped with modern amenities such as air conditioning, flat-screen TV, and a safety deposit box. The hotel's attention to detail ensures a comfortable stay with free toiletries and a hairdryer in each private bathroom. Convenient Facilities Enjoy a relaxing stay with access to an outdoor swimming pool, a restaurant serving delicious buffet breakfast, and a bar for evening drinks. The hotel also provides free private parking, room service, and a 24-hour front desk for ultimate convenience. Prime Location Situated just 2.5 km from MBK Center, and close to Siam Paragon Mall and Siam Discovery, Amara Bangkok Hotel offers easy access to Bangkok's popular attractions. Book your stay now for a luxurious and convenient experience.",
+    "descriptionHash": "b7e3aa5c3fadb911f80f311d2821cfa987d966e10e9f728db6256317eef98a5e",
+    "reviewBatch": "AUTO-2027-01-02"
+  },
+  "reviewedAt": "2027-01-02",
+  "published": true
+}

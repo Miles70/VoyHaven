@@ -1,0 +1,39 @@
+{
+  "id": "lp1f491",
+  "name": "Banyan Tree Bangkok",
+  "address": "21/100 South Sathon Road",
+  "city": "Bangkok",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/504142247.jpg",
+  "destination": "bangkok",
+  "descriptions": {
+    "en": "Make time for yourself on your Bangkok trip at Banyan Tree Bangkok, where a spa and a sauna can be part of your day. During your stay, you’ll find a fitness room, a restaurant, room service, and airport transfers.",
+    "de": "Nimm dir auf deiner Reise nach Bangkok Zeit für dich: Bei Banyan Tree Bangkok stehen dir Spa und Sauna zur Verfügung. Außerdem findest du Fitnessraum, Restaurant, Zimmerservice und Flughafentransfers.",
+    "fr": "Lors de ton voyage à Bangkok, prends le temps de souffler chez Banyan Tree Bangkok, avec des options comme spa et sauna. Tu trouveras également des options comme salle de sport, restaurant, service en chambre et des transferts aéroport.",
+    "ru": "Во время поездки в Бангкок найди время для отдыха в Banyan Tree Bangkok: здесь есть спа и сауна. Здесь также есть тренажёрный зал, ресторан, обслуживание номеров и трансфер из аэропорта или в аэропорт.",
+    "es": "En tu viaje a Bangkok, reserva un momento para desconectar en Banyan Tree Bangkok, con spa y sauna. También encontrarás gimnasio, restaurante, servicio de habitaciones y traslados al aeropuerto.",
+    "ar": "خصص وقتًا للاسترخاء خلال رحلتك إلى بانكوك في Banyan Tree Bangkok، مع خيارات مثل سبا وساونا. تتوفر أيضًا مرافق مثل صالة رياضية ومطعم وخدمة الغرف وخدمة نقل من وإلى المطار.",
+    "tr": "Spa ve sauna gibi olanaklar sunan Banyan Tree Bangkok, Bangkok gezisinin ardından dinlenmek isteyenler için hoş bir seçenek. Otelde spor salonu, restoran, oda servisi ve havalimanı transferi bulunuyor.",
+    "pt": "Na sua viagem a Bangkok, reserve um momento para relaxar em Banyan Tree Bangkok, com spa e sauna. Você também encontra academia, restaurante, serviço de quarto e traslados ao aeroporto.",
+    "it": "Durante il viaggio a Bangkok, concediti un momento di pausa da Banyan Tree Bangkok, con spa e sauna. Troverai anche palestra, ristorante, servizio in camera e trasferimenti aeroportuali.",
+    "zh": "在曼谷旅行时，不妨在Banyan Tree Bangkok放慢节奏，体验水疗中心和桑拿等休闲选择。 酒店还设有健身房、餐厅、客房送餐服务和机场接送等设施。",
+    "nl": "Neem tijdens je reis naar Bangkok even tijd voor jezelf bij Banyan Tree Bangkok, met spa en sauna. Je vindt er ook fitnessruimte, restaurant, roomservice en luchthaventransfers.",
+    "nb": "Ta deg tid til å koble av på reisen til Bangkok på Banyan Tree Bangkok, med spa og badstue. Her finner du også treningsrom, restaurant, romservice og flyplasstransport.",
+    "sv": "Ta en paus under resan till Bangkok på Banyan Tree Bangkok, där du hittar spa och bastu. Här finns också gym, restaurang, rumsservice och flygplatstransfer.",
+    "da": "Tag dig tid til at slappe af på rejsen til Bangkok på Banyan Tree Bangkok, med spa og sauna. Her finder du også fitnessrum, restaurant, roomservice og lufthavnstransport.",
+    "fi": "Varaa matkallasi kohteeseen Bangkok hetki rentoutumiselle majoituspaikassa Banyan Tree Bangkok, jossa on esimerkiksi kylpylä ja sauna. Hotellissa on myös esimerkiksi kuntosali, ravintola, huonepalvelu ja lentokenttäkuljetukset.",
+    "ja": "バンコクへの旅では、Banyan Tree Bangkokのスパ、サウナなどを利用して、ひと息つく時間も作れます。 ジム、レストラン、ルームサービス、空港送迎などの設備もあります。",
+    "ko": "방콕 여행 중 잠시 쉬어가고 싶다면, Banyan Tree Bangkok의 스파 및 사우나 등을 이용해 여유를 즐길 수 있습니다. 피트니스 센터, 레스토랑, 룸서비스 및 공항 이동 서비스 등의 편의 시설도 있습니다.",
+    "pl": "W czasie podróży do Bangkok znajdź chwilę na odpoczynek w Banyan Tree Bangkok, gdzie są dostępne takie udogodnienia jak spa i sauna. Na miejscu znajdziesz również takie udogodnienia jak siłownia, restauracja, obsługa pokojowa i transfery lotniskowe."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-02T10:19:35.399Z",
+    "description": "Luxurious Rooms and Stunning Views Banyan Tree Bangkok offers luxurious rooms with stunning views of the city or Chaophraya River. The spacious rooms and suites feature wooden flooring, large windows, a seating area, coffee/tea maker, and satellite TV. Guests can also enjoy complimentary non-alcoholic beverages from the minibar and take advantage of 24-hour room service. Exceptional Dining Options and Rooftop Experience Experience a culinary delight at Banyan Tree Bangkok with 7 dining options, including the stylish rooftop restaurant and bar - Vertigo and Moon Bar. Enjoy panoramic views while sampling a variety of western, Thai, and Chinese dishes. Don't miss the opportunity to embark on a dinner cruise along the Chaophraya River. Wellness and Fitness Facilities Relax and rejuvenate at the hotel's health club, offering a well-equipped fitness centre, steam room, and sauna. Unwind by the 4m x 25m swimming pool or indulge in a spa treatment. Airport transfers are also available for your convenience. Book your luxurious stay at Banyan Tree Bangkok for a memorable experience in the heart of Bangkok's central business district.",
+    "descriptionHash": "0998dc187768bf0db794d83abfb10545f463f67819745ac5e743a8a835fa6fee",
+    "reviewBatch": "AUTO-2027-01-02"
+  },
+  "reviewedAt": "2027-01-02",
+  "published": true
+}

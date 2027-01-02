@@ -1,0 +1,39 @@
+{
+  "id": "lp6a1c2",
+  "name": "Radisson Blu Hotel, Istanbul Sisli",
+  "address": "19 Mayis Cad. No: 2",
+  "city": "Istanbul",
+  "country": "tr",
+  "image": "https://static.cupid.travel/hotels/246503103.jpg",
+  "destination": "istanbul",
+  "descriptions": {
+    "en": "Make time for yourself on your Istanbul trip at Radisson Blu Hotel, Istanbul Sisli, where a Turkish bath and a sauna can be part of your day. During your stay, you can also enjoy an indoor pool, an outdoor pool, a fitness room, and buffet breakfast.",
+    "de": "Nimm dir auf deiner Reise nach Istanbul Zeit für dich: Bei Radisson Blu Hotel, Istanbul Sisli stehen dir Hamam und Sauna zur Verfügung. Während deines Aufenthalts kannst du auch Angebote wie Hallenbad, Außenpool, Fitnessraum und Frühstücksbuffet nutzen.",
+    "fr": "Lors de ton voyage à Istanbul, prends le temps de souffler chez Radisson Blu Hotel, Istanbul Sisli, avec des options comme hammam et sauna. Durant ton séjour, profite aussi des possibilités telles que piscine intérieure, piscine extérieure, salle de sport et un petit-déjeuner buffet.",
+    "ru": "Во время поездки в Стамбул найди время для отдыха в Radisson Blu Hotel, Istanbul Sisli: здесь есть хаммам и сауна. Во время отдыха можно воспользоваться такими возможностями, как крытый бассейн, открытый бассейн, тренажёрный зал и завтрак «шведский стол».",
+    "es": "En tu viaje a Estambul, reserva un momento para desconectar en Radisson Blu Hotel, Istanbul Sisli, con baño turco y sauna. Durante tu estancia, podrás disfrutar de opciones como piscina cubierta, piscina exterior, gimnasio y desayuno bufé.",
+    "ar": "خصص وقتًا للاسترخاء خلال رحلتك إلى إسطنبول في Radisson Blu Hotel, Istanbul Sisli، مع خيارات مثل حمام تركي وساونا. يمكنك خلال إقامتك الاستمتاع كذلك بخيارات مثل مسبح داخلي ومسبح خارجي وصالة رياضية وإفطار بنظام البوفيه.",
+    "tr": "Hamam ve sauna gibi olanaklar sunan Radisson Blu Hotel, Istanbul Sisli, İstanbul gezisinin ardından dinlenmek isteyenler için hoş bir seçenek. Konaklaman boyunca kapalı havuz, açık havuz, spor salonu ve açık büfe kahvaltı gibi olanaklardan da yararlanabilirsin.",
+    "pt": "Na sua viagem a Istambul, reserve um momento para relaxar em Radisson Blu Hotel, Istanbul Sisli, com banho turco e sauna. Durante a estadia, aproveite também opções como piscina coberta, piscina externa, academia e café da manhã em bufê.",
+    "it": "Durante il viaggio a Istanbul, concediti un momento di pausa da Radisson Blu Hotel, Istanbul Sisli, con bagno turco e sauna. Durante il soggiorno puoi usufruire anche di opzioni come piscina coperta, piscina all’aperto, palestra e colazione a buffet.",
+    "zh": "在伊斯坦布尔旅行时，不妨在Radisson Blu Hotel, Istanbul Sisli放慢节奏，体验土耳其浴和桑拿等休闲选择。 入住期间，还可体验室内泳池、室外泳池、健身房和自助早餐等选择。",
+    "nl": "Neem tijdens je reis naar Istanbul even tijd voor jezelf bij Radisson Blu Hotel, Istanbul Sisli, met hamam en sauna. Tijdens je verblijf kun je ook gebruikmaken van mogelijkheden zoals binnenzwembad, buitenzwembad, fitnessruimte en ontbijtbuffet.",
+    "nb": "Ta deg tid til å koble av på reisen til Istanbul på Radisson Blu Hotel, Istanbul Sisli, med tyrkisk bad og badstue. Under oppholdet kan du dessuten benytte muligheter som innendørsbasseng, utendørsbasseng, treningsrom og frokostbuffé.",
+    "sv": "Ta en paus under resan till Istanbul på Radisson Blu Hotel, Istanbul Sisli, där du hittar hamam och bastu. Under vistelsen kan du även ta del av alternativ som inomhuspool, utomhuspool, gym och frukostbuffé.",
+    "da": "Tag dig tid til at slappe af på rejsen til Istanbul på Radisson Blu Hotel, Istanbul Sisli, med tyrkisk bad og sauna. Under opholdet kan du desuden benytte muligheder som indendørs pool, udendørs pool, fitnessrum og morgenmadsbuffet.",
+    "fi": "Varaa matkallasi kohteeseen Istanbul hetki rentoutumiselle majoituspaikassa Radisson Blu Hotel, Istanbul Sisli, jossa on esimerkiksi turkkilainen sauna ja sauna. Loman aikana voit nauttia myös mukavuuksista, kuten sisäallas, ulkoallas, kuntosali ja buffetaamiainen.",
+    "ja": "イスタンブールへの旅では、Radisson Blu Hotel, Istanbul Sisliのトルコ式風呂、サウナなどを利用して、ひと息つく時間も作れます。 滞在中は屋内プール、屋外プール、ジム、ビュッフェ式朝食なども楽しめます。",
+    "ko": "이스탄불 여행 중 잠시 쉬어가고 싶다면, Radisson Blu Hotel, Istanbul Sisli의 터키식 목욕탕 및 사우나 등을 이용해 여유를 즐길 수 있습니다. 숙박 중 실내 수영장, 야외 수영장, 피트니스 센터 및 조식 뷔페 등도 이용할 수 있습니다.",
+    "pl": "W czasie podróży do Stambuł znajdź chwilę na odpoczynek w Radisson Blu Hotel, Istanbul Sisli, gdzie są dostępne takie udogodnienia jak łaźnia turecka i sauna. Podczas pobytu możesz też skorzystać z możliwości takich jak basen kryty, basen odkryty, siłownia i śniadanie w formie bufetu."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-02T10:19:30.369Z",
+    "description": "Located in Sisli, one of Istanbul's commercial centers, just 820 feet from Cevahir Shopping Mall, Radisson Blu Hotel, Istanbul Sisli offers an indoor pool, an outdoor pool, a fitness center a sauna and a Turkish Bath for your relaxation. 24-hour front desk and free WiFi are also accessible. Rooms here provide a flat-screen satellite TV with pay-per-view channels, air conditioning and an electric kettle. Featuring a bath or shower, private bathrooms also come with a hairdryer and a bathrobe. A seating area, desk and ironing facilities are also found in rooms. Some rooms have access to Business Lounge which offers tea time, wine, beer and soft drinks. Day starts with an open buffet breakfast Radisson Blu Hotel, Istanbul Sisli. Lunch and dinner are served in à la carte style in the authentic Turkish style restaurant. Dining options include the traditional Turkish restaurant Hamdi and Steak n more Istan'bull Restaurant Guests can have a beverage or refreshment in hotel's café and bar. The pool bar is also open in summer season. Guests can also relax in the exquisite business lounge. Florence Nightingale Hospital is 1.4 mi and Kolan International Hospital is 0.8 mi from the property. Acibadem Fulya Hospital is 0.7 mi away and Memorial sisli Hospital is 3.1 mi from the property. Radisson Blu Hotel Istanbul Sisli within a short walk from metrobus station and Sisli metro station, which provides easy access to the other parts of the city as well as rail transit network. Taksim, Nisantasi and Osmanbey districts are all within walking distance. Istanbul Airport is 25 mi away.",
+    "descriptionHash": "b564eac94ddb2e1ad3f30d63d37e802f31430781e5ab8f4c55cf8d33262c69f4",
+    "reviewBatch": "AUTO-2027-01-02"
+  },
+  "reviewedAt": "2027-01-02",
+  "published": true
+}

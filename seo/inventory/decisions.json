@@ -26,5 +26,21 @@
   "lp3964e": {
     "state": "bekle",
     "reason": "AUTO-2027-01-01 · Yeterli doğrulanabilir özellik yok"
+  },
+  "lp36162": {
+    "state": "bekle",
+    "reason": "AUTO-2027-01-02 · Kaynak bilgisi, ad veya konum incelemesi"
+  },
+  "lp80ccb": {
+    "state": "bekle",
+    "reason": "AUTO-2027-01-02 · Kaynak bilgisi, ad veya konum incelemesi"
+  },
+  "lp2276a": {
+    "state": "bekle",
+    "reason": "AUTO-2027-01-02 · Kaynak bilgisi, ad veya konum incelemesi"
+  },
+  "lp65555e4f": {
+    "state": "bekle",
+    "reason": "AUTO-2027-01-02 · Fotoğraf kontrolü"
   }
 }

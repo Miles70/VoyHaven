@@ -1,0 +1,39 @@
+{
+  "id": "lp1c0bc",
+  "name": "Shangri-La Bangkok",
+  "address": "89 Soi Wat Suan Plu, Bangrak",
+  "city": "Bangkok",
+  "country": "th",
+  "image": "https://static.cupid.travel/hotels/326418696.jpg",
+  "destination": "bangkok",
+  "descriptions": {
+    "en": "After time exploring Bangkok, unwind at Shangri-La Bangkok with a spa and a sauna. During your stay, you can also enjoy a fitness room, a restaurant, and a bar.",
+    "de": "Nach Ausflügen in Bangkok kannst du bei Shangri-La Bangkok mit Spa und Sauna entspannen. Während deines Aufenthalts kannst du auch Angebote wie Fitnessraum, Restaurant und Bar nutzen.",
+    "fr": "Après avoir découvert Bangkok, détends-toi chez Shangri-La Bangkok avec des options comme spa et sauna. Durant ton séjour, profite aussi des possibilités telles que salle de sport, restaurant et bar.",
+    "ru": "После прогулок по Бангкок отдохни в Shangri-La Bangkok: здесь есть такие возможности, как спа и сауна. Во время отдыха можно воспользоваться такими возможностями, как тренажёрный зал, ресторан и бар.",
+    "es": "Después de explorar Bangkok, relájate en Shangri-La Bangkok con opciones como spa y sauna. Durante tu estancia, podrás disfrutar de opciones como gimnasio, restaurante y bar.",
+    "ar": "بعد استكشاف بانكوك، يمكنك الاسترخاء في Shangri-La Bangkok مع خيارات مثل سبا وساونا. يمكنك خلال إقامتك الاستمتاع كذلك بخيارات مثل صالة رياضية ومطعم وبار.",
+    "tr": "Shangri-La Bangkok, Bangkok gezisinin temposuna ara vermek isteyenleri spa ve sauna gibi dinlenme seçenekleriyle karşılıyor. Konaklaman boyunca spor salonu, restoran ve bar gibi olanaklardan da yararlanabilirsin.",
+    "pt": "Depois de explorar Bangkok, descanse em Shangri-La Bangkok com opções como spa e sauna. Durante a estadia, aproveite também opções como academia, restaurante e bar.",
+    "it": "Dopo aver esplorato Bangkok, rilassati da Shangri-La Bangkok con possibilità come spa e sauna. Durante il soggiorno puoi usufruire anche di opzioni come palestra, ristorante e bar.",
+    "zh": "探索曼谷之余，可以在Shangri-La Bangkok利用水疗中心和桑拿等设施放松身心。 入住期间，还可体验健身房、餐厅和酒吧等选择。",
+    "nl": "Na een dag Bangkok verkennen kun je bij Shangri-La Bangkok ontspannen met opties zoals spa en sauna. Tijdens je verblijf kun je ook gebruikmaken van mogelijkheden zoals fitnessruimte, restaurant en bar.",
+    "nb": "Etter å ha utforsket Bangkok kan du slappe av på Shangri-La Bangkok med muligheter som spa og badstue. Under oppholdet kan du dessuten benytte muligheter som treningsrom, restaurant og bar.",
+    "sv": "Efter att ha utforskat Bangkok kan du koppla av på Shangri-La Bangkok med möjligheter som spa och bastu. Under vistelsen kan du även ta del av alternativ som gym, restaurang och bar.",
+    "da": "Efter at have udforsket Bangkok kan du slappe af på Shangri-La Bangkok med muligheder som spa og sauna. Under opholdet kan du desuden benytte muligheder som fitnessrum, restaurant og bar.",
+    "fi": "Kun olet tutustunut kohteeseen Bangkok, voit rentoutua majoituspaikan Shangri-La Bangkok mukavuuksien, kuten kylpylä ja sauna, parissa. Loman aikana voit nauttia myös mukavuuksista, kuten kuntosali, ravintola ja baari.",
+    "ja": "バンコクを巡った後は、Shangri-La Bangkokのスパ、サウナなどでひと息ついてみてください。 滞在中はジム、レストラン、バーなども楽しめます。",
+    "ko": "방콕을 둘러본 뒤에는 Shangri-La Bangkok의 스파 및 사우나 등을 이용해 잠시 쉬어갈 수 있습니다. 숙박 중 피트니스 센터, 레스토랑 및 바 등도 이용할 수 있습니다.",
+    "pl": "Po zwiedzaniu Bangkok odpocznij w Shangri-La Bangkok, korzystając z takich udogodnień jak spa i sauna. Podczas pobytu możesz też skorzystać z możliwości takich jak siłownia, restauracja i bar."
+  },
+  "source": {
+    "provider": "Nuitee/LiteAPI",
+    "environment": "production",
+    "fetchedAt": "2027-01-02T10:19:19.702Z",
+    "description": "Luxurious Amenities and Facilities Shangri-La Bangkok offers a 10,000-sqf Fitness Centre, Chi The Spa, and a variety of dining options including an award-winning restaurant. Guests can enjoy daily aerobics classes, a spa pool, sauna, and shopping arcade. Exquisite Room Features Rooms at the Shangri-La boast Thai décor with silk and wood furnishings, along with modern amenities like flat-screen TVs, safety deposit boxes, and minibars. Choose between city or river views for a truly immersive experience. Culinary Delights Indulge in authentic Thai cuisine at Salathip Restaurant, savor world-class meats at 'Volti Tuscan Grill &amp; Bar,' and treat yourself at The Chocolate Boutique. Enjoy live music and a luxurious dining atmosphere during your stay. Experience luxury and comfort at Shangri-La Bangkok - book your stay now to create unforgettable memories.",
+    "descriptionHash": "1cfc8f44d826a42905d4c85488efbd673c4c8d8f0fc1449b76bd01f61c752b03",
+    "reviewBatch": "AUTO-2027-01-02"
+  },
+  "reviewedAt": "2027-01-02",
+  "published": true
+}

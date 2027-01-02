@@ -1,12 +1,12 @@
 # VoyHaven · Otel SEO takibi
 
-**58 / 484 katalogda** · 426 eksik · 1044 uygun dil sayfası · 1123 farklı tesis kimliği
+**66 / 484 katalogda** · 418 eksik · 1188 uygun dil sayfası · 1123 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
 İşlenen partiler — VH-002, VH-006, VH-007 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
 
-[Son otomasyon kaydı](daily/2027-01-01.json)
+[Son otomasyon kaydı](daily/2027-01-02.json)
 
 ## İlk öncelik aşaması (Tayland ve Türkiye)
 
@@ -14,9 +14,9 @@ Bangkok, İstanbul ve Phuket önce işlenir. En fazla 12 aday/gün, şehir baş�
 
 | Bölge | İlk hedef (toplam) | Katalog | Denenen kimlik | Deneme sınırı | Durum |
 | --- | --- | --- | --- | --- | --- |
-| bangkok | 12 | 3 | 4 | 24 | Devam |
-| istanbul | 12 | 4 | 4 | 24 | Devam |
-| phuket | 15 | 7 | 4 | 24 | Devam |
+| bangkok | 12 | 6 | 8 | 24 | Devam |
+| istanbul | 12 | 8 | 8 | 24 | Devam |
+| phuket | 15 | 8 | 8 | 24 | Devam |
 
 ## Sıradaki otomatik grup (12 aday)
 
@@ -24,34 +24,34 @@ Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyo
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
-| bangkok | lp1c0bc | Shangri-La Bangkok | Sırada |
-| istanbul | lp65572390 | Address Istanbul | Sırada |
-| phuket | lp36162 | Katathani Phuket Beach Resort - SHA Extra Plus | Sırada |
-| bangkok | lp7b7ae | Amara Bangkok Hotel | Sırada |
-| istanbul | lp6a1c2 | Radisson Blu Hotel, Istanbul Sisli | Sırada |
-| phuket | lp80ccb | The Nai Harn | Sırada |
-| bangkok | lp1f491 | Banyan Tree Bangkok | Sırada |
-| istanbul | lp9db20 | Fairmont Quasar Istanbul Hotel | Sırada |
-| phuket | lp2276a | Angsana Laguna Phuket | Sırada |
-| bangkok | lp65555e4f | Sindhorn Kempinski Hotel Bangkok | Sırada |
-| istanbul | lp62fbd | Rixos Pera Istanbul - Nickelodeon Play Access | Sırada |
-| phuket | lp6556d527 | Ratri Hotel Phuket Old Town | Sırada |
+| bangkok | lp344a05 | Kimpton Maa-Lai Bangkok by IHG | Sırada |
+| phuket | lpc6dfd | Grand Supicha City Hotel | Sırada |
+| istanbul | lp6723a | Wyndham Grand Istanbul Kalamış Marina Hotel | Sırada |
+| bangkok | lp20eb2 | Amari Bangkok | Sırada |
+| phuket | lp65580a2b | Bedline Hotel | Sırada |
+| istanbul | lp69fa3 | Shangri-La Bosphorus, Istanbul | Sırada |
+| bangkok | lp41928 | Grande Centre Point Hotel Ratchadamri Bangkok | Sırada |
+| phuket | lp657b2693 | Arco Phuket Town | Sırada |
+| istanbul | lp85821 | Çırağan Palace Kempinski Istanbul | Sırada |
+| bangkok | lp8ad76 | Avani Plus Riverside Bangkok Hotel | Sırada |
+| phuket | lp6ad78 | Casa Blanca Boutique hotel | Sırada |
+| istanbul | lp33a20 | Mövenpick Hotel Istanbul Bosphorus | Sırada |
 
 ## İlk etap
 
 | Bölge | Hedef | Katalog | Kalan | İş listesi | Bekleyen | Okunan | Sonraki offset | Şehir sayfası |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | antalya | 50 | 33 | 17 | 17 | 0 | 100 | 100 | Hazır |
-| istanbul | 50 | 4 | 46 | 46 | 0 | 100 | 100 | Hazır |
+| istanbul | 50 | 8 | 42 | 42 | 0 | 100 | 100 | Hazır |
 | dubai | 50 | 0 | 50 | 50 | 4 | 100 | 100 | 3 profil gerekli |
 | paris | 40 | 3 | 37 | 37 | 1 | 100 | 100 | Hazır |
 | london | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
-| phuket | 40 | 7 | 33 | 33 | 23 | 100 | 100 | Hazır |
+| phuket | 40 | 8 | 32 | 32 | 26 | 100 | 100 | Hazır |
 | maldives | 30 | 4 | 26 | 26 | 9 | 100 | 100 | Hazır |
 | rome | 30 | 0 | 30 | 30 | 0 | 100 | 100 | 3 profil gerekli |
 | barcelona | 30 | 4 | 26 | 26 | 0 | 100 | 100 | Hazır |
 | new-york | 40 | 0 | 40 | 40 | 0 | 100 | 100 | 3 profil gerekli |
-| bangkok | 24 | 3 | 21 | 21 | 1 | 30 | 30 | Hazır |
+| bangkok | 24 | 6 | 18 | 18 | 2 | 30 | 30 | Hazır |
 | rio-de-janeiro | 20 | 0 | 20 | 20 | 0 | 30 | 30 | 3 profil gerekli |
 | da-nang | 20 | 0 | 20 | 20 | 0 | 30 | 30 | 3 profil gerekli |
 | siem-reap | 20 | 0 | 20 | 20 | 0 | 30 | 30 | 3 profil gerekli |
@@ -170,13 +170,13 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
 | lp1f85b | Conrad Istanbul Bosphorus | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
+| lp62fbd | Rixos Pera Istanbul - Nickelodeon Play Access | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
+| lp65572390 | Address Istanbul | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
+| lp6a1c2 | Radisson Blu Hotel, Istanbul Sisli | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
 | lp6a87c | Hilton Istanbul Bomonti | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
 | lp6f3c8 | Sura Hagia Sophia Hotel | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
 | lp834af | Crowne Plaza Florya Istanbul by IHG | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
-| lp65572390 | Address Istanbul | 5 | Sırada | — | VH-002 | — |
-| lp6a1c2 | Radisson Blu Hotel, Istanbul Sisli | 5 | Sırada | — | VH-002 | — |
-| lp9db20 | Fairmont Quasar Istanbul Hotel | 5 | Sırada | — | VH-002 | — |
-| lp62fbd | Rixos Pera Istanbul - Nickelodeon Play Access | 5 | Sırada | — | VH-002 | — |
+| lp9db20 | Fairmont Quasar Istanbul Hotel | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
 | lp6723a | Wyndham Grand Istanbul Kalamış Marina Hotel | 5 | Sırada | — | VH-002 | — |
 | lp69fa3 | Shangri-La Bosphorus, Istanbul | 5 | Sırada | — | VH-002 | — |
 | lp85821 | Çırağan Palace Kempinski Istanbul | 5 | Sırada | — | VH-002 | — |
@@ -590,16 +590,13 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
 | lp3b948 | Sino House Phuket Hotel | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
+| lp6556d527 | Ratri Hotel Phuket Old Town | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
 | lp6563a440 | Elegant 3BR Private Pool Villa Sara near Naiharn | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp6563ab17 | Kata SeaView Apartment 0910 | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
 | lp6f194 | The Tint at Phuket town | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
 | lp84dda | Blu Monkey Hub and Hotel Phuket | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lp97ae1 | Novotel Phuket City Phokeethra Hotel | — | Katalog | 18 | AUTO-2026-12-31 | 2026-12-31 |
 | lpa0e33 | ibis Styles Phuket City Hotel | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
-| lp36162 | Katathani Phuket Beach Resort - SHA Extra Plus | 5 | Sırada | — | VH-007 | — |
-| lp80ccb | The Nai Harn | 5 | Sırada | — | VH-007 | — |
-| lp2276a | Angsana Laguna Phuket | 5 | Sırada | — | VH-007 | — |
-| lp6556d527 | Ratri Hotel Phuket Old Town | 3 | Sırada | — | VH-002 | — |
 | lpc6dfd | Grand Supicha City Hotel | 3 | Sırada | — | VH-002 | — |
 | lp65580a2b | Bedline Hotel | 3 | Sırada | — | VH-002 | — |
 | lp657b2693 | Arco Phuket Town | 3 | Sırada | — | VH-002 | — |
@@ -629,9 +626,9 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp656c56ab | Chamemon Bed Phuket Town | 3 | Sırada | — | VH-002 | — |
 | lpf5d1d | Nine Inn at Town | 3 | Sırada | — | VH-002 | — |
 | lp219c69 | Little Bird Phuket | 3 | Sırada | — | VH-002 | — |
-| lp824a0 | Sabaidee Residence | 3 | Yedek | — | VH-002 | — |
-| lp97f40 | The Rommanee Boutique Guesthouse | 3 | Yedek | — | VH-002 | — |
-| lpd6f22 | Befine Guesthouse | 3 | Yedek | — | VH-002 | — |
+| lp824a0 | Sabaidee Residence | 3 | Sırada | — | VH-002 | — |
+| lp97f40 | The Rommanee Boutique Guesthouse | 3 | Sırada | — | VH-002 | — |
+| lpd6f22 | Befine Guesthouse | 3 | Sırada | — | VH-002 | — |
 | lpda287 | Baan Rachapuek | 3 | Yedek | — | VH-002 | — |
 | lp65575676 | TP House @town | 3 | Yedek | — | VH-002 | — |
 | lpa1fe8 | The urban room | 3 | Yedek | — | VH-002 | — |
@@ -671,6 +668,9 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp41f89 | the hill resort 希尔度假屋 | — | Yedek | — | VH-002 | — |
 | lp65866b09 | Lalynn Resort & Villas | 5 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
 | lp658796c6 | OYA International Resort Phuket | 5 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
+| lp36162 | Katathani Phuket Beach Resort - SHA Extra Plus | 5 | Bekliyor | — | VH-007 | AUTO-2027-01-02 · Kaynak bilgisi, ad veya konum incelemesi |
+| lp80ccb | The Nai Harn | 5 | Bekliyor | — | VH-007 | AUTO-2027-01-02 · Kaynak bilgisi, ad veya konum incelemesi |
+| lp2276a | Angsana Laguna Phuket | 5 | Bekliyor | — | VH-007 | AUTO-2027-01-02 · Kaynak bilgisi, ad veya konum incelemesi |
 | lp41ec6 | Bhukitta Boutique Hotel | 4 | Bekliyor | — | VH-002 | AUTO-2026-12-31 · Yeterli doğrulanabilir özellik yok |
 | lp65882042 | Phuket Five Fortune Holiday Hotel | 4 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
 | lp6587a194 | The Taksim Royal Beach Hotel | 4 | Bekliyor | — | VH-002 | Konum, görsel veya adres kontrolü |
@@ -1117,13 +1117,12 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 
 | Kimlik | Otel | ★ | Durum | Dil | Parti | Not veya son inceleme |
 | --- | --- | --- | --- | --- | --- | --- |
+| lp1c0bc | Shangri-La Bangkok | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
+| lp1f491 | Banyan Tree Bangkok | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
 | lp35d80 | lebua at State Tower | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
 | lp6557cd88 | Ascott Thonglor Bangkok | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
+| lp7b7ae | Amara Bangkok Hotel | — | Katalog | 18 | AUTO-2027-01-02 | 2027-01-02 |
 | lp96a62 | SKYVIEW Hotel Bangkok - Sukhumvit | — | Katalog | 18 | AUTO-2027-01-01 | 2027-01-01 |
-| lp1c0bc | Shangri-La Bangkok | 5 | Sırada | — | VH-006 | — |
-| lp7b7ae | Amara Bangkok Hotel | 5 | Sırada | — | VH-006 | — |
-| lp1f491 | Banyan Tree Bangkok | 5 | Sırada | — | VH-006 | — |
-| lp65555e4f | Sindhorn Kempinski Hotel Bangkok | 5 | Sırada | — | VH-006 | — |
 | lp344a05 | Kimpton Maa-Lai Bangkok by IHG | 5 | Sırada | — | VH-006 | — |
 | lp20eb2 | Amari Bangkok | 5 | Sırada | — | VH-006 | — |
 | lp41928 | Grande Centre Point Hotel Ratchadamri Bangkok | 5 | Sırada | — | VH-006 | — |
@@ -1141,12 +1140,13 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp66ab9 | W Bangkok Hotel | 5 | Sırada | — | VH-006 | — |
 | lp19bcf | Royal Orchid Sheraton Riverside Hotel Bangkok | 5 | Sırada | — | VH-006 | — |
 | lp3990f | Emporium Suites by Chatrium | 5 | Sırada | — | VH-006 | — |
-| lp81eea | Mövenpick Hotel Sukhumvit 15 Bangkok | 5 | Yedek | — | VH-006 | — |
+| lp81eea | Mövenpick Hotel Sukhumvit 15 Bangkok | 5 | Sırada | — | VH-006 | — |
 | lpe2aed | Hotel Nikko Bangkok | 5 | Yedek | — | VH-006 | — |
 | lp29bef | Baiyoke Sky Hotel | 4 | Yedek | — | VH-006 | — |
 | lpb3b8b | Travelodge Sukhumvit 11 | 4 | Yedek | — | VH-006 | — |
 | lp6839a | The Quarter Hualamphong by UHG - Close to Song Wat Road, Chinatown, Hua Lamphong Railway Station, Hua Lamphong MRT Station | 4 | Yedek | — | VH-006 | — |
 | lp3964e | Millennium Hilton Bangkok | 5 | Bekliyor | — | VH-006 | AUTO-2027-01-01 · Yeterli doğrulanabilir özellik yok |
+| lp65555e4f | Sindhorn Kempinski Hotel Bangkok | 5 | Bekliyor | — | VH-006 | AUTO-2027-01-02 · Fotoğraf kontrolü |
 
 ### rio-de-janeiro
 

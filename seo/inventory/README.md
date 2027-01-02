@@ -1,32 +1,35 @@
 # VoyHaven · Otel SEO takibi
 
-**66 / 484 katalogda** · 418 eksik · 1188 uygun dil sayfası · 1123 farklı tesis kimliği
+**66 / 484 katalogda** · 418 eksik · 1188 uygun dil sayfası · 1125 farklı tesis kimliği
 
 Katalog sayısı yayın koşulunu karşılayan kaynak kayıtlarını gösterir. Canlı dağıtım ve arama motoru indeks durumu ayrı doğrulanır.
 
-İşlenen partiler — VH-002, VH-006, VH-007 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
+İşlenen partiler — VH-002, VH-006, VH-007, VH-008 · [Çalışma yöntemi](../../docs/hotel-inventory.md)
 
 [Son otomasyon kaydı](daily/2027-01-02.json)
 
 ## İlk öncelik aşaması (Tayland ve Türkiye)
 
-Bangkok, İstanbul ve Phuket önce işlenir. En fazla 12 aday/gün, şehir başına 4; hedefe, deneme sınırına veya aday havuzunun sonuna ulaşıldığında diğer bölgelere geçilir.
+Bangkok, İstanbul, Phuket ve Antalya kıyı adayları önce işlenir. En fazla 12 aday/gün, şehir başına 4; hedefe, deneme sınırına veya aday havuzunun sonuna ulaşıldığında diğer bölgelere geçilir.
 
 | Bölge | İlk hedef (toplam) | Katalog | Denenen kimlik | Deneme sınırı | Durum |
 | --- | --- | --- | --- | --- | --- |
 | bangkok | 12 | 6 | 8 | 24 | Devam |
 | istanbul | 12 | 8 | 8 | 24 | Devam |
 | phuket | 15 | 8 | 8 | 24 | Devam |
+| antalya | 35 | 33 | 0 | 24 | Devam |
 
 ## Sıradaki otomatik grup (12 aday)
 
-Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.
+Antalya’da yalnızca doğrulanmış kıyı tesisleri seçilir. Dünya rotasyonunda en fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.
 
 | Bölge | Kimlik | Otel | Durum |
 | --- | --- | --- | --- |
+| antalya | lp6c266 | Regnum Carya | Sırada |
 | bangkok | lp344a05 | Kimpton Maa-Lai Bangkok by IHG | Sırada |
 | phuket | lpc6dfd | Grand Supicha City Hotel | Sırada |
 | istanbul | lp6723a | Wyndham Grand Istanbul Kalamış Marina Hotel | Sırada |
+| antalya | lp34f1a | Barut Hemera - Ultra All Inclusive | Sırada |
 | bangkok | lp20eb2 | Amari Bangkok | Sırada |
 | phuket | lp65580a2b | Bedline Hotel | Sırada |
 | istanbul | lp69fa3 | Shangri-La Bosphorus, Istanbul | Sırada |
@@ -34,8 +37,6 @@ Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyo
 | phuket | lp657b2693 | Arco Phuket Town | Sırada |
 | istanbul | lp85821 | Çırağan Palace Kempinski Istanbul | Sırada |
 | bangkok | lp8ad76 | Avani Plus Riverside Bangkok Hotel | Sırada |
-| phuket | lp6ad78 | Casa Blanca Boutique hotel | Sırada |
-| istanbul | lp33a20 | Mövenpick Hotel Istanbul Bosphorus | Sırada |
 
 ## İlk etap
 
@@ -97,6 +98,8 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp8d12a | The Land Of Legends Kingdom Hotel - All Inclusive | — | Katalog | 18 | VH-003 | 2026-12-30 |
 | lp8d36a | Melas Lara Hotel - All Inclusive | — | Katalog | 18 | AUTO-2026-12-30 | 2026-12-30 |
 | lp927f8 | Holiday Inn Antalya - Lara by IHG | — | Katalog | 18 | VH-004 | 2026-12-30 |
+| lp6c266 | Regnum Carya | 5 | Sırada | — | VH-008 | — |
+| lp34f1a | Barut Hemera - Ultra All Inclusive | 5 | Sırada | — | VH-008 | — |
 | lp656c5353 | C Suites Antalia Airport | 4 | Duraklatıldı | — | VH-002 | — |
 | lp655742c2 | Ring Downtown Hotel | 4 | Duraklatıldı | — | VH-002 | — |
 | lp814a1 | Trend Suites | 4 | Duraklatıldı | — | VH-002 | — |
@@ -112,8 +115,8 @@ Sırada olanlar inceleme adaylarıdır. Yedekler ve bekleyen kayıtlar da aşağ
 | lp4caef | Nashira City Resort Hotel | 4 | Duraklatıldı | — | VH-002 | — |
 | lp65670308 | Trend Suites CYCLE | 4 | Duraklatıldı | — | VH-002 | — |
 | lpa91db | Golden Orange Hotel | 3 | Duraklatıldı | — | VH-002 | — |
-| lp6557ccc6 | PEARLY HOTEL | 3 | Duraklatıldı | — | VH-002 | — |
-| lp65580cb5 | My Home Hotel Antalya City Center | 3 | Duraklatıldı | — | VH-002 | — |
+| lp6557ccc6 | PEARLY HOTEL | 3 | Yedek | — | VH-002 | — |
+| lp65580cb5 | My Home Hotel Antalya City Center | 3 | Yedek | — | VH-002 | — |
 | lp78001 | Dinc Hotel | 3 | Yedek | — | VH-002 | — |
 | lp6bdfb | The Corner Park Hotel | 3 | Yedek | — | VH-002 | — |
 | lp655839cf | Peramis Hotel & Spa | 3 | Yedek | — | VH-002 | — |

@@ -45,13 +45,15 @@ for (const file of await list(dir + 'batches')) {
       addCandidate({id,name,city,stars,complete,country,slug:area.slug,batch:batch.batch});
     }
   }
-  // Exact-name lookups are independent of the paginated Phuket city catalog.
-  for (const resort of batch.phuketCoastalResorts || []) {
-    const {id,name,city,stars,country} = resort;
-    assert(/^lp[a-z0-9]+$/.test(id) && name && resort.beach && resort.officialSource?.startsWith('https://'));
-    const complete = Boolean(resort.address?.trim() && resort.main_photo?.startsWith('https://static.cupid.travel/hotels/')
-      && !resort.deletedAt && (!resort.primaryHotelId || resort.primaryHotelId === id));
-    addCandidate({id,name,city,stars,country,complete,slug:'phuket',batch:batch.batch,coastalResort:resort});
+  // Exact-name lookups are independent of paginated city catalogs.
+  for (const [slug, resorts] of [['phuket', batch.phuketCoastalResorts], ['antalya', batch.antalyaCoastalResorts]]) {
+    for (const resort of resorts || []) {
+      const {id,name,city,stars,country} = resort;
+      assert(/^lp[a-z0-9]+$/.test(id) && name && resort.beach && resort.officialSource?.startsWith('https://'));
+      const complete = Boolean(resort.address?.trim() && resort.main_photo?.startsWith('https://static.cupid.travel/hotels/')
+        && !resort.deletedAt && (!resort.primaryHotelId || resort.primaryHotelId === id));
+      addCandidate({id,name,city,stars,country,complete,slug,batch:batch.batch,coastalResort:resort});
+    }
   }
 }
 for (const [id,d] of Object.entries(decisions)) {
@@ -95,7 +97,7 @@ for (const area of areas.values()) {
   const slots = Math.max(0,area.target-ready);
   const picks = items.filter(r => r.state === 'Aday').sort((a,b) => Number(Boolean(b.coastalResort)) - Number(Boolean(a.coastalResort)) || b.stars-a.stars)
     .slice(0,Math.max(0,slots-active.length));
-  for (const r of picks) r.state = slug === 'antalya' ? 'Duraklatıldı' : 'Sırada';
+  for (const r of picks) r.state = slug === 'antalya' && !r.coastalResort ? 'Duraklatıldı' : 'Sırada';
   tasks.push(...active,...picks);
   const listed = destinations.some(d => d.slug === slug && languages.every(l => d.names[l]));
   const next = area.cursor === null ? 'Son' : area.cursor > 5000 ? 'API sınırı' : area.cursor;
@@ -121,12 +123,12 @@ const output = [
   ...(daily ? ['[Son otomasyon kaydı](daily/'+daily+')'] : []),
   '## İlk öncelik aşaması (Tayland ve Türkiye)',
   selectionMode === 'priority'
-    ? 'Bangkok, İstanbul ve Phuket önce işlenir. En fazla 12 aday/gün, şehir başına 4; hedefe, deneme sınırına veya aday havuzunun sonuna ulaşıldığında diğer bölgelere geçilir.'
+    ? 'Bangkok, İstanbul, Phuket ve Antalya kıyı adayları önce işlenir. En fazla 12 aday/gün, şehir başına 4; hedefe, deneme sınırına veya aday havuzunun sonuna ulaşıldığında diğer bölgelere geçilir.'
     : 'Dünya rotasyonu aktif. İlk öncelik aşaması tamamlandı ya da işlenebilir aday kalmadı.',
   table(['Bölge','İlk hedef (toplam)','Katalog','Denenen kimlik','Deneme sınırı','Durum'],
     phaseProgress.map(p=>[p.slug,p.target,p.ready,p.used,p.attemptCap,p.status])),
   '## Sıradaki otomatik grup (' + candidates.length + ' aday)',
-  'Antalya otomatik seçim dışında. Dünya rotasyonunda en fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.',
+  'Antalya’da yalnızca doğrulanmış kıyı tesisleri seçilir. Dünya rotasyonunda en fazla beş destinasyondan dörder aday seçilir. Son grupta yer almayan ve katalogda az profili olan bölgeler önceliklidir.',
   table(['Bölge','Kimlik','Otel','Durum'],candidates.map(r=>[r.slug,r.id,r.name,r.state])),
   '## İlk etap',
   table(['Bölge','Hedef','Katalog','Kalan','İş listesi','Bekleyen','Okunan','Sonraki offset','Şehir sayfası'],summaries),

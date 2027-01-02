@@ -5,7 +5,7 @@ export function dailySelection(tasks, counts, previous = []) {
   const recent = new Set(previous.map(r => r.area));
   const groups = new Map();
   for (const item of tasks) {
-    if (item.state !== 'Sırada' || item.slug === 'antalya') continue;
+    if (item.state !== 'Sırada' || (item.slug === 'antalya' && !item.coastalResort)) continue;
     if (!groups.has(item.slug)) groups.set(item.slug, []);
     groups.get(item.slug).push(item);
   }
@@ -24,10 +24,10 @@ export function dailySelection(tasks, counts, previous = []) {
 }
 
 
-// Finite opening phase: three cities, preserving Phuket's three existing profiles.
+// Finite opening phase: Antalya has two verified additions to its 33 existing profiles.
 // Only newly marked receipts count toward the phase. Once the worldwide mode has
 // produced a receipt it stays active, even if the catalog later changes.
-const initialGoals = { bangkok: 12, istanbul: 12, phuket: 15 };
+const initialGoals = { bangkok: 12, istanbul: 12, phuket: 15, antalya: 35 };
 const attemptCap = 24;
 
 export function inventorySelection(tasks, counts, history = []) {
@@ -56,7 +56,7 @@ export function inventorySelection(tasks, counts, history = []) {
     return {slug, target, ready, used, attemptCap, status};
   });
   const previous = history.at(-1)?.results || [];
-  const priorityCandidates = closed ? [] : dailySelection(phaseTasks, counts, previous);
+  const priorityCandidates = closed ? [] : dailySelection(phaseTasks, counts, previous).slice(0, 12);
   return priorityCandidates.length
     ? {selectionMode: 'priority', candidates: priorityCandidates, phaseProgress}
     : {selectionMode: 'worldwide', candidates: dailySelection(tasks, counts, previous), phaseProgress};
@@ -66,6 +66,15 @@ export function inventorySelection(tasks, counts, history = []) {
 // Recheck the detail coordinates against the catalog pin before creating a profile.
 export function verifiedResortLocation(candidate, hotel) {
   const source = candidate.coastalResort;
+  if (candidate.slug === 'antalya') {
+    return source && hotel.id === source.id && hotel.country?.toUpperCase() === 'TR'
+      && ['Belek', 'Side'].includes(source.city) && hotel.city === source.city
+      && source.latitude >= 36.77 && source.latitude <= 36.88
+      && source.longitude >= 30.99 && source.longitude <= 31.40
+      && Number.isFinite(hotel.latitude) && Number.isFinite(hotel.longitude)
+      && Math.abs(hotel.latitude - source.latitude) < 0.005
+      && Math.abs(hotel.longitude - source.longitude) < 0.005;
+  }
   return candidate.slug === 'phuket' && source && hotel.id === source.id
     && hotel.country?.toUpperCase() === 'TH' && hotel.city === source.city
     && ['Kata Beach', 'Nai Harn Beach', 'Bang Tao Beach'].includes(source.city)

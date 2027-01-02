@@ -29,7 +29,7 @@ if (queue.length) {
   if (status.environment !== 'production' || !status.configured) throw Error('Production catalog unavailable');
 }
 const rows = [];
-for (const {id} of queue) {
+for (const {id,slug,coastalResort} of queue) {
   await wait(2200);
   let data;
   try { data = await get('/'+id); }
@@ -43,6 +43,10 @@ for (const {id} of queue) {
   const description = String(h.description || h.hotelDescription || '').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const item = {id,...publicHotelFacts(h), primary:h.primaryHotelId||null,deleted:h.deletedAt||null,
     description, fetchedAt:new Date().toISOString()};
+  if (slug === 'antalya' && coastalResort && h.location) {
+    item.latitude ??= h.location.latitude;
+    item.longitude ??= h.location.longitude;
+  }
   item.photoVerified = await photoOK(item.image).catch(()=>false);
   rows.push(item);
 }

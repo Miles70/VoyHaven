@@ -77,7 +77,7 @@ test('Published automatic profiles are reproducible from stored source descripti
   const src=h.source.description.replaceAll(h.name,'');
   const ids=amenities(src);
   for(const lang of supportedLanguages){
-   const location=area.slug==='maldives' ? h.city+', '+area.names[lang] : area.names[lang];
+   const location=area.slug==='maldives' || h.source.coastalLocality===h.city ? h.city+', '+area.names[lang] : area.names[lang];
    assert.equal(h.descriptions[lang],summary(lang,h.name,location,ids,src),h.id+' '+lang);
   }
  }
@@ -151,4 +151,24 @@ test('Reviewed Phuket resort locations require matching ID, locality, country an
     }
     assert.ok(!verifiedResortLocation({...candidate,slug:'bangkok'},resort));
   }
+});
+
+test('Antalya admits reviewed coastal localities while preserving the four-area rotation',()=>{
+  const counts=new Map([['antalya',33],['phuket',8],['bangkok',6],['istanbul',8]]);
+  const resorts=JSON.parse(readFileSync('seo/inventory/batches/VH-008.json')).antalyaCoastalResorts;
+  const tasks=resorts.map(source=>({id:source.id,slug:'antalya',state:'Sırada',coastalResort:source}));
+  for(const task of tasks){
+    assert(verifiedResortLocation(task,task.coastalResort));
+    for(const change of [{id:'other'},{city:'Antalya'},{country:'TH'},{latitude:null},{longitude:30.6}]){
+      assert(!verifiedResortLocation(task,{...task.coastalResort,...change}));
+    }
+  }
+  tasks.push({id:'city',slug:'antalya',state:'Sırada'});
+  for(const slug of ['phuket','bangkok','istanbul']){
+    for(let i=0;i<5;i++) tasks.push({id:slug+i,slug,state:'Sırada'});
+  }
+  const {candidates}=inventorySelection(tasks,counts);
+  assert.equal(candidates.length,12);
+  assert.equal(new Set(candidates.map(c=>c.slug)).size,4);
+  assert.deepEqual(candidates.filter(c=>c.slug==='antalya').map(c=>c.id),resorts.map(c=>c.id));
 });

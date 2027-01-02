@@ -46,10 +46,10 @@ for(const [index,raw] of input.entries()) {
   const facts=amenities(description.replaceAll(name,''));
   if (facts.length<3) {hold('Yeterli doğrulanabilir özellik yok');continue;}
   const descriptions = Object.fromEntries(languagesForBuild.map(lang=>{
-    const location=area.slug==='maldives' ? city+', '+area.names[lang] : area.names[lang];
+    const location=(area.slug==='maldives' || (area.slug==='antalya' && c.coastalResort)) ? city+', '+area.names[lang] : area.names[lang];
     return [lang,summary(lang,name,location,facts,description.replaceAll(name,''))];
   }));
-  const source={provider:'Nuitee/LiteAPI',environment:'production',fetchedAt,description,
+  const source={...(c.slug==='antalya' && c.coastalResort ? {coastalLocality:city} : {}),provider:'Nuitee/LiteAPI',environment:'production',fetchedAt,description,
     descriptionHash:createHash('sha256').update(description).digest('hex'),reviewBatch:tag};
   const profile={id,name,address,city,country,image,stars,latitude,longitude,destination:c.slug,
     descriptions,source,reviewedAt:date,published:true};
